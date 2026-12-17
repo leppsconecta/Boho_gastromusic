@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservas | THE BOSS — Hamburgueria artesanal no Eloy Chaves</title>
+  <meta name="description" content="Solicite sua reserva para Aniversário, Evento Privado ou Confraternização na THE BOSS Burger no Eloy Chaves, Jundiaí." />
+  <link rel="canonical" href="https://www.thebossburger.com.br/reservas" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.thebossburger.com.br/reservas" />
+  <meta property="og:site_name" content="THE BOSS | Hamburgueria artesanal" />
+  <meta property="og:title" content="Reservas | THE BOSS — Hamburgueria artesanal" />
+  <meta property="og:description" content="Solicite sua reserva para Aniversário, Evento Privado ou Confraternização na THE BOSS Burger." />
+  <meta property="og:image" content="https://www.thebossburger.com.br/assets/images/ambiente-1.jpg" />
+  <meta property="og:locale" content="pt_BR" />
+
+  <meta name="theme-color" content="#15370D" />
+  <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="reservas">
+
+  <!-- Header Reutilizável -->
+  <div id="app-header"></div>
+
+  <main class="page-main">
+    <section class="section-block theme-light career-page-section page-hero-spacing">
+      <div class="container">
+        <div class="section-header section-header-career reveal-up">
+          <h1 class="sr-only">Reservas — THE BOSS Burger</h1>
+          <span class="badge-pill">Área do Cliente</span>
+          <p class="section-subtitle">
+            Garanta sua mesa na <strong>THE BOSS Burger</strong> para celebrar momentos especiais. Atendimento de <strong>Terça a Domingo, das 18h às 22h30</strong>.
+          </p>
+        </div>
+
+        <div class="career-page-wrapper reveal-up" style="--delay: 0.1s">
+          <div class="jobs-form-card">
+            <form id="reservaPublicForm" class="career-form" novalidate>
+
+              <!-- Honeypot Anti-Bot Invisível -->
+              <div class="hp-trap" aria-hidden="true">
+                <label for="resWebsiteUrl">Website</label>
+                <input type="text" id="resWebsiteUrl" name="website_url" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <!-- Tipo de Reserva -->
+              <div class="form-group" id="group-resPubTipo">
+                <label for="resPubTipo" class="form-label">Tipo de Reserva <span class="req">*</span></label>
+                <div class="select-wrapper">
+                  <select id="resPubTipo" name="tipo" class="form-control form-select" required>
+                    <option value="Aniversário" selected>Aniversário</option>
+                    <option value="Evento Privado">Evento Privado</option>
+                    <option value="Confraternização">Confraternização</option>
+                    <option value="Cortesia">Cortesia</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Busca por Código de Cortesia (visível apenas quando Tipo = Cortesia) -->
+              <div class="form-group is-hidden" id="resPubCortesiaLookupGroup">
+                <label for="resPubCortesiaCode" class="form-label">Código da Cortesia <span class="req">*</span></label>
+                <div class="cortesia-lookup-row">
+                  <div class="cortesia-input-wrap">
+                    <input
+                      type="text"
+                      id="resPubCortesiaCode"
+                      name="codigoCortesia"
+                      class="form-control"
+                      placeholder="Ex: 4821"
+                      inputmode="numeric"
+                      pattern="^[0-9]{3,16}$"
+                      maxlength="16"
+                      autocomplete="off"
+                    />
+                    <a
+                      href="/consumacao"
+                      id="btnViewCortesiaInline"
+                      class="cortesia-inline-view is-hidden"
+                      title="Ver minha cortesia"
+                      aria-label="Ver minha cortesia"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                    </a>
+                  </div>
+                  <button type="button" class="btn btn-primary cortesia-lookup-btn" id="btnBuscarCortesia">
+                    <span>Buscar</span>
+                  </button>
+                </div>
+                <span class="field-error-msg" id="err-resPubCortesiaCode">Informe um código de cortesia válido.</span>
+                <p class="cortesia-status-msg is-hidden" id="resPubCortesiaStatus" role="status" aria-live="polite"></p>
+              </div>
+
+              <!-- Demais campos (ocultos em Cortesia até validar o código) -->
+              <div class="reserva-main-fields" id="resPubMainFields">
+                <!-- Nome -->
+                <div class="form-group" id="group-resPubName">
+                  <label for="resPubName" class="form-label">Seu Nome <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="resPubName"
+                    name="nome"
+                    class="form-control"
+                    placeholder="Nome completo"
+                    autocomplete="name"
+                    minlength="2"
+                    maxlength="100"
+                    pattern="^[A-Za-zÀ-ÖØ-öø-ÿ\s.'-]{2,100}$"
+                    title="Informe seu nome usando apenas letras e espaços"
+                    required
+                  />
+                  <span class="field-error-msg" id="err-resPubName">Por favor, informe um nome válido (apenas letras e espaços).</span>
+                </div>
+
+                <!-- Telefone / WhatsApp -->
+                <div class="form-group" id="group-resPubPhone">
+                  <label for="resPubPhone" class="form-label">WhatsApp / Telefone <span class="req">*</span></label>
+                  <input
+                    type="tel"
+                    id="resPubPhone"
+                    name="telefone"
+                    class="form-control"
+                    placeholder="(11) 91234-5678"
+                    autocomplete="tel"
+                    inputmode="numeric"
+                    maxlength="18"
+                    required
+                  />
+                  <span class="field-error-msg" id="err-resPubPhone">Informe um telefone/WhatsApp válido com DDD (10 ou 11 dígitos).</span>
+                </div>
+
+                <!-- Campos Condicionais de Aniversário (Sexo + Adulto/Infantil) -->
+                <div class="form-row form-row-inline" id="resPubAniversarioGroup">
+                  <div class="form-group" id="group-resPubSexo">
+                    <label for="resPubSexo" class="form-label">Sexo <span class="req">*</span></label>
+                    <div class="select-wrapper">
+                      <select id="resPubSexo" name="sexo" class="form-control form-select" required>
+                        <option value="">Selecione...</option>
+                        <option value="Feminino">Feminino</option>
+                        <option value="Masculino">Masculino</option>
+                      </select>
+                    </div>
+                    <span class="field-error-msg" id="err-resPubSexo">Selecione o sexo.</span>
+                  </div>
+
+                  <div class="form-group" id="group-resPubPerfil">
+                    <label for="resPubPerfil" class="form-label">Perfil <span class="req">*</span></label>
+                    <div class="select-wrapper">
+                      <select id="resPubPerfil" name="perfil" class="form-control form-select" required>
+                        <option value="">Selecione...</option>
+                        <option value="Adulto">Adulto</option>
+                        <option value="Infantil">Infantil</option>
+                      </select>
+                    </div>
+                    <span class="field-error-msg" id="err-resPubPerfil">Selecione Adulto ou Infantil.</span>
+                  </div>
+                </div>
+
+                <!-- Data, Horário e Pessoas -->
+                <div class="form-row-3col" id="resPubDateRow">
+                  <div class="form-group" id="group-resPubData">
+                    <label for="resPubDataBtn" class="form-label">Data <span class="req">*</span></label>
+                    <input type="hidden" id="resPubData" name="data" value="" />
+                    <button type="button" id="resPubDataBtn" class="form-control ios-picker-trigger" aria-haspopup="dialog" aria-expanded="false">
+                      <span id="resPubDataText">--/--/----</span>
+                    </button>
+                    <span class="field-error-msg" id="err-resPubData">Escolha uma data válida (Terça a Domingo).</span>
+                  </div>
+
+                  <div class="form-group" id="group-resPubHorario">
+                    <label for="resPubHorario" class="form-label">Horário <span class="req">*</span></label>
+                    <div class="select-wrapper">
+                      <select id="resPubHorario" name="horario" class="form-control form-select" required>
+                        <option value="18:00">18:00</option>
+                        <option value="19:00" selected>19:00</option>
+                        <option value="20:00">20:00</option>
+                        <option value="21:00">21:00</option>
+                        <option value="21:30">21:30</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-group" id="group-resPubPessoas">
+                    <label for="resPubPessoas" class="form-label">Pessoas <span class="req">*</span></label>
+                    <input
+                      type="number"
+                      id="resPubPessoas"
+                      name="pessoas"
+                      class="form-control"
+                      min="1"
+                      max="150"
+                      value="1"
+                      inputmode="numeric"
+                      required
+                    />
+                    <span class="field-error-msg" id="err-resPubPessoas">Informe entre 1 e 150 pessoas.</span>
+                  </div>
+                </div>
+
+                <!-- Observações -->
+                <div class="form-group" id="group-resPubObs">
+                  <label for="resPubObs" class="form-label">Observações (opcional)</label>
+                  <textarea
+                    id="resPubObs"
+                    name="observacoes"
+                    rows="3"
+                    class="form-control form-textarea"
+                    placeholder="Alguma preferência de mesa, bolo, acessibilidade ou detalhe especial?"
+                    maxlength="600"
+                  ></textarea>
+                </div>
+
+                <div class="form-submit-row">
+                  <button type="submit" class="btn btn-primary btn-full btn-submit-career" id="btnSubmitReservaPub">
+                    <span>Solicitar Reserva</span>
+                  </button>
+                  <p class="form-status-msg" id="reservaPublicStatus" role="status" aria-live="polite"></p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Picker de Calendário Estilo iOS -->
+  <div id="iosDatePickerModal" class="ios-picker-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="iosCalMonthTitle">
+    <div class="ios-picker-sheet">
+      <div class="ios-cal-nav">
+        <button type="button" class="ios-cal-arrow" id="btnIosCalPrev" aria-label="Mês anterior">&lsaquo;</button>
+        <strong class="ios-cal-title" id="iosCalMonthTitle">Dezembro 2026</strong>
+        <button type="button" class="ios-cal-arrow" id="btnIosCalNext" aria-label="Próximo mês">&rsaquo;</button>
+      </div>
+      <div class="ios-cal-weekdays" aria-hidden="true">
+        <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+      </div>
+      <div class="ios-cal-grid" id="iosCalGrid"></div>
+    </div>
+  </div>
+
+  <!-- Modal Discreto de Sucesso da Reserva -->
+  <div id="reservaSuccessModal" class="success-modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="resModalTitle">
+    <div class="success-modal-box success-modal-compact">
+      <button type="button" id="btnCloseResModalX" class="modal-close-btn" aria-label="Fechar">
+        &times;
+      </button>
+
+      <div class="modal-icon-badge-compact">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+
+      <h3 class="modal-title-compact" id="resModalTitle">Reserva Solicitada!</h3>
+
+      <div class="reserva-receipt-card" aria-label="Comprovante da reserva">
+        <div class="reserva-receipt-head">
+          <span class="reserva-receipt-brand">THE BOSS Burger</span>
+          <span class="reserva-receipt-code" id="resModalCode">#0000</span>
+        </div>
+        <div class="reserva-receipt-grid">
+          <div class="reserva-receipt-item">
+            <span class="reserva-receipt-label">Nome</span>
+            <span class="reserva-receipt-val" id="resModalNome">—</span>
+          </div>
+          <div class="reserva-receipt-item">
+            <span class="reserva-receipt-label">Tipo</span>
+            <span class="reserva-receipt-val" id="resModalTipo">—</span>
+          </div>
+          <div class="reserva-receipt-item">
+            <span class="reserva-receipt-label">Data</span>
+            <span class="reserva-receipt-val" id="resModalData">—</span>
+          </div>
+          <div class="reserva-receipt-item">
+            <span class="reserva-receipt-label">Horário</span>
+            <span class="reserva-receipt-val" id="resModalHora">—</span>
+          </div>
+          <div class="reserva-receipt-item" id="resModalPessoasItem">
+            <span class="reserva-receipt-label">Pessoas</span>
+            <span class="reserva-receipt-val" id="resModalPessoas">—</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="reserva-receipt-tip">
+        Tire um print ou imprima este comprovante para apresentar na recepção.
+      </p>
+
+      <div class="reserva-modal-actions">
+        <button type="button" class="btn-modal-print" id="btnPrintReservaModal">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span>Imprimir</span>
+        </button>
+        <button type="button" class="btn btn-primary btn-modal-done" id="btnCloseResModal">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="/components/reusable.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/ios-select.js"></script>
+  <script src="/js/reservas-public.js"></script>
+</body>
+</html>

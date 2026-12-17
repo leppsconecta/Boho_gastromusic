@@ -1,0 +1,1262 @@
+/**
+ * THE BOSS Burger — Jundiaí (thebossburguerjundiai.com.br)
+ * Script principal:
+ * 1. Rolagem suave ao escrolar a página (Lenis no desktop / nativo fluido no mobile)
+ * 2. Transição suave e contínua das imagens full-size do Hero
+ * 3. Efeito Reveal suave ao escrolar
+ * 4. Seção "Estamos contratando":
+ *    - Envio direto para o banco de dados Supabase (schema thebossburguerjundiai)
+ *    - Upload de currículo para o Storage
+ *    - Tela de sucesso completa com protocolo
+ *    - Proteção estrita contra Double-Click
+ *    - Rate Limiting e envio seguro via API Serverless
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  /* -----------------------------------------------------------
+   * 0. ABERTURA DO SITE (Efeito Obturador de Câmera)
+   * Abertura mecânica suave do fundo verde em obturador de câmera
+   * ----------------------------------------------------------- */
+  const siteIntro = document.getElementById('siteIntro');
+  const shutterCanvas = document.getElementById('introShutterCanvas') || document.getElementById('introSpiralCanvas');
+
+  if (siteIntro && shutterCanvas) {
+    const ctx = shutterCanvas.getContext('2d');
+    let W = 0, H = 0, cx = 0, cy = 0, Rmax = 0;
+
+    function resizeShutterCanvas() {
+      W = shutterCanvas.width = window.innerWidth;
+      H = shutterCanvas.height = window.innerHeight;
+      cx = W / 2;
+      cy = H / 2;
+      Rmax = Math.hypot(cx, cy) * 1.25;
+    }
+
+    resizeShutterCanvas();
+    window.addEventListener('resize', resizeShutterCanvas);
+
+    document.body.style.overflow = 'hidden';
+
+    // Renderiza o obturador mecânico com as 8 lâminas e o fundo verde escuro
+    function renderShutterFrame(progress) {
+      ctx.clearRect(0, 0, W, H);
+      if (progress >= 1) return;
+
+      const N = 8; // 8 lâminas mecânicas do diafragma da câmera
+      const halfAngle = Math.PI / N;
+      const angleStep = (2 * Math.PI) / N;
+
+      // Rotação suave do diafragma durante a abertura (~40 graus)
+      const rotation = progress * (Math.PI / 4.5);
+      const currentRadius = progress * Rmax;
+      const R_vert = currentRadius / Math.cos(halfAngle);
+
+      // 1. Fundo verde escuro nobre da marca (fechado)
+      const bgGrad = ctx.createRadialGradient(cx, cy, currentRadius * 0.4, cx, cy, Rmax);
+      bgGrad.addColorStop(0, '#103605');
+      bgGrad.addColorStop(0.35, '#0a2304');
+      bgGrad.addColorStop(0.7, '#071804');
+      bgGrad.addColorStop(1, '#040d02');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      if (progress <= 0.001) return;
+
+      // 2. Vértices do orifício central do obturador (polígono do diafragma)
+      const vertices = [];
+      for (let i = 0; i < N; i++) {
+        const angle = i * angleStep + rotation + halfAngle;
+        vertices.push({
+          x: cx + R_vert * Math.cos(angle),
+          y: cy + R_vert * Math.sin(angle)
+        });
+      }
+
+      // 3. Abertura do diafragma (destination-out revela o site por trás)
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      for (let i = 0; i < N; i++) {
+        const v = vertices[i];
+        if (i === 0) ctx.moveTo(v.x, v.y);
+        else ctx.lineTo(v.x, v.y);
+      }
+      ctx.closePath();
+      ctx.fill();
+
+      // Suavização óptica circular da abertura
+      ctx.beginPath();
+      ctx.arc(cx, cy, currentRadius, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 4. Linhas de encaixe das lâminas mecânicas do obturador
+      ctx.globalCompositeOperation = 'source-over';
+
+      for (let i = 0; i < N; i++) {
+        const v = vertices[i];
+        const tangentAngle = i * angleStep + rotation + Math.PI / 2;
+        const tx = Math.cos(tangentAngle);
+        const ty = Math.sin(tangentAngle);
+        const farDist = Rmax * 2;
+
+        // Sombra de sobreposição da lâmina
+        ctx.beginPath();
+        ctx.moveTo(v.x, v.y);
+        ctx.lineTo(v.x + tx * farDist, v.y + ty * farDist);
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.72)';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // Linha de reflexo / chanfro da lâmina
+        ctx.beginPath();
+        ctx.moveTo(v.x - ty * 1, v.y + tx * 1);
+        ctx.lineTo(v.x + tx * farDist - ty * 1, v.y + ty * farDist + tx * 1);
+        ctx.strokeStyle = 'rgba(229, 205, 130, 0.3)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      // Chanfro dourado na borda interna da abertura do diafragma
+      ctx.beginPath();
+      for (let i = 0; i < N; i++) {
+        const v = vertices[i];
+        if (i === 0) ctx.moveTo(v.x, v.y);
+        else ctx.lineTo(v.x, v.y);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = 'rgba(229, 205, 130, 0.45)';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+    }
+
+    renderShutterFrame(0);
+
+    let shutterStarted = false;
+    let shutterDone = false;
+    let shutterReqId = null;
+
+    function startShutterOpening() {
+      if (shutterStarted || shutterDone) return;
+      shutterStarted = true;
+
+      const SHUTTER_DURATION = 1200;
+      let startTime = null;
+
+      function renderLoop(timestamp) {
+        if (!startTime) startTime = timestamp;
+        const elapsed = timestamp - startTime;
+        const progress = Math.min(1, elapsed / SHUTTER_DURATION);
+
+        // Curva orgânica de abertura mecânica com desaceleração suave
+        const ease = progress < 0.5
+          ? 4 * progress * progress * progress
+          : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+        renderShutterFrame(ease);
+
+        if (progress < 1) {
+          shutterReqId = requestAnimationFrame(renderLoop);
+        } else {
+          finishIntro();
+        }
+      }
+
+      shutterReqId = requestAnimationFrame(renderLoop);
+    }
+
+    function finishIntro() {
+      if (shutterDone) return;
+      shutterDone = true;
+      if (shutterReqId) cancelAnimationFrame(shutterReqId);
+
+      siteIntro.classList.add('is-leaving');
+      document.body.style.overflow = '';
+
+      setTimeout(() => {
+        siteIntro.classList.add('is-hidden');
+      }, 450);
+    }
+
+    // Inicia a abertura suave do obturador após breve instante inicial (~180ms)
+    const introTimer = setTimeout(() => {
+      startShutterOpening();
+    }, 180);
+
+    // Toque/clique na tela abre imediatamente
+    siteIntro.addEventListener('click', () => {
+      clearTimeout(introTimer);
+      startShutterOpening();
+    });
+  }
+  /* -----------------------------------------------------------
+   * 1. ROLAGEM SUAVE AO ESCROLAR A PÁGINA (Lenis Smooth Scroll Fluido -20% velocidade)
+   * ----------------------------------------------------------- */
+  let lenisInstance = null;
+
+  if (typeof window.Lenis !== 'undefined') {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!prefersReducedMotion) {
+      lenisInstance = new window.Lenis({
+        lerp: 0.068,
+        duration: 1.55,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: 'vertical',
+        gestureOrientation: 'vertical',
+        smoothWheel: true,
+        wheelMultiplier: 0.8,
+        syncTouch: true,
+        syncTouchLerp: 0.075,
+        touchMultiplier: 0.9,
+        infinite: false
+      });
+
+      window.__lenis = lenisInstance;
+
+      function raf(time) {
+        lenisInstance.raf(time);
+        requestAnimationFrame(raf);
+      }
+
+      requestAnimationFrame(raf);
+    }
+  }
+
+  // Rolagem suave para links de âncoras (ex: #trabalhe-conosco)
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const targetId = anchor.getAttribute('href');
+      if (!targetId || targetId === '#') return;
+
+      const targetEl = document.querySelector(targetId);
+      if (!targetEl) return;
+
+      e.preventDefault();
+
+      const mobileNav = document.getElementById('mobileNav');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      if (mobileNav && mobileNav.classList.contains('is-open')) {
+        mobileNav.classList.remove('is-open');
+        mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+      }
+
+      if (window.__lenis) {
+        window.__lenis.scrollTo(targetEl, {
+          offset: -85,
+          duration: 1.15,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+        });
+      } else {
+        const headerOffset = 85;
+        const elementPosition = targetEl.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({
+          top: elementPosition - headerOffset,
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+
+  /* -----------------------------------------------------------
+   * 2. HERO SLIDER & SEÇÃO NOSSA CASA — Transição suave automática em loop
+   * ----------------------------------------------------------- */
+  function initCrossfadeLoop(selector, intervalMs) {
+    const items = document.querySelectorAll(selector);
+    if (items.length <= 1) return;
+    let idx = 0;
+    setInterval(() => {
+      items[idx].classList.remove('is-active');
+      idx = (idx + 1) % items.length;
+      items[idx].classList.add('is-active');
+    }, intervalMs);
+  }
+
+  initCrossfadeLoop('#heroSlider .hero-slide', 5200);
+  initCrossfadeLoop('#houseLoopSlider .house-loop-slide', 4800);
+
+  /* -----------------------------------------------------------
+   * 3. EFEITO REVEAL SUAVE AO ESCROLAR (IntersectionObserver)
+   * ----------------------------------------------------------- */
+  const revealElements = document.querySelectorAll('.reveal-up');
+
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: '0px 0px -30px 0px'
+      }
+    );
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealElements.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  /* -----------------------------------------------------------
+   * 4. SEÇÃO ESTAMOS CONTRATANDO
+   * ----------------------------------------------------------- */
+  const toggleJobsBtn = document.getElementById('toggleJobsBtn');
+  const jobsFormWrapper = document.getElementById('jobsFormWrapper');
+  const roleSelect = document.getElementById('roleSelect');
+  const otherRoleGroup = document.getElementById('otherRoleGroup');
+  const otherRoleInput = document.getElementById('otherRole');
+  const resumeFile = document.getElementById('resumeFile');
+  const fileNameDisplay = document.getElementById('fileNameDisplay');
+  const phoneInput = document.getElementById('phone');
+  const careerForm = document.getElementById('careerForm');
+  const submitCareerBtn = document.getElementById('submitCareerBtn');
+  const formFeedback = document.getElementById('formFeedback');
+  const careerSuccessScreen = document.getElementById('careerSuccessScreen');
+  const successProtocol = document.getElementById('successProtocol');
+  const successName = document.getElementById('successName');
+  const successRole = document.getElementById('successRole');
+  const successWhatsAppBtn = document.getElementById('successWhatsAppBtn');
+  const resetCareerFormBtn = document.getElementById('resetCareerFormBtn');
+
+  // Elementos do Modal Popup de Sucesso (Discreto e Pontual)
+  const careerSuccessModal = document.getElementById('careerSuccessModal');
+  const closeSuccessModalBtn = document.getElementById('closeSuccessModalBtn');
+  const confirmSuccessBtn = document.getElementById('confirmSuccessBtn') || document.getElementById('confirmRestartBtn');
+  const modalProtocol = document.getElementById('modalProtocol');
+
+  // Expansão do formulário com trava anti-double-click
+  let isToggling = false;
+  if (toggleJobsBtn && jobsFormWrapper) {
+    toggleJobsBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (isToggling) return;
+
+      isToggling = true;
+      toggleJobsBtn.classList.add('is-busy');
+
+      const willOpen = !jobsFormWrapper.classList.contains('is-open');
+      jobsFormWrapper.classList.toggle('is-open', willOpen);
+      toggleJobsBtn.setAttribute('aria-expanded', String(willOpen));
+      jobsFormWrapper.setAttribute('aria-hidden', String(!willOpen));
+
+      const btnLabel = toggleJobsBtn.querySelector('span');
+      if (btnLabel) {
+        btnLabel.textContent = willOpen ? 'Fechar Formulário' : 'Enviar Currículo';
+      }
+
+      if (willOpen) {
+        setTimeout(() => {
+          if (window.__lenis) {
+            window.__lenis.scrollTo(jobsFormWrapper, { offset: -90, duration: 1.0 });
+          } else {
+            jobsFormWrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }, 160);
+      }
+
+      setTimeout(() => {
+        isToggling = false;
+        toggleJobsBtn.classList.remove('is-busy');
+      }, 650);
+    });
+  }
+
+  // Campo extra para "Outro" no Cargo de Interesse
+  if (roleSelect && otherRoleGroup && otherRoleInput) {
+    roleSelect.addEventListener('change', () => {
+      if (roleSelect.value === 'Outro') {
+        otherRoleGroup.classList.remove('is-hidden');
+        otherRoleInput.setAttribute('required', 'required');
+      } else {
+        otherRoleGroup.classList.add('is-hidden');
+        otherRoleInput.removeAttribute('required');
+        otherRoleInput.value = '';
+      }
+    });
+  }
+
+  // Máscara suave de telefone (11 9 1234-5678)
+  if (phoneInput) {
+    phoneInput.addEventListener('input', (e) => {
+      let digits = e.target.value.replace(/\D/g, '').slice(0, 11);
+      if (digits.length > 7) {
+        e.target.value = `${digits.slice(0, 2)} ${digits.slice(2, 3)} ${digits.slice(3, 7)}-${digits.slice(7)}`;
+      } else if (digits.length > 3) {
+        e.target.value = `${digits.slice(0, 2)} ${digits.slice(2, 3)} ${digits.slice(3)}`;
+      } else if (digits.length > 2) {
+        e.target.value = `${digits.slice(0, 2)} ${digits.slice(2)}`;
+      } else {
+        e.target.value = digits;
+      }
+    });
+  }
+
+  /* -----------------------------------------------------------
+   * VALIDAÇÃO COMPLETA DOS INPUTS DO FORMULÁRIO DE CURRÍCULO
+   * ----------------------------------------------------------- */
+  function markFieldInvalid(inputEl, groupId, msg) {
+    if (inputEl) {
+      inputEl.classList.add('is-invalid');
+      inputEl.setAttribute('aria-invalid', 'true');
+    }
+    const grp = document.getElementById(groupId);
+    if (grp) {
+      grp.classList.add('has-error');
+      if (msg) {
+        const errSpan = grp.querySelector('.field-error-msg');
+        if (errSpan) errSpan.textContent = msg;
+      }
+    }
+  }
+
+  function markFieldValid(inputEl, groupId) {
+    if (inputEl) {
+      inputEl.classList.remove('is-invalid');
+      inputEl.removeAttribute('aria-invalid');
+    }
+    const grp = document.getElementById(groupId);
+    if (grp) {
+      grp.classList.remove('has-error');
+    }
+  }
+
+  const CLIENT_INJECTION_PATTERNS = [
+    /<\s*\/?\s*(?:script|iframe|object|embed|svg|math|style|link|meta|base|form)\b/i,
+    /(?:javascript|vbscript|data\s*:\s*text\/html)\s*:/i,
+    /\bon[a-z]{2,20}\s*=/i,
+    /\b(?:union\s+(?:all\s+)?select|drop\s+table|insert\s+into|delete\s+from|alter\s+table|pg_sleep|information_schema)\b/i
+  ];
+
+  function hasClientInjection(str) {
+    if (typeof str !== 'string' || !str) return false;
+    return CLIENT_INJECTION_PATTERNS.some((re) => re.test(str)) || /[<>]/.test(str);
+  }
+
+  const SAFE_NAME_CLIENT_RE = /^[A-Za-zÀ-ÖØ-öø-ÿ\s.'-]{2,100}$/;
+  const SAFE_LOCATION_CLIENT_RE = /^[A-Za-zÀ-ÖØ-öø-ÿ0-9\s.,'()-]{2,60}$/;
+
+  // Limpeza de erros em tempo real ao digitar ou interagir
+  ['fullName', 'phone', 'city', 'neighborhood', 'otherRole', 'message'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', () => {
+        markFieldValid(el, id === 'otherRole' ? 'otherRoleGroup' : `group-${id}`);
+      });
+      el.addEventListener('blur', () => {
+        if (!el.value.trim() && el.hasAttribute('required')) {
+          markFieldInvalid(el, id === 'otherRole' ? 'otherRoleGroup' : `group-${id}`, 'Este campo é obrigatório.');
+        }
+      });
+    }
+  });
+
+  if (roleSelect) {
+    roleSelect.addEventListener('change', () => {
+      markFieldValid(roleSelect, 'group-role');
+    });
+  }
+
+  if (careerForm) {
+    careerForm.querySelectorAll('input[name="gender"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        const genderGrp = document.getElementById('radioGroupGender');
+        if (genderGrp) genderGrp.classList.remove('is-invalid');
+        const grp = document.getElementById('group-gender');
+        if (grp) grp.classList.remove('has-error');
+      });
+    });
+
+    careerForm.querySelectorAll('input[name="ageRange"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        const ageGrp = document.getElementById('radioGroupAge');
+        if (ageGrp) ageGrp.classList.remove('is-invalid');
+        const grp = document.getElementById('group-ageRange');
+        if (grp) grp.classList.remove('has-error');
+      });
+    });
+  }
+
+  function validateAllCareerInputs() {
+    let isValid = true;
+    let firstInvalid = null;
+
+    // 1. Nome Completo (mínimo 3 letras, sem tags ou comandos)
+    const nameEl = document.getElementById('fullName');
+    if (nameEl) {
+      const val = nameEl.value.trim();
+      if (!val || val.length < 3 || !SAFE_NAME_CLIENT_RE.test(val) || hasClientInjection(val)) {
+        markFieldInvalid(nameEl, 'group-fullName', 'Informe um nome válido (apenas letras e espaços, mín. 3 caracteres).');
+        if (!firstInvalid) firstInvalid = nameEl;
+        isValid = false;
+      } else {
+        markFieldValid(nameEl, 'group-fullName');
+      }
+    }
+
+    // 2. Telefone (10 ou 11 dígitos)
+    const phoneEl = document.getElementById('phone');
+    if (phoneEl) {
+      const digits = phoneEl.value.replace(/\D/g, '');
+      if (!digits || digits.length < 10 || digits.length > 11) {
+        markFieldInvalid(phoneEl, 'group-phone', 'Informe um telefone válido com DDD (ex: 11 9 1234-5678).');
+        if (!firstInvalid) firstInvalid = phoneEl;
+        isValid = false;
+      } else {
+        markFieldValid(phoneEl, 'group-phone');
+      }
+    }
+
+    // 3. Sexo
+    const genderChecked = careerForm ? careerForm.querySelector('input[name="gender"]:checked') : null;
+    const genderBox = document.getElementById('radioGroupGender');
+    if (!genderChecked) {
+      if (genderBox) genderBox.classList.add('is-invalid');
+      const grp = document.getElementById('group-gender');
+      if (grp) grp.classList.add('has-error');
+      if (!firstInvalid) firstInvalid = genderBox || grp;
+      isValid = false;
+    } else {
+      if (genderBox) genderBox.classList.remove('is-invalid');
+      const grp = document.getElementById('group-gender');
+      if (grp) grp.classList.remove('has-error');
+    }
+
+    // 4. Faixa Etária
+    const ageChecked = careerForm ? careerForm.querySelector('input[name="ageRange"]:checked') : null;
+    const ageBox = document.getElementById('radioGroupAge');
+    if (!ageChecked) {
+      if (ageBox) ageBox.classList.add('is-invalid');
+      const grp = document.getElementById('group-ageRange');
+      if (grp) grp.classList.add('has-error');
+      if (!firstInvalid) firstInvalid = ageBox || grp;
+      isValid = false;
+    } else {
+      if (ageBox) ageBox.classList.remove('is-invalid');
+      const grp = document.getElementById('group-ageRange');
+      if (grp) grp.classList.remove('has-error');
+    }
+
+    // 5. Cidade
+    const cityEl = document.getElementById('city');
+    if (cityEl) {
+      const cityVal = cityEl.value.trim();
+      if (!cityVal || !SAFE_LOCATION_CLIENT_RE.test(cityVal) || hasClientInjection(cityVal)) {
+        markFieldInvalid(cityEl, 'group-city', 'Informe uma cidade válida (sem símbolos especiais).');
+        if (!firstInvalid) firstInvalid = cityEl;
+        isValid = false;
+      } else {
+        markFieldValid(cityEl, 'group-city');
+      }
+    }
+
+    // 6. Bairro
+    const neighEl = document.getElementById('neighborhood');
+    if (neighEl) {
+      const neighVal = neighEl.value.trim();
+      if (!neighVal || !SAFE_LOCATION_CLIENT_RE.test(neighVal) || hasClientInjection(neighVal)) {
+        markFieldInvalid(neighEl, 'group-neighborhood', 'Informe um bairro válido (sem símbolos especiais).');
+        if (!firstInvalid) firstInvalid = neighEl;
+        isValid = false;
+      } else {
+        markFieldValid(neighEl, 'group-neighborhood');
+      }
+    }
+
+    // 7. Cargo
+    if (roleSelect) {
+      if (!roleSelect.value) {
+        markFieldInvalid(roleSelect, 'group-role', 'Selecione o cargo pretendido.');
+        if (!firstInvalid) firstInvalid = roleSelect;
+        isValid = false;
+      } else {
+        markFieldValid(roleSelect, 'group-role');
+        if (roleSelect.value === 'Outro' && otherRoleInput) {
+          const otherVal = otherRoleInput.value.trim();
+          if (!otherVal || !SAFE_LOCATION_CLIENT_RE.test(otherVal) || hasClientInjection(otherVal)) {
+            markFieldInvalid(otherRoleInput, 'otherRoleGroup', 'Informe um cargo válido (sem símbolos especiais).');
+            if (!firstInvalid) firstInvalid = otherRoleInput;
+            isValid = false;
+          } else {
+            markFieldValid(otherRoleInput, 'otherRoleGroup');
+          }
+        }
+      }
+    }
+
+    // 7.5 Mensagem opcional (bloqueia tags HTML ou payloads maliciosos)
+    const msgEl = document.getElementById('message');
+    if (msgEl && msgEl.value.trim()) {
+      if (hasClientInjection(msgEl.value)) {
+        markFieldInvalid(msgEl, 'group-message', 'Remova tags HTML, símbolos < > ou comandos não permitidos.');
+        if (!firstInvalid) firstInvalid = msgEl;
+        isValid = false;
+      } else {
+        markFieldValid(msgEl, 'group-message');
+      }
+    }
+
+    // 8. Arquivo de Currículo (OBRIGATÓRIO - máx. 5MB)
+    const fileBox = resumeFile?.closest('.file-upload-box');
+    const grpFile = document.getElementById('group-resumeFile');
+    const selectedFile = resumeFile?.files?.[0];
+
+    if (!selectedFile) {
+      if (fileBox) fileBox.classList.add('is-invalid');
+      if (grpFile) {
+        grpFile.classList.add('has-error');
+        const errSpan = grpFile.querySelector('.field-error-msg');
+        if (errSpan) errSpan.textContent = 'Por favor, anexe o arquivo do seu currículo.';
+      }
+      if (!firstInvalid) firstInvalid = fileBox || grpFile;
+      isValid = false;
+    } else {
+      const maxBytes = 5 * 1024 * 1024;
+      if (selectedFile.size > maxBytes) {
+        if (fileBox) fileBox.classList.add('is-invalid');
+        if (grpFile) {
+          grpFile.classList.add('has-error');
+          const errSpan = grpFile.querySelector('.field-error-msg');
+          if (errSpan) errSpan.textContent = 'O arquivo selecionado excede o limite máximo de 5MB.';
+        }
+        if (!firstInvalid) firstInvalid = fileBox || grpFile;
+        isValid = false;
+      } else {
+        if (fileBox) fileBox.classList.remove('is-invalid');
+        if (grpFile) grpFile.classList.remove('has-error');
+      }
+    }
+
+    if (!isValid && firstInvalid) {
+      firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (firstInvalid.focus && typeof firstInvalid.focus === 'function') {
+        firstInvalid.focus();
+      }
+    }
+
+    return isValid;
+  }
+
+  // Validação de arquivo (máx. 5MB)
+  if (resumeFile && fileNameDisplay) {
+    resumeFile.addEventListener('change', () => {
+      const file = resumeFile.files && resumeFile.files[0];
+      const fileBox = resumeFile.closest('.file-upload-box');
+      const grp = document.getElementById('group-resumeFile');
+
+      if (!file) {
+        fileNameDisplay.textContent = 'Nenhum arquivo escolhido';
+        if (fileBox) fileBox.classList.remove('is-invalid');
+        if (grp) grp.classList.remove('has-error');
+        return;
+      }
+
+      const maxBytes = 5 * 1024 * 1024;
+      if (file.size > maxBytes) {
+        resumeFile.value = '';
+        fileNameDisplay.textContent = 'Arquivo excede 5MB (escolha outro)';
+        if (fileBox) fileBox.classList.add('is-invalid');
+        if (grp) grp.classList.add('has-error');
+        if (formFeedback) {
+          formFeedback.className = 'form-feedback is-error';
+          formFeedback.textContent = 'O currículo anexado deve ter no máximo 5MB.';
+        }
+        return;
+      }
+
+      if (fileBox) fileBox.classList.remove('is-invalid');
+      if (grp) grp.classList.remove('has-error');
+      fileNameDisplay.textContent = file.name;
+      if (formFeedback) {
+        formFeedback.className = 'form-feedback';
+        formFeedback.textContent = '';
+      }
+    });
+  }
+
+  // Conversão de arquivo em Base64
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = (error) => reject(error);
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // Envio seguro através do endpoint serverless (/api/curriculos)
+  async function submitPayloadWithFailover(payload) {
+    let res;
+    try {
+      res = await fetch('/api/curriculos', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } catch (netErr) {
+      // Falha inicial de rede ou rota local inexistente
+    }
+
+    // Se estiver rodando em ambiente local de desenvolvimento (ex: localhost:3000 com servidor estático)
+    // e o endpoint retornar 404 ou falhar, realiza failover transparente para o endpoint oficial de produção
+    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    if ((!res || res.status === 404) && isLocal) {
+      try {
+        res = await fetch('https://www.thebossburger.com.br/api/curriculos', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (failoverErr) {
+        try {
+          res = await fetch('https://thebossburguerjundiai.vercel.app/api/curriculos', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } catch (subErr) {
+          // ignore
+        }
+      }
+    }
+
+    if (!res) {
+      throw new Error('Falha de conexão com o servidor. Verifique sua conexão com a internet e tente novamente.');
+    }
+
+    const data = await res.json().catch(() => ({}));
+
+    if (res.status === 429) {
+      throw new Error(data.message || 'Muitas tentativas recentes. Aguarde alguns minutos antes de tentar novamente.');
+    }
+
+    if (!res.ok) {
+      throw new Error(data.message || 'Não foi possível registrar seu currículo no momento. Tente novamente.');
+    }
+
+    return data;
+  }
+
+  // Envio do formulário com proteção estrita contra Double-Click
+  let isSubmitting = false;
+  let lastSubmitTime = 0;
+
+  if (careerForm && submitCareerBtn) {
+    careerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Bloqueio rigoroso contra Double-Click
+      const now = Date.now();
+      if (isSubmitting || submitCareerBtn.disabled || (now - lastSubmitTime < 5000)) {
+        return;
+      }
+
+      // Validação abrangente de todos os campos
+      if (!validateAllCareerInputs()) {
+        if (formFeedback) {
+          formFeedback.className = 'form-feedback is-error';
+          formFeedback.textContent = 'Por favor, corrija os campos destacados em vermelho acima antes de enviar.';
+        }
+        return;
+      }
+
+      // Ativa trava de envio imediatamente
+      isSubmitting = true;
+      lastSubmitTime = now;
+      submitCareerBtn.disabled = true;
+      submitCareerBtn.classList.add('is-busy');
+      submitCareerBtn.textContent = 'Registrando currículo...';
+
+      if (formFeedback) {
+        formFeedback.className = 'form-feedback';
+        formFeedback.textContent = '';
+      }
+
+      try {
+        const fullName = document.getElementById('fullName')?.value.trim() || '';
+        const phone = document.getElementById('phone')?.value.trim() || '';
+        const gender = careerForm.querySelector('input[name="gender"]:checked')?.value || '';
+        const ageRange = careerForm.querySelector('input[name="ageRange"]:checked')?.value || '';
+        const city = document.getElementById('city')?.value.trim() || '';
+        const neighborhood = document.getElementById('neighborhood')?.value.trim() || '';
+        const selectedRole = roleSelect?.value || '';
+        const finalRole =
+          selectedRole === 'Outro'
+            ? `Outro (${otherRoleInput?.value.trim() || 'Não especificado'})`
+            : selectedRole;
+        const message = document.getElementById('message')?.value.trim() || '';
+        const file = resumeFile?.files?.[0] || null;
+
+        let fileBase64 = null;
+        if (file) {
+          fileBase64 = await fileToBase64(file);
+        }
+
+        const payload = {
+          website_url: document.getElementById('careerWebsiteUrl')?.value || '',
+          fullName,
+          phone,
+          gender,
+          ageRange,
+          city,
+          neighborhood,
+          role: finalRole,
+          message,
+          fileBase64,
+          fileName: file ? file.name : null,
+          fileType: file ? file.type : null
+        };
+
+        const result = await submitPayloadWithFailover(payload);
+
+        // Exibir modal de sucesso discreto e pontual
+        const randomNum = Math.floor(1000 + Math.random() * 9000);
+        const protocolNumber = `#BOSS-${Date.now().toString().slice(-4)}${randomNum}`;
+
+        if (modalProtocol) modalProtocol.textContent = protocolNumber;
+
+        // Abre o popup modal discreto
+        if (careerSuccessModal) {
+          careerSuccessModal.classList.remove('is-hidden');
+          document.documentElement.classList.add('has-site-modal');
+          document.body.classList.add('has-site-modal');
+          if (window.__lenis) window.__lenis.stop();
+          document.querySelectorAll('#app-header, header.site-header, main, footer, #app-footer, .mobile-liquid-nav').forEach((el) => {
+            el.setAttribute('inert', '');
+          });
+
+          const goToHome = (btnEvt) => {
+            if (btnEvt && btnEvt.preventDefault) btnEvt.preventDefault();
+            careerSuccessModal.classList.add('is-hidden');
+            document.documentElement.classList.remove('has-site-modal');
+            document.body.classList.remove('has-site-modal');
+            if (window.__lenis) window.__lenis.start();
+            document.querySelectorAll('#app-header, header.site-header, main, footer, #app-footer, .mobile-liquid-nav').forEach((el) => {
+              el.removeAttribute('inert');
+            });
+            window.location.href = '/';
+          };
+
+          if (confirmSuccessBtn) {
+            confirmSuccessBtn.onclick = goToHome;
+          }
+
+          if (closeSuccessModalBtn) {
+            closeSuccessModalBtn.onclick = goToHome;
+          }
+
+          careerSuccessModal.onclick = (e) => {
+            if (e.target === careerSuccessModal) {
+              goToHome(e);
+            }
+          };
+        }
+
+      } catch (err) {
+        console.error('Erro ao enviar currículo:', err);
+        if (formFeedback) {
+          formFeedback.className = 'form-feedback is-error';
+          formFeedback.textContent = err.message || 'Erro ao processar envio. Tente novamente.';
+        }
+      } finally {
+        isSubmitting = false;
+        submitCareerBtn.disabled = false;
+        submitCareerBtn.classList.remove('is-busy');
+        submitCareerBtn.textContent = 'Enviar Currículo';
+      }
+    });
+  }
+
+  // Botão para resetar e enviar outro currículo
+  if (resetCareerFormBtn && careerForm && careerSuccessScreen) {
+    resetCareerFormBtn.addEventListener('click', () => {
+      careerForm.reset();
+      if (fileNameDisplay) fileNameDisplay.textContent = 'Nenhum arquivo escolhido';
+      if (otherRoleGroup) otherRoleGroup.classList.add('is-hidden');
+      if (formFeedback) {
+        formFeedback.className = 'form-feedback';
+        formFeedback.textContent = '';
+      }
+      careerSuccessScreen.classList.add('is-hidden');
+      careerForm.classList.remove('is-hidden');
+    });
+  }
+
+  /* -----------------------------------------------------------
+   * 5. ROLAGEM SUAVE PARA ÂNCORAS (ex: Botão "Visitar" -> #onde-estamos)
+   * ----------------------------------------------------------- */
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const targetId = anchor.getAttribute('href');
+      if (!targetId || targetId === '#') return;
+      const targetEl = document.querySelector(targetId);
+      if (targetEl) {
+        e.preventDefault();
+        if (window.__lenis) {
+          window.__lenis.scrollTo(targetEl, { offset: -20, duration: 1.1 });
+        } else {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
+
+  /* -----------------------------------------------------------
+   * 6. PÁGINA GALERIA (Integração Instagram + Filtros + Lightbox)
+   * ----------------------------------------------------------- */
+  const igFeedGrid = document.getElementById('igFeedGrid');
+  const igFilterBtns = document.querySelectorAll('.ig-filter-btn');
+  const igLightbox = document.getElementById('igLightbox');
+  const igLightboxImg = document.getElementById('igLightboxImg');
+  const igLightboxLink = document.getElementById('igLightboxLink');
+  const igLightboxClose = document.getElementById('igLightboxClose');
+  const igLightboxPrev = document.getElementById('igLightboxPrev');
+  const igLightboxNext = document.getElementById('igLightboxNext');
+
+  if (igFeedGrid) {
+    let activeTiles = () => Array.from(igFeedGrid.querySelectorAll('.ig-post-tile:not(.is-filtered-out)'));
+    let currentLightboxIndex = 0;
+
+    const openLightboxAt = (idx) => {
+      const tiles = activeTiles();
+      if (!tiles.length || !igLightbox || !igLightboxImg) return;
+      currentLightboxIndex = (idx + tiles.length) % tiles.length;
+      const tile = tiles[currentLightboxIndex];
+      const src = tile.getAttribute('data-src') || tile.querySelector('img')?.src || '';
+      const permalink = tile.getAttribute('data-permalink') || 'https://www.instagram.com/thebossburgerjundiai/';
+      igLightboxImg.src = src;
+      if (igLightboxLink) igLightboxLink.href = permalink;
+      igLightbox.classList.remove('is-hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeLightbox = () => {
+      if (!igLightbox) return;
+      igLightbox.classList.add('is-hidden');
+      document.body.style.overflow = '';
+    };
+
+    const bindTileClicks = () => {
+      igFeedGrid.querySelectorAll('.ig-post-tile').forEach((tile) => {
+        tile.onclick = () => {
+          const tiles = activeTiles();
+          const idx = tiles.indexOf(tile);
+          openLightboxAt(idx >= 0 ? idx : 0);
+        };
+      });
+    };
+
+    bindTileClicks();
+
+    // Filtros por categoria
+    igFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter') || 'all';
+        igFilterBtns.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+
+        igFeedGrid.querySelectorAll('.ig-post-tile').forEach((tile) => {
+          const cat = tile.getAttribute('data-category') || 'all';
+          if (filter === 'all' || cat === filter) {
+            tile.classList.remove('is-filtered-out');
+          } else {
+            tile.classList.add('is-filtered-out');
+          }
+        });
+      });
+    });
+
+    if (igLightboxClose) igLightboxClose.addEventListener('click', closeLightbox);
+    if (igLightboxPrev) igLightboxPrev.addEventListener('click', () => openLightboxAt(currentLightboxIndex - 1));
+    if (igLightboxNext) igLightboxNext.addEventListener('click', () => openLightboxAt(currentLightboxIndex + 1));
+
+    if (igLightbox) {
+      igLightbox.addEventListener('click', (e) => {
+        if (e.target === igLightbox) closeLightbox();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!igLightbox || igLightbox.classList.contains('is-hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') openLightboxAt(currentLightboxIndex - 1);
+      if (e.key === 'ArrowRight') openLightboxAt(currentLightboxIndex + 1);
+    });
+
+    // Sincronização opcional automática via DOM seguro (sem innerHTML dinâmico)
+    fetch('/api/instagram')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data || !data.live || !Array.isArray(data.items) || !data.items.length) return;
+        const moreTile = igFeedGrid.querySelector('.ig-more-tile');
+        igFeedGrid.replaceChildren();
+
+        data.items.forEach((item, i) => {
+          try {
+            const srcUrl = new URL(item.src);
+            const linkUrl = new URL(item.permalink || 'https://www.instagram.com/thebossburgerjundiai/');
+            if (srcUrl.protocol !== 'https:' || linkUrl.protocol !== 'https:') return;
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'ig-post-tile';
+            btn.setAttribute('data-category', 'all');
+            btn.setAttribute('data-src', srcUrl.href);
+            btn.setAttribute('data-permalink', linkUrl.href);
+            btn.setAttribute('aria-label', `Abrir foto ${i + 1} do Instagram`);
+
+            const img = document.createElement('img');
+            img.src = srcUrl.href;
+            img.alt = 'Publicação @thebossburgerjundiai';
+            img.loading = 'lazy';
+
+            btn.appendChild(img);
+            igFeedGrid.appendChild(btn);
+          } catch (_) {}
+        });
+
+        if (moreTile) igFeedGrid.appendChild(moreTile);
+        bindTileClicks();
+      })
+      .catch(() => {});
+  }
+
+  /* -----------------------------------------------------------
+   * 7. PÁGINA ENVIAR FEEDBACK (Área do Cliente)
+   * ----------------------------------------------------------- */
+  const feedbackForm = document.getElementById('feedbackForm');
+  const submitFeedbackBtn = document.getElementById('submitFeedbackBtn');
+  const feedbackFormAlert = document.getElementById('feedbackFormAlert');
+  const fbPhoneInput = document.getElementById('fbPhone');
+  const starRatingPicker = document.getElementById('starRatingPicker');
+  const fbStarsInput = document.getElementById('fbStarsInput');
+  const starRatingLabel = document.getElementById('starRatingLabel');
+  const feedbackSuccessModal = document.getElementById('feedbackSuccessModal');
+  const closeFeedbackModalBtn = document.getElementById('closeFeedbackModalBtn');
+  const confirmFeedbackBtn = document.getElementById('confirmFeedbackBtn');
+  const fbModalCode = document.getElementById('fbModalCode');
+
+  if (fbPhoneInput) {
+    fbPhoneInput.addEventListener('input', (e) => {
+      let digits = e.target.value.replace(/\D/g, '').slice(0, 11);
+      if (digits.length > 7) {
+        e.target.value = `${digits.slice(0, 2)} ${digits.slice(2, 3)} ${digits.slice(3, 7)}-${digits.slice(7)}`;
+      } else if (digits.length > 3) {
+        e.target.value = `${digits.slice(0, 2)} ${digits.slice(2)}`;
+      } else {
+        e.target.value = digits;
+      }
+    });
+  }
+
+  function resetStarRating() {
+    if (!fbStarsInput) return;
+    fbStarsInput.value = '0';
+    if (starRatingPicker) {
+      starRatingPicker.querySelectorAll('.star-btn').forEach((b) => b.classList.remove('is-selected'));
+    }
+    if (starRatingLabel) {
+      starRatingLabel.textContent = '0 de 5 estrelas';
+    }
+  }
+
+  if (starRatingPicker && fbStarsInput) {
+    const starBtns = Array.from(starRatingPicker.querySelectorAll('.star-btn'));
+    starBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = parseInt(btn.getAttribute('data-value'), 10) || 0;
+        fbStarsInput.value = String(val);
+        starBtns.forEach((b) => {
+          const bVal = parseInt(b.getAttribute('data-value'), 10) || 0;
+          b.classList.toggle('is-selected', bVal <= val);
+        });
+        if (starRatingLabel) {
+          starRatingLabel.textContent = `${val} de 5 estrela${val > 1 ? 's' : ''}`;
+        }
+        markFieldValid(starRatingPicker, 'group-fbStars');
+      });
+    });
+  }
+
+  async function submitFeedbackWithFailover(payload) {
+    let res;
+    try {
+      res = await fetch('/api/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } catch (_) {}
+
+    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    if ((!res || res.status === 404) && isLocal) {
+      try {
+        res = await fetch('https://www.thebossburger.com.br/api/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (_) {
+        try {
+          res = await fetch('https://thebossburguerjundiai.vercel.app/api/feedback', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } catch (__) {}
+      }
+    }
+
+    if (!res) {
+      throw new Error('Falha de conexão com o servidor. Verifique sua internet e tente novamente.');
+    }
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.success === false) {
+      throw new Error(data.message || 'Não foi possível enviar seu feedback no momento. Tente novamente.');
+    }
+    return data;
+  }
+
+  // Limpeza de erros em tempo real no formulário de Feedback
+  ['fbName', 'fbPhone', 'fbMessage'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', () => {
+        markFieldValid(el, `group-${id}`);
+      });
+    }
+  });
+
+  let isSubmittingFb = false;
+  let lastFbSubmitTime = 0;
+
+  if (feedbackForm && submitFeedbackBtn) {
+    feedbackForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const now = Date.now();
+      if (isSubmittingFb || submitFeedbackBtn.disabled || (now - lastFbSubmitTime < 5000)) return;
+
+      const fbName = document.getElementById('fbName');
+      const fbMessage = document.getElementById('fbMessage');
+      const fbType = document.getElementById('fbType');
+
+      const nameVal = fbName?.value.trim() || '';
+      const phoneVal = fbPhoneInput?.value.trim() || '';
+      const phoneDigits = phoneVal.replace(/\D/g, '');
+      const msgVal = fbMessage?.value.trim() || '';
+      let valid = true;
+      let firstInvalidFb = null;
+
+      if (!nameVal || nameVal.length < 2 || !SAFE_NAME_CLIENT_RE.test(nameVal) || hasClientInjection(nameVal)) {
+        valid = false;
+        markFieldInvalid(fbName, 'group-fbName', 'Por favor, informe um nome válido (apenas letras e espaços).');
+        if (!firstInvalidFb) firstInvalidFb = fbName;
+      } else {
+        markFieldValid(fbName, 'group-fbName');
+      }
+
+      if (phoneVal && (phoneDigits.length < 10 || phoneDigits.length > 11)) {
+        valid = false;
+        markFieldInvalid(fbPhoneInput, 'group-fbPhone', 'Caso informe o telefone, digite DDD + número válido (10 ou 11 dígitos).');
+        if (!firstInvalidFb) firstInvalidFb = fbPhoneInput;
+      } else {
+        markFieldValid(fbPhoneInput, 'group-fbPhone');
+      }
+
+      const starsVal = parseInt(fbStarsInput?.value || '0', 10);
+      if (!Number.isInteger(starsVal) || starsVal < 1 || starsVal > 5) {
+        valid = false;
+        markFieldInvalid(starRatingPicker, 'group-fbStars', 'Por favor, selecione uma avaliação de 1 a 5 estrelas.');
+        if (!firstInvalidFb) firstInvalidFb = starRatingPicker?.querySelector('.star-btn');
+      } else {
+        markFieldValid(starRatingPicker, 'group-fbStars');
+      }
+
+      if (!msgVal || msgVal.length < 5 || hasClientInjection(msgVal)) {
+        valid = false;
+        const msgErr = hasClientInjection(msgVal)
+          ? 'Remova tags HTML, símbolos < > ou comandos não permitidos.'
+          : 'Por favor, escreva sua mensagem (mínimo de 5 caracteres).';
+        markFieldInvalid(fbMessage, 'group-fbMessage', msgErr);
+        if (!firstInvalidFb) firstInvalidFb = fbMessage;
+      } else {
+        markFieldValid(fbMessage, 'group-fbMessage');
+      }
+
+      if (!valid) {
+        if (feedbackFormAlert) {
+          feedbackFormAlert.className = 'form-feedback is-error';
+          feedbackFormAlert.textContent = 'Por favor, corrija os campos destacados acima antes de enviar.';
+        }
+        if (firstInvalidFb && typeof firstInvalidFb.focus === 'function') {
+          firstInvalidFb.focus();
+        }
+        return;
+      }
+
+      isSubmittingFb = true;
+      lastFbSubmitTime = now;
+      submitFeedbackBtn.disabled = true;
+      submitFeedbackBtn.classList.add('is-busy');
+      submitFeedbackBtn.textContent = 'Enviando feedback...';
+      if (feedbackFormAlert) {
+        feedbackFormAlert.className = 'form-feedback';
+        feedbackFormAlert.textContent = '';
+      }
+
+      try {
+        const result = await submitFeedbackWithFailover({
+          website_url: document.getElementById('fbWebsiteUrl')?.value || '',
+          nome: nameVal,
+          contato: phoneVal,
+          estrelasNum: starsVal,
+          tipo: fbType?.value || 'Elogio',
+          descricao: msgVal
+        });
+        resetStarRating();
+
+        const code = result.codigo ? `#BOSS-${result.codigo}` : `#BOSS-${Math.floor(1000 + Math.random() * 9000)}`;
+        if (fbModalCode) fbModalCode.textContent = code;
+
+        if (feedbackSuccessModal) {
+          feedbackSuccessModal.classList.remove('is-hidden');
+          document.documentElement.classList.add('has-site-modal');
+          document.body.classList.add('has-site-modal');
+          if (window.__lenis) window.__lenis.stop();
+          document.querySelectorAll('#app-header, header.site-header, main, footer, #app-footer, .mobile-liquid-nav').forEach((el) => {
+            el.setAttribute('inert', '');
+          });
+
+          const goHomeFromFb = (ev) => {
+            if (ev && ev.preventDefault) ev.preventDefault();
+            feedbackSuccessModal.classList.add('is-hidden');
+            document.documentElement.classList.remove('has-site-modal');
+            document.body.classList.remove('has-site-modal');
+            if (window.__lenis) window.__lenis.start();
+            document.querySelectorAll('#app-header, header.site-header, main, footer, #app-footer, .mobile-liquid-nav').forEach((el) => {
+              el.removeAttribute('inert');
+            });
+            window.location.href = '/';
+          };
+
+          if (confirmFeedbackBtn) confirmFeedbackBtn.onclick = goHomeFromFb;
+          if (closeFeedbackModalBtn) closeFeedbackModalBtn.onclick = goHomeFromFb;
+          feedbackSuccessModal.onclick = (ev) => {
+            if (ev.target === feedbackSuccessModal) goHomeFromFb(ev);
+          };
+        }
+      } catch (err) {
+        if (feedbackFormAlert) {
+          feedbackFormAlert.className = 'form-feedback is-error';
+          feedbackFormAlert.textContent = err.message || 'Erro ao enviar feedback. Tente novamente.';
+        }
+      } finally {
+        isSubmittingFb = false;
+        submitFeedbackBtn.disabled = false;
+        submitFeedbackBtn.classList.remove('is-busy');
+        submitFeedbackBtn.textContent = 'Enviar Feedback';
+      }
+    });
+  }
+});

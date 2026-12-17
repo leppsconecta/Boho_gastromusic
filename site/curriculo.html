@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trabalhe Conosco | THE BOSS — Hamburgueria artesanal no Eloy Chaves</title>
+  <meta name="description" content="Envie seu currículo para o banco de talentos da THE BOSS Burger no Eloy Chaves, Jundiaí." />
+  <link rel="canonical" href="https://www.thebossburger.com.br/trabalhe-conosco" />
+
+  <!-- Open Graph / Facebook / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.thebossburger.com.br/trabalhe-conosco" />
+  <meta property="og:site_name" content="THE BOSS | Hamburgueria artesanal" />
+  <meta property="og:title" content="Trabalhe Conosco | THE BOSS — Hamburgueria artesanal" />
+  <meta property="og:description" content="Envie seu currículo para o banco de talentos da THE BOSS Burger no Eloy Chaves, Jundiaí." />
+  <meta property="og:image" content="https://www.thebossburger.com.br/assets/images/ambiente-1.jpg" />
+  <meta property="og:image:secure_url" content="https://www.thebossburger.com.br/assets/images/ambiente-1.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="576" />
+  <meta property="og:image:alt" content="THE BOSS | Hamburgueria artesanal — Trabalhe Conosco no Eloy Chaves" />
+  <meta property="og:locale" content="pt_BR" />
+
+  <!-- Twitter / X Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Trabalhe Conosco | THE BOSS — Hamburgueria artesanal" />
+  <meta name="twitter:description" content="Envie seu currículo para o banco de talentos da THE BOSS Burger no Eloy Chaves, Jundiaí." />
+  <meta name="twitter:image" content="https://www.thebossburger.com.br/assets/images/ambiente-1.jpg" />
+  <meta name="twitter:image:alt" content="THE BOSS | Hamburgueria artesanal — Trabalhe Conosco no Eloy Chaves" />
+
+  <meta name="theme-color" content="#15370D" />
+  <meta name="msapplication-TileColor" content="#15370D" />
+
+  <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="trabalhe-conosco">
+
+  <!-- Header Reutilizável (/components/header.html) -->
+  <div id="app-header"></div>
+
+  <main class="page-main">
+    <section class="section-block theme-light career-page-section page-hero-spacing">
+      <div class="container">
+        <div class="section-header section-header-career reveal-up">
+          <h1 class="sr-only">Enviar Currículo — THE BOSS Burger</h1>
+          <span class="badge-pill">Área do Cliente</span>
+          <p class="section-subtitle">
+            Envie seu currículo para o banco de talentos da <strong>THE BOSS Burger</strong> no Eloy Chaves, Jundiaí. Preencha os campos abaixo e anexe seu arquivo.
+          </p>
+        </div>
+
+        <div class="career-page-wrapper reveal-up" style="--delay: 0.1s">
+          <div class="jobs-form-card">
+            <form id="careerForm" class="career-form" novalidate>
+              <!-- Honeypot Anti-Bot Invisível -->
+              <div class="hp-trap" aria-hidden="true">
+                <label for="careerWebsiteUrl">Website</label>
+                <input type="text" id="careerWebsiteUrl" name="website_url" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <!-- Nome Completo -->
+              <div class="form-group" id="group-fullName">
+                <label for="fullName" class="form-label">Nome Completo <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  class="form-control"
+                  placeholder="Seu nome completo"
+                  autocomplete="name"
+                  maxlength="100"
+                  pattern="^[A-Za-zÀ-ÖØ-öø-ÿ\s.'-]{3,100}$"
+                  title="Digite seu nome completo (mínimo de 3 caracteres, sem tags ou caracteres especiais)"
+                  required
+                />
+                <span class="field-error-msg" id="err-fullName">Por favor, informe seu nome completo (mínimo de 3 caracteres).</span>
+              </div>
+
+              <!-- Telefone / WhatsApp -->
+              <div class="form-group" id="group-phone">
+                <label for="phone" class="form-label">Telefone / WhatsApp <span class="req">*</span></label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  class="form-control"
+                  placeholder="11 9 1234-5678"
+                  autocomplete="tel"
+                  inputmode="numeric"
+                  maxlength="18"
+                  required
+                />
+                <span class="field-error-msg" id="err-phone">Por favor, informe um telefone válido com DDD (ex: 11 9 1234-5678).</span>
+              </div>
+
+              <!-- Sexo -->
+              <div class="form-group" id="group-gender">
+                <span class="form-label">Sexo <span class="req">*</span></span>
+                <div class="radio-group radio-inline" id="radioGroupGender">
+                  <label class="radio-option">
+                    <input type="radio" name="gender" value="Masculino" required />
+                    <span class="radio-custom"></span>
+                    <span>Masculino</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="gender" value="Feminino" required />
+                    <span class="radio-custom"></span>
+                    <span>Feminino</span>
+                  </label>
+                </div>
+                <span class="field-error-msg" id="err-gender">Por favor, selecione uma opção.</span>
+              </div>
+
+              <!-- Faixa Etária (2 colunas) -->
+              <div class="form-group" id="group-ageRange">
+                <span class="form-label">Faixa Etária <span class="req">*</span></span>
+                <div class="radio-group radio-grid-2" id="radioGroupAge">
+                  <label class="radio-option">
+                    <input type="radio" name="ageRange" value="13 a 17 anos" required />
+                    <span class="radio-custom"></span>
+                    <span>13 a 17 anos</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="ageRange" value="18 a 24 anos" required />
+                    <span class="radio-custom"></span>
+                    <span>18 a 24 anos</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="ageRange" value="25 a 34 anos" required />
+                    <span class="radio-custom"></span>
+                    <span>25 a 34 anos</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="ageRange" value="35 a 44 anos" required />
+                    <span class="radio-custom"></span>
+                    <span>35 a 44 anos</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="ageRange" value="45 a 54 anos" required />
+                    <span class="radio-custom"></span>
+                    <span>45 a 54 anos</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="ageRange" value="+ de 60 anos" required />
+                    <span class="radio-custom"></span>
+                    <span>+ de 60 anos</span>
+                  </label>
+                </div>
+                <span class="field-error-msg" id="err-ageRange">Por favor, selecione sua faixa etária.</span>
+              </div>
+
+              <!-- Cidade e Bairro -->
+              <div class="form-row">
+                <div class="form-group" id="group-city">
+                  <label for="city" class="form-label">Cidade <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="city"
+                    name="city"
+                    class="form-control"
+                    placeholder="Ex: Jundiaí"
+                    maxlength="60"
+                    pattern="^[A-Za-zÀ-ÖØ-öø-ÿ0-9\s.'-]{2,60}$"
+                    required
+                  />
+                  <span class="field-error-msg" id="err-city">Informe sua cidade.</span>
+                </div>
+
+                <div class="form-group" id="group-neighborhood">
+                  <label for="neighborhood" class="form-label">Bairro <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="neighborhood"
+                    name="neighborhood"
+                    class="form-control"
+                    placeholder="Ex: Eloy Chaves"
+                    maxlength="60"
+                    pattern="^[A-Za-zÀ-ÖØ-öø-ÿ0-9\s.'-]{2,60}$"
+                    required
+                  />
+                  <span class="field-error-msg" id="err-neighborhood">Informe seu bairro.</span>
+                </div>
+              </div>
+
+              <!-- Cargo de Interesse -->
+              <div class="form-group" id="group-role">
+                <label for="roleSelect" class="form-label">Cargo de Interesse <span class="req">*</span></label>
+                <div class="select-wrapper">
+                  <select id="roleSelect" name="role" class="form-control form-select" required>
+                    <option value="" disabled selected>Selecione o cargo</option>
+                    <option value="Chapeiro(a)">Chapeiro(a)</option>
+                    <option value="Auxiliar de Cozinha">Auxiliar de Cozinha</option>
+                    <option value="Montador(a) de Lanches / Expedição">Montador(a) de Lanches / Expedição</option>
+                    <option value="Garçom / Garçonete">Garçom / Garçonete</option>
+                    <option value="Atendente / Caixa">Atendente / Caixa</option>
+                    <option value="Barman / Bebidas & Sobremesas">Barman / Bebidas &amp; Sobremesas</option>
+                    <option value="Motoboy / Entregador(a)">Motoboy / Entregador(a)</option>
+                    <option value="Auxiliar de Limpeza / Copa">Auxiliar de Limpeza / Copa</option>
+                    <option value="Gerente / Líder de Turno">Gerente / Líder de Turno</option>
+                    <option value="Outro">Outro</option>
+                  </select>
+                </div>
+                <span class="field-error-msg" id="err-role">Selecione o cargo de interesse.</span>
+              </div>
+
+              <!-- Campo extra quando seleciona "Outro" -->
+              <div id="otherRoleGroup" class="form-group is-hidden">
+                <label for="otherRole" class="form-label">Qual cargo? <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="otherRole"
+                  name="otherRole"
+                  class="form-control"
+                  placeholder="Digite o cargo desejado"
+                  maxlength="80"
+                  pattern="^[A-Za-zÀ-ÖØ-öø-ÿ0-9\s.'-]{2,80}$"
+                />
+                <span class="field-error-msg" id="err-otherRole">Especifique o cargo pretendido.</span>
+              </div>
+
+              <!-- Mensagem Adicional -->
+              <div class="form-group" id="group-message">
+                <label for="message" class="form-label">Mensagem Adicional (opcional)</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  class="form-control form-textarea"
+                  placeholder="Conte-nos um pouco sobre suas experiências profissionais, disponibilidade de horário ou motivação para trabalhar na THE BOSS Burger"
+                  maxlength="1000"
+                ></textarea>
+                <span class="field-error-msg" id="err-message">Remova tags HTML ou comandos não permitidos da mensagem.</span>
+              </div>
+
+              <!-- Anexar Currículo (OBRIGATÓRIO) -->
+              <div class="form-group" id="group-resumeFile">
+                <label for="resumeFile" class="form-label">Anexar Currículo <span class="req">*</span> (PDF, Word ou Imagem — máx. 5MB)</label>
+                <label for="resumeFile" class="file-upload-box">
+                  <input
+                    type="file"
+                    id="resumeFile"
+                    name="resumeFile"
+                    accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png"
+                    class="file-input-hidden"
+                    required
+                  />
+                  <span class="file-btn-text">Escolher arquivo</span>
+                  <span id="fileNameDisplay" class="file-name-text">Nenhum arquivo escolhido</span>
+                </label>
+                <span class="field-error-msg" id="err-resumeFile">Por favor, anexe o arquivo do seu currículo (PDF, Word ou Imagem até 5MB).</span>
+              </div>
+
+              <!-- Feedback Geral do Formulário -->
+              <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+
+              <!-- Botão Enviar Currículo -->
+              <button type="submit" id="submitCareerBtn" class="btn btn-submit-career">
+                Enviar Currículo
+              </button>
+
+              <p class="form-security-note">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>Seus dados são protegidos e enviados diretamente ao banco de recrutamento da THE BOSS Burger.</span>
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Popup de Sucesso (Discreto, Menor e Pontual) -->
+  <div id="careerSuccessModal" class="success-modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="success-modal-box success-modal-compact">
+      <button type="button" id="closeSuccessModalBtn" class="modal-close-btn" aria-label="Fechar">
+        &times;
+      </button>
+
+      <div class="modal-icon-badge-compact">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+
+      <h3 id="modalTitle" class="modal-title-compact">Currículo Enviado!</h3>
+
+      <p class="modal-text-compact">
+        Currículo enviado com sucesso (Protocolo <strong id="modalProtocol">#BOSS-2026</strong>)! Entraremos em contato caso seu perfil seja selecionado.
+      </p>
+
+      <button type="button" id="confirmSuccessBtn" class="btn btn-primary btn-modal-done">
+        Entendido
+      </button>
+    </div>
+  </div>
+
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="/components/reusable.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/ios-select.js"></script>
+</body>
+</html>

@@ -1,0 +1,1011 @@
+:root {
+  --bg-page: #0a1408;
+  --bg-card: #12210e;
+  --bg-subtle: #182b13;
+  --border-color: rgba(212, 175, 55, 0.22);
+  --border-strong: rgba(212, 175, 55, 0.42);
+  --text-primary: #f5f2ea;
+  --text-muted: #b7c2b2;
+  --boss-gold: #d4af37;
+  --boss-green: #22c55e;
+  --boss-green-dark: #15803d;
+  --boss-red: #ef4444;
+  --boss-red-dark: #b91c1c;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: radial-gradient(circle at top, #173410 0%, var(--bg-page) 68%);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.has-modal-open {
+  overflow: hidden;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.confirm-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 28px 16px;
+}
+
+@media (min-width: 980px) {
+  .confirm-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 480px) minmax(0, 490px);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    justify-content: center;
+    padding: 36px 24px;
+    gap: 16px 28px;
+  }
+
+  .confirm-shell:has(.pdf-preview-panel.is-hidden) {
+    grid-template-columns: minmax(0, 480px);
+  }
+
+  .confirm-card {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .confirm-info-cta {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 0;
+  }
+
+  .pdf-preview-panel {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+.confirm-card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 28px 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.confirm-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.confirm-brand-logo-wrap {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  padding-bottom: 4px;
+  margin-bottom: 18px;
+  border-bottom: none;
+}
+
+.confirm-brand-logo {
+  display: block;
+  width: 175px;
+  max-width: 72%;
+  height: auto;
+  object-fit: contain;
+}
+
+.confirm-brand-crown {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid var(--border-strong);
+  color: var(--boss-gold);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  padding: 6px;
+}
+
+.confirm-brand-crown svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.confirm-brand-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--text-primary);
+}
+
+.confirm-brand-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.confirm-header-block {
+  margin-bottom: 18px;
+}
+
+.confirm-code-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid var(--border-strong);
+  color: var(--boss-gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+.confirm-title {
+  margin: 0 0 6px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.confirm-subtitle {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.reserva-summary-grid {
+  margin: 0 0 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.summary-item {
+  background: var(--bg-subtle);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.summary-item.is-full {
+  grid-column: 1 / -1;
+}
+
+.summary-item dt {
+  margin: 0 0 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.summary-item dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.tolerance-note {
+  margin: 0 0 22px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: rgba(212, 175, 55, 0.09);
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  font-size: 13px;
+  color: #f3e4b2;
+  text-align: center;
+}
+
+.action-buttons-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.btn-confirm-main,
+.btn-cancel-main,
+.btn-modal-back,
+.btn-modal-proceed,
+.btn-secondary-link {
+  border: 0;
+  border-radius: 10px;
+  padding: 13px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.14s ease, opacity 0.14s ease, background-color 0.14s ease;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn-confirm-main {
+  background: var(--boss-green);
+  color: #06210e;
+}
+
+.btn-confirm-main:hover {
+  background: #2bd469;
+}
+
+.btn-cancel-main {
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+
+.btn-cancel-main:hover {
+  background: rgba(239, 68, 68, 0.24);
+}
+
+.btn-secondary-link {
+  display: inline-block;
+  margin-top: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.answered-banner {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--bg-subtle);
+  text-align: center;
+}
+
+.answered-banner.is-confirmed {
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.answered-banner.is-canceled {
+  border-color: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.answered-title {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+
+.answered-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.answered-meta {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--boss-gold);
+}
+
+.answered-alter-note {
+  margin: 10px 0 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.answered-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.btn-answered-wa {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 9px;
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  color: #86efac;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.14s ease;
+}
+
+.btn-answered-wa:hover {
+  background: rgba(34, 197, 94, 0.26);
+}
+
+.btn-new-reserva-link {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 9px;
+  background: rgba(212, 175, 55, 0.16);
+  border: 1px solid var(--border-strong);
+  color: var(--boss-gold);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.14s ease;
+}
+
+.btn-new-reserva-link:hover {
+  background: rgba(212, 175, 55, 0.28);
+}
+
+.pdf-preview-tip {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.confirm-info-cta {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 4px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: center;
+}
+
+.info-cta-line {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.info-cta-line strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.info-cta-link {
+  color: var(--boss-gold);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.info-cta-link:hover {
+  text-decoration: underline;
+}
+
+.info-cta-address-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--boss-gold);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.info-cta-address-btn:hover {
+  opacity: 0.88;
+}
+
+.route-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.btn-route-option {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.btn-route-option:hover {
+  border-color: var(--boss-gold);
+  background: rgba(212, 175, 55, 0.12);
+}
+
+/* ==========================================================================
+   Prévia do Comprovante PDF (Modelo A4 THE BOSS) & @media print
+   ========================================================================== */
+
+.pdf-preview-panel {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 980px) {
+  .pdf-preview-panel {
+    max-width: 490px;
+  }
+}
+
+.pdf-preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.pdf-preview-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.btn-print-reserva {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: rgba(212, 175, 55, 0.16);
+  color: var(--boss-gold);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.btn-print-reserva:hover {
+  background: rgba(212, 175, 55, 0.28);
+}
+
+.btn-print-reserva svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.print-receipt {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 14px;
+  width: 100%;
+  background: #ffffff;
+  color: #111827;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.print-receipt-top {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.print-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid #e5e7eb;
+}
+
+.print-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.print-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  display: block;
+}
+
+.print-company-name {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #111827;
+}
+
+.print-company-sub {
+  font-size: 12px;
+  color: #4b5563;
+}
+
+.print-greeting-box {
+  text-align: center;
+  padding: 10px 12px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+}
+
+.print-greeting-title {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #111827;
+}
+
+.print-greeting-sub {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  margin-top: 3px;
+}
+
+.print-code-box {
+  text-align: center;
+  padding: 10px 14px;
+  border: 2px dashed #111827;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.print-code-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b7280;
+  margin-bottom: 2px;
+}
+
+.print-code-value {
+  display: block;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+  color: #111827;
+}
+
+.print-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+.print-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.print-detail-item.is-full {
+  grid-column: 1 / -1;
+}
+
+.print-desc-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.42;
+  color: #1f2937;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.print-detail-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b7280;
+}
+
+.print-detail-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+  word-break: break-word;
+}
+
+.print-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.print-cta-box {
+  text-align: center;
+  padding: 9px 12px;
+  border-radius: 6px;
+  background: #f3f4f6;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.print-footer {
+  padding-top: 10px;
+  border-top: 1.5px solid #e5e7eb;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #4b5563;
+}
+
+.print-dev-credit {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 10px;
+  color: #6b7280;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 12mm !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .confirm-shell {
+    display: block !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+
+  .confirm-card,
+  .pdf-preview-toolbar,
+  .pdf-preview-tip,
+  .confirm-info-cta,
+  .modal-backdrop {
+    display: none !important;
+  }
+
+  .pdf-preview-panel {
+    display: block !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+
+  .print-receipt {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 0 12mm 0 !important;
+    max-height: 270mm;
+    overflow: hidden;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .print-logo {
+    width: 52px;
+    height: 52px;
+  }
+
+  .print-company-name {
+    font-size: 16pt;
+  }
+
+  .print-company-sub,
+  .print-footer {
+    font-size: 10.5pt;
+  }
+
+  .print-greeting-title {
+    font-size: 22pt;
+  }
+
+  .print-greeting-sub {
+    font-size: 13pt;
+  }
+
+  .print-code-label {
+    font-size: 10pt;
+  }
+
+  .print-code-value {
+    font-size: 36pt;
+  }
+
+  .print-detail-label {
+    font-size: 9.5pt;
+  }
+
+  .print-detail-value,
+  .print-cta-box {
+    font-size: 12.5pt;
+  }
+
+  .print-desc-text {
+    font-size: 12pt;
+  }
+
+  .print-dev-credit {
+    position: fixed;
+    left: 12mm;
+    right: 12mm;
+    bottom: 8mm;
+    margin-top: 0;
+    padding-top: 6px;
+    border-top: 1px solid #e5e7eb;
+    background: #ffffff;
+    text-align: center;
+    font-size: 9.5pt;
+    color: #6b7280;
+  }
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 10, 3, 0.78);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.modal-backdrop.is-open {
+  display: flex;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 400px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.modal-box-result {
+  text-align: center;
+  max-width: 440px;
+}
+
+.modal-box-result.is-receipt-mode {
+  max-width: 520px;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.modal-box-result .modal-actions {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.result-receipt-preview {
+  margin: 0 0 18px;
+  text-align: left;
+}
+
+.modal-receipt-clone {
+  min-height: auto;
+  padding: 18px 16px;
+  gap: 12px;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.modal-receipt-clone .print-receipt-top {
+  gap: 10px;
+}
+
+.modal-receipt-clone .print-code-value {
+  font-size: 28px;
+}
+
+.modal-receipt-clone .print-greeting-title {
+  font-size: 16px;
+}
+
+.btn-modal-print {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(212, 175, 55, 0.16);
+  border: 1px solid var(--border-strong);
+  color: var(--boss-gold);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.btn-modal-print:hover {
+  background: rgba(212, 175, 55, 0.28);
+}
+
+.btn-modal-print svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.result-modal-badge {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 800;
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(34, 197, 94, 0.48);
+  color: #86efac;
+}
+
+.result-modal-badge.is-canceled {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.48);
+  color: #fca5a5;
+}
+
+.modal-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.modal-text {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.modal-error {
+  margin: 0 0 14px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fecaca;
+  font-size: 13px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-modal-back {
+  background: var(--bg-subtle);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text-primary);
+}
+
+.btn-modal-proceed {
+  background: var(--boss-green);
+  color: #06210e;
+}
+
+.btn-modal-proceed.is-danger {
+  background: var(--boss-red);
+  color: #ffffff;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .confirm-shell {
+    padding: 18px 14px 28px;
+    gap: 20px;
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+
+  .confirm-card {
+    max-width: none;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .pdf-preview-panel,
+  .confirm-info-cta {
+    max-width: none;
+    width: 100%;
+  }
+
+  .print-receipt {
+    padding: 18px 14px;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .action-buttons-box {
+    grid-template-columns: 1fr;
+  }
+}

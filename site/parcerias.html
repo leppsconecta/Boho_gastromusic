@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parcerias | THE BOSS — Hamburgueria artesanal no Eloy Chaves</title>
+  <meta name="description" content="Quer ser parceiro da THE BOSS Burger em Jundiaí? Envie sua proposta de parceria para influencers, música, serviços ou produtos." />
+  <link rel="canonical" href="https://www.thebossburguerjundiai.com.br/parcerias" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.thebossburguerjundiai.com.br/parcerias" />
+  <meta property="og:site_name" content="THE BOSS | Hamburgueria artesanal" />
+  <meta property="og:title" content="Parcerias | THE BOSS — Hamburgueria artesanal" />
+  <meta property="og:description" content="Envie sua proposta de parceria para a THE BOSS Burger no Eloy Chaves, Jundiaí." />
+  <meta property="og:image" content="https://www.thebossburguerjundiai.com.br/assets/images/ambiente-1.jpg" />
+  <meta property="og:locale" content="pt_BR" />
+
+  <meta name="theme-color" content="#15370D" />
+  <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="parcerias">
+
+  <!-- Header Reutilizável -->
+  <div id="app-header"></div>
+
+  <main class="page-main">
+    <section class="section-block theme-light career-page-section page-hero-spacing">
+      <div class="container">
+        <div class="section-header section-header-career reveal-up">
+          <h1 class="sr-only">Parcerias — THE BOSS Burger</h1>
+          <span class="badge-pill">Parcerias</span>
+          <p class="section-subtitle">
+            Quer construir algo junto com a <strong>THE BOSS Burger</strong>? Envie sua proposta de parceria para influencers, música ao vivo, serviços, produtos ou eventos.
+          </p>
+        </div>
+
+        <div class="career-page-wrapper reveal-up" style="--delay: 0.1s">
+          <div class="jobs-form-card">
+            <form id="parceriaForm" class="career-form" novalidate>
+
+              <!-- Honeypot Anti-Bot Invisível -->
+              <div class="hp-trap" aria-hidden="true">
+                <label for="parWebsiteUrl">Website</label>
+                <input type="text" id="parWebsiteUrl" name="website_url" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <!-- Nome -->
+              <div class="form-group" id="group-parNome">
+                <label for="parNome" class="form-label">Nome <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="parNome"
+                  name="nome"
+                  class="form-control"
+                  placeholder="Seu nome ou nome da empresa"
+                  autocomplete="name"
+                  minlength="2"
+                  maxlength="100"
+                  required
+                />
+                <span class="field-error-msg" id="err-parNome">Informe um nome válido (apenas letras e espaços, mínimo de 2 caracteres).</span>
+              </div>
+
+              <!-- Telefone -->
+              <div class="form-group" id="group-parTelefone">
+                <label for="parTelefone" class="form-label">Telefone / WhatsApp <span class="req">*</span></label>
+                <input
+                  type="tel"
+                  id="parTelefone"
+                  name="telefone"
+                  class="form-control"
+                  placeholder="(11) 99999-9999"
+                  autocomplete="tel"
+                  inputmode="numeric"
+                  maxlength="18"
+                  required
+                />
+                <span class="field-error-msg" id="err-parTelefone">Informe um telefone válido com DDD (10 ou 11 dígitos).</span>
+              </div>
+
+              <!-- Tipo de Parceria -->
+              <div class="form-group" id="group-parTipo">
+                <label for="parTipo" class="form-label">Tipo de parceria <span class="req">*</span></label>
+                <div class="select-wrapper">
+                  <select id="parTipo" name="tipo_parceria" class="form-control form-select" required>
+                    <option value="Influencers" selected>Influencers</option>
+                    <option value="Música">Música</option>
+                    <option value="Serviço">Serviço</option>
+                    <option value="Produto">Produto</option>
+                    <option value="Outros">Outros</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Instagram + Adicionar outro -->
+              <div class="form-group" id="group-parInstagram">
+                <label for="parInstagram" class="form-label">Instagram</label>
+                <input
+                  type="text"
+                  id="parInstagram"
+                  name="instagram"
+                  class="form-control"
+                  placeholder="@seuperfil"
+                  maxlength="120"
+                />
+                <div id="parExtraLinksContainer" style="display:flex;flex-direction:column;gap:8px;margin-top:8px;"></div>
+                <button type="button" id="btnAddParExtra" style="align-self:flex-start;margin-top:6px;background:transparent;border:none;padding:0;color:#15370D;font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer;">+ Adicionar outro</button>
+              </div>
+
+              <!-- Descrição -->
+              <div class="form-group" id="group-parDescricao">
+                <label for="parDescricao" class="form-label">Descrição <span class="req">*</span></label>
+                <textarea
+                  id="parDescricao"
+                  name="descricao"
+                  rows="5"
+                  class="form-control form-textarea"
+                  placeholder="Conte sobre sua proposta, público, formato ou disponibilidade..."
+                  minlength="5"
+                  maxlength="1500"
+                  required
+                ></textarea>
+                <span class="field-error-msg" id="err-parDescricao">Descreva sua proposta (mínimo de 5 caracteres).</span>
+              </div>
+
+              <!-- Feedback de Erro/Status -->
+              <div id="parceriaFormAlert" class="form-feedback" role="status" aria-live="polite"></div>
+
+              <button type="submit" id="submitParceriaBtn" class="btn btn-submit-career">
+                Enviar Proposta
+              </button>
+
+              <p class="form-security-note">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>Sua proposta é analisada diretamente pela equipe da THE BOSS Burger.</span>
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Discreto de Sucesso da Parceria -->
+  <div id="parceriaSuccessModal" class="success-modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="parModalTitle">
+    <div class="success-modal-box success-modal-compact">
+      <button type="button" id="closeParceriaModalBtn" class="modal-close-btn" aria-label="Fechar">
+        &times;
+      </button>
+
+      <div class="modal-icon-badge-compact">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+
+      <h3 id="parModalTitle" class="modal-title-compact">Proposta Enviada!</h3>
+
+      <p class="modal-text-compact">
+        Recebemos sua proposta de parceria (Código <strong id="parModalCode">#BOSS</strong>)! Nossa equipe entrará em contato em breve.
+      </p>
+
+      <button type="button" id="confirmParceriaBtn" class="btn btn-primary btn-modal-done">
+        Entendido
+      </button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="/components/reusable.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/ios-select.js"></script>
+  <script src="/js/parcerias-public.js"></script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE BOSS | Hamburgueria artesanal</title>
+  <meta name="description" content="THE BOSS Burger — Hamburgueria Artesanal Premium no Eloy Chaves, Jundiaí. Ingredientes selecionados, hambúrgueres artesanais e ambiente sofisticado na Rua Nancy Carlota Netto, 20." />
+  <link rel="canonical" href="https://www.thebossburguerjundiai.com.br/" />
+
+  <!-- Open Graph / Facebook / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.thebossburguerjundiai.com.br/" />
+  <meta property="og:site_name" content="THE BOSS | Hamburgueria artesanal" />
+  <meta property="og:title" content="THE BOSS | Hamburgueria artesanal" />
+  <meta property="og:description" content="Hamburgueria artesanal premium no Eloy Chaves, Jundiaí. Ingredientes selecionados, sabor autêntico e experiência única na Rua Nancy Carlota Netto, 20." />
+  <meta property="og:image" content="https://www.thebossburguerjundiai.com.br/assets/images/ambiente-1.jpg" />
+  <meta property="og:image:secure_url" content="https://www.thebossburguerjundiai.com.br/assets/images/ambiente-1.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="576" />
+  <meta property="og:image:alt" content="THE BOSS | Hamburgueria artesanal no Eloy Chaves, Jundiaí" />
+  <meta property="og:locale" content="pt_BR" />
+
+  <!-- Twitter / X Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="THE BOSS | Hamburgueria artesanal" />
+  <meta name="twitter:description" content="Hamburgueria artesanal premium no Eloy Chaves, Jundiaí. Ingredientes selecionados, sabor autêntico e experiência única na Rua Nancy Carlota Netto, 20." />
+  <meta name="twitter:image" content="https://www.thebossburguerjundiai.com.br/assets/images/ambiente-1.jpg" />
+  <meta name="twitter:image:alt" content="THE BOSS | Hamburgueria artesanal no Eloy Chaves, Jundiaí" />
+
+  <meta name="theme-color" content="#15370D" />
+  <meta name="msapplication-TileColor" content="#15370D" />
+
+  <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="home">
+
+  <!-- ABERTURA DO SITE (Efeito Obturador de Câmera) -->
+  <div id="siteIntro" class="site-intro" role="dialog" aria-modal="true" aria-label="THE BOSS Burger">
+    <canvas id="introShutterCanvas" class="intro-shutter-canvas"></canvas>
+  </div>
+
+  <!-- Header Reutilizável (/components/header.html) -->
+  <div id="app-header"></div>
+
+  <main>
+    <!-- HERO: Carrossel Horizontal Fullscreen Contínuo de Produtos (Sem indicadores, sem nomes nos hambúrgueres) -->
+    <section class="hero-fullsize hero-products-carousel" aria-label="THE BOSS Burger — Hamburgueria Premium">
+      <div class="hero-carousel-viewport">
+        <div class="hero-carousel-track">
+          <!-- Sequência Principal (10 Produtos) -->
+          <div class="hero-product-frame">
+            <img src="/assets/images/burger-duplo-cheddar.jpg" alt="Hambúrguer artesanal THE BOSS Burger" loading="eager" />
+          </div>
+          <div class="hero-product-frame">
+            <img src="/assets/images/burger-brie-bacon.jpg" alt="Hambúrguer artesanal THE BOSS Burger" loading="eager" />
+          </div>
+          <div class="hero-product-frame">
+            <img src="/assets/images/fritas-costela-cream-cheese.jpg" alt="Porção artesanal THE BOSS Burger" loading="eager" />
+          </div>
+          <div class="hero-product-frame">
+            <img src="/assets/images/burger-crispy-onion.jpg" alt="Hambúrguer artesanal THE BOSS Burger" loading="eager" />
+          </div>
+          <div class="hero-product-frame">
+            <img src="/assets/images/fritas-cheddar-bacon.jpg" alt="Porção artesanal THE BOSS Burger" loading="lazy" />
+          </div>
+          <div class="hero-product-frame">
+            <img src="/assets/images/burger-salada-artesanal.jpg" alt="Hambúrguer artesanal THE BOSS Burger" loading="lazy" />
+          </div>
+          <div class="hero-product-frame">
+            <img src="/assets/images/fritas-rusticas-trufadas.jpg" alt="Batatas rústicas THE BOSS Burger" loading="lazy" />
+          </div>
+          <div class="hero-product-frame">
+            <img src="/assets/images/almofadinhas-queijo-gouda.jpg" alt="Entrada artesanal THE BOSS Burger" loading="lazy" />
+          </div>
+          <div class="hero-product-frame">
+            <img src="/assets/images/bolinhos-artesanais.jpg" alt="Entrada especial THE BOSS Burger" loading="lazy" />
+          </div>
+          <div class="hero-product-frame">
+            <img src="/assets/images/batata-frita-crocante.jpg" alt="Batatas crocantes THE BOSS Burger" loading="lazy" />
+          </div>
+
+          <!-- Sequência Espelhada para Deslizamento Infinito Contínuo -->
+          <div class="hero-product-frame" aria-hidden="true">
+            <img src="/assets/images/burger-duplo-cheddar.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="hero-product-frame" aria-hidden="true">
+            <img src="/assets/images/burger-brie-bacon.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="hero-product-frame" aria-hidden="true">
+            <img src="/assets/images/fritas-costela-cream-cheese.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="hero-product-frame" aria-hidden="true">
+            <img src="/assets/images/burger-crispy-onion.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="hero-product-frame" aria-hidden="true">
+            <img src="/assets/images/fritas-cheddar-bacon.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="hero-product-frame" aria-hidden="true">
+            <img src="/assets/images/burger-salada-artesanal.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="hero-product-frame" aria-hidden="true">
+            <img src="/assets/images/fritas-rusticas-trufadas.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="hero-product-frame" aria-hidden="true">
+            <img src="/assets/images/almofadinhas-queijo-gouda.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="hero-product-frame" aria-hidden="true">
+            <img src="/assets/images/bolinhos-artesanais.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="hero-product-frame" aria-hidden="true">
+            <img src="/assets/images/batata-frita-crocante.jpg" alt="" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Botões Sobrepostos no Hero (Apenas imagem no fundo + CTAs Pedir Agora e Visitar) -->
+      <div class="hero-content-overlay">
+        <div class="container hero-content-inner reveal-up">
+          <h1 class="sr-only">THE BOSS Burger — Hamburgueria Artesanal no Eloy Chaves, Jundiaí</h1>
+
+          <div class="hero-cta-group">
+            <a href="https://pedido.anota.ai/loja/the-boss-burger-2?referer=gbp_anota" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-hero-order">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+              <span>Pedir Agora</span>
+            </a>
+
+            <a href="https://maps.app.goo.gl/EkQsfZuJAwQgs3Eq9" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-hero-visit">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Visitar</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2 (Cor Clara Creme #FFF2B4): Experiência & Cardápio -->
+    <section class="section-block theme-cream">
+      <div class="container">
+        <div class="section-header section-header-clean reveal-up">
+          <span class="badge-pill">Experiência THE BOSS</span>
+          <h2 class="section-title">Sabor Artesanal no Eloy Chaves</h2>
+          <p class="section-subtitle">
+            Carnes nobres selecionadas, pães artesanais macios, acompanhamentos autorais e um espaço pensado nos mínimos detalhes para receber você em Jundiaí.
+          </p>
+          <div class="center-actions center-actions-row">
+            <a href="https://pedido.anota.ai/loja/the-boss-burger-2?referer=gbp_anota" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <span>Acessar Cardápio</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="/galeria" class="btn btn-outline">
+              <span>Ver Galeria</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO EXCLUSIVA MOBILE (Abaixo da 2ª seção — Cor 1 Verde Escuro): Nossa Casa em Carrossel Full-Width -->
+    <section class="section-block theme-forest section-nossa-casa-mobile" aria-label="Nossa Casa">
+      <div class="container">
+        <div class="section-header section-header-clean reveal-up">
+          <span class="badge-pill">Ambiente Premium</span>
+          <h2 class="section-title">Nossa Casa</h2>
+          <p class="section-subtitle">
+            Uma experiência inesquecível em um ambiente premium, pensado em cada detalhe para receber você no Eloy Chaves.
+          </p>
+        </div>
+      </div>
+
+      <!-- Carrossel Horizontal Full-Width (100vw, sem container) Passando Suavemente -->
+      <div class="house-carousel-viewport">
+        <div class="house-carousel-track">
+          <div class="house-carousel-frame">
+            <img src="/assets/images/ambiente-1.jpg" alt="Ambiente THE BOSS Burger Jundiaí" loading="lazy" />
+          </div>
+          <div class="house-carousel-frame">
+            <img src="/assets/images/ambiente-2.jpg" alt="Salão THE BOSS Burger" loading="lazy" />
+          </div>
+          <div class="house-carousel-frame">
+            <img src="/assets/images/ambiente-3.jpg" alt="Interior THE BOSS Burger" loading="lazy" />
+          </div>
+          <div class="house-carousel-frame">
+            <img src="/assets/images/ambiente-4.jpg" alt="Arquitetura THE BOSS Burger" loading="lazy" />
+          </div>
+
+          <!-- Sequência Espelhada para Deslizamento Infinito Suave -->
+          <div class="house-carousel-frame" aria-hidden="true">
+            <img src="/assets/images/ambiente-1.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="house-carousel-frame" aria-hidden="true">
+            <img src="/assets/images/ambiente-2.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="house-carousel-frame" aria-hidden="true">
+            <img src="/assets/images/ambiente-3.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="house-carousel-frame" aria-hidden="true">
+            <img src="/assets/images/ambiente-4.jpg" alt="" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3 (Cor Verde Escuro #15370D): Onde estamos em Jundiaí -->
+    <section id="onde-estamos" class="section-block theme-forest">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <h2 class="section-title">Onde estamos em Jundiaí</h2>
+          <p class="section-subtitle">
+            Localização privilegiada no Eloy Chaves. Venha nos visitar, peça pelo delivery ou fale conosco.
+          </p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-info-panel reveal-up" style="--delay: 0.1s">
+            <div class="info-card">
+              <div class="info-item">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div class="info-text">
+                  <span class="info-label">Endereço • Jundiaí</span>
+                  <strong class="info-value">Rua Nancy Carlota Netto, 20</strong>
+                  <span class="info-sub">Eloy Chaves - Jundiaí / SP</span>
+                </div>
+              </div>
+
+              <div class="info-divider"></div>
+
+              <div class="info-item">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.031 2C6.508 2 2.023 6.485 2.023 12.008c0 1.766.461 3.49 1.337 5.01L2 22l5.122-1.343a9.97 9.97 0 0 0 4.909 1.292h.004c5.522 0 10.007-4.485 10.007-10.008C22.042 6.485 17.554 2 12.031 2zm5.829 14.129c-.247.696-1.44 1.334-2.012 1.419-.528.079-1.209.112-1.954-.125-.453-.144-1.033-.338-1.773-.657-3.118-1.346-5.154-4.487-5.31-4.695-.155-.208-1.268-1.688-1.268-3.22 0-1.532.802-2.285 1.087-2.597.285-.312.622-.39.83-.39.207 0 .415.002.596.011.191.01.447-.073.699.535.259.624.881 2.157.958 2.313.078.156.13.338.026.546-.104.208-.155.338-.311.52-.155.182-.327.406-.466.546-.156.155-.318.324-.137.636.181.312.806 1.33 1.731 2.155 1.189 1.06 2.191 1.389 2.502 1.545.311.156.492.13.674-.078.181-.208.777-.909.985-1.221.207-.312.414-.26.699-.156.285.104 1.814.856 2.125 1.012.311.156.518.234.596.364.078.13.078.753-.169 1.449z"/>
+                  </svg>
+                </div>
+                <div class="info-text">
+                  <span class="info-label">Telefone &amp; WhatsApp</span>
+                  <a href="https://wa.me/5511911387865" target="_blank" rel="noopener noreferrer" class="info-value info-link">(11) 91138-7865</a>
+                  <span class="info-sub">Atendimento rápido e direto</span>
+                </div>
+              </div>
+
+              <div class="info-divider"></div>
+
+              <div class="info-item">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </div>
+                <div class="info-text">
+                  <span class="info-label">Instagram Oficial</span>
+                  <a href="https://www.instagram.com/thebossburgerjundiai/" target="_blank" rel="noopener noreferrer" class="info-value info-link">@thebossburgerjundiai</a>
+                  <span class="info-sub">Acompanhe nossas novidades e bastidores</span>
+                </div>
+              </div>
+
+              <div class="info-divider"></div>
+
+              <div class="info-item">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </div>
+                <div class="info-text">
+                  <span class="info-label">Horário de Funcionamento</span>
+                  <strong class="info-value">Terça a Domingo</strong>
+                  <span class="info-sub">Das 18h às 22h30</span>
+                </div>
+              </div>
+
+              <div class="contact-cta-group">
+                <a href="https://maps.app.goo.gl/EkQsfZuJAwQgs3Eq9" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <span>Ir Agora</span>
+                </a>
+                <a href="https://pedido.anota.ai/loja/the-boss-burger-2?referer=gbp_anota" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
+                  <span>Pedir Agora Online</span>
+                </a>
+                <a href="https://wa.me/5511911387865?text=Ol%C3%A1%2C%20THE%20BOSS%20Burger!" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
+                  <span>Chamar no WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-map-panel reveal-up" style="--delay: 0.2s">
+            <div class="map-wrapper">
+              <iframe
+                title="Mapa de Localização THE BOSS Burger - Rua Nancy Carlota Netto, 20, Eloy Chaves, Jundiaí"
+                src="https://maps.google.com/maps?q=Rua%20Nancy%20Carlota%20Netto,%2020,%20Eloy%20Chaves,%20Jundia%C3%AD%20-%20SP&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Exclusivo da Página Home (/components/footer.html) -->
+  <div id="app-footer"></div>
+
+  <!-- Lenis para rolagem suave contínua ao escrolar a página -->
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="/components/reusable.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

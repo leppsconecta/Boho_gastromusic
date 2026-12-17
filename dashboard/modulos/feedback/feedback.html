@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Feedbacks — Painel THE BOSS Burger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/dashboard/css/painel.css">
+  <script src="/dashboard/js/sidebar-preload.js"></script>
+</head>
+<body>
+  <div class="painel-shell">
+    <aside class="painel-sidebar" aria-label="Navegação do painel">
+      <div>
+        <div class="sidebar-brand">
+          <span class="sidebar-brand-mark" aria-hidden="true">TB</span>
+          <span class="sidebar-brand-text">THE BOSS Burger</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="/dashboard" class="sidebar-link" title="Início">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            <span class="sidebar-label">Início</span>
+          </a>
+
+          <a href="/dashboard/reservas" class="sidebar-link" title="Reservas">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span class="sidebar-label">Reservas</span>
+          </a>
+
+          <a href="/dashboard/feedback" class="sidebar-link is-active" title="Feedback">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span class="sidebar-label">Feedback</span>
+          </a>
+
+          <a href="/dashboard/cardapio" class="sidebar-link" title="Cardápio">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span class="sidebar-label">Cardápio</span>
+          </a>
+
+          <a href="/dashboard/consumacoes" class="sidebar-link" title="Consumações">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+            <span class="sidebar-label">Consumações</span>
+          </a>
+
+          <a href="/dashboard/cupons" class="sidebar-link" title="Cupons">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+            <span class="sidebar-label">Cupons</span>
+          </a>
+
+          <a href="/dashboard/marketing" class="sidebar-link" title="Marketing">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+            <span class="sidebar-label">Marketing</span>
+          </a>
+
+          <a href="/dashboard/curriculo" class="sidebar-link" title="Currículos">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span class="sidebar-label">Currículos</span>
+          </a>
+
+          <a href="/dashboard/parcerias" class="sidebar-link" title="Parcerias">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="sidebar-label">Parcerias</span>
+          </a>
+
+          <a href="/dashboard/arquivos" class="sidebar-link" title="Arquivos">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span class="sidebar-label">Arquivos</span>
+          </a>
+
+          <a href="/dashboard/promocional" class="sidebar-link is-pending" title="Promocional (em breve)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+            <span class="sidebar-label">Promocional</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="painel-main">
+      <div class="module-stack">
+        <!-- Barra Superior: Filtros por Tipo + Fonte + Busca + Histórico -->
+        <section class="surface-card toolbar-card" aria-label="Filtros e busca de feedbacks">
+          <div class="filter-tabs" role="tablist" aria-label="Filtrar feedbacks por tipo">
+            <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-type="all">
+              <span>Todos</span>
+              <span class="filter-tab-count" id="countAll">0</span>
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-type="Reclamação">
+              <span>Reclamação</span>
+              <span class="filter-tab-count" id="countReclamacao">0</span>
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-type="Elogio">
+              <span>Elogio</span>
+              <span class="filter-tab-count" id="countElogio">0</span>
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-type="Sugestão">
+              <span>Sugestão</span>
+              <span class="filter-tab-count" id="countSugestao">0</span>
+            </button>
+          </div>
+
+          <div class="toolbar-actions">
+            <button type="button" class="btn-flat btn-icon" id="btnOpenSourceFilter" title="Filtrar por fonte" aria-label="Filtrar por fonte" aria-expanded="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            </button>
+
+            <div class="toolbar-search-box input-with-icon">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </span>
+              <input type="search" id="feedbackSearchInput" class="toolbar-search-input" maxlength="80" placeholder="Buscar por nome, código ou contato..." aria-label="Buscar feedbacks">
+            </div>
+
+            <button type="button" class="btn-flat" id="btnOpenHistoryDrawer" title="Histórico de ações em feedbacks">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Histórico</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Tabela Reutilizável com Paginação Fixa de 20 Linhas -->
+        <section class="surface-card data-table-card" aria-label="Tabela de feedbacks">
+          <div class="data-table-wrap">
+            <table class="data-table is-feedback-table">
+              <thead>
+                <tr>
+                  <th class="col-index">#</th>
+                  <th class="col-fb-date">Data</th>
+                  <th class="col-fb-code">Cód</th>
+                  <th class="col-fb-cat" title="Tipo">Tipo</th>
+                  <th class="col-fb-source">Fonte</th>
+                  <th class="col-fb-stars" title="Avaliação" aria-label="Avaliação">
+                    <span class="feedback-stars" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </span>
+                  </th>
+                  <th class="col-fb-status">Status</th>
+                  <th class="col-fb-name">Nome</th>
+                  <th class="col-fb-contact">Contato</th>
+                  <th class="col-fb-desc">Descrição</th>
+                  <th class="col-fb-bonus">Bônus</th>
+                </tr>
+              </thead>
+              <tbody id="feedbackTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="table-pagination">
+            <span class="pagination-info tabular" id="paginationInfo">Mostrando 0 de 0</span>
+            <div class="pagination-controls" id="paginationControls"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal Detalhes do Feedback -->
+  <div class="modal-backdrop" id="detailModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-box modal-box-reserva">
+      <div class="modal-header">
+        <div class="modal-title-with-icon">
+          <span class="modal-title-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </span>
+          <h2 class="modal-title" id="detailModalTitle">Detalhes do Feedback</h2>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseDetailModal" aria-label="Fechar modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="consumacao-detail-grid">
+          <div class="consumacao-detail-item">
+            <span class="consumacao-detail-label">Cliente</span>
+            <span class="consumacao-detail-value" id="detailNome">--</span>
+          </div>
+          <div class="consumacao-detail-item">
+            <span class="consumacao-detail-label">Código</span>
+            <span class="consumacao-detail-value is-code tabular" id="detailCodigo">--</span>
+          </div>
+          <div class="consumacao-detail-item">
+            <span class="consumacao-detail-label">Data</span>
+            <span class="consumacao-detail-value tabular" id="detailData">--/--/----</span>
+          </div>
+          <div class="consumacao-detail-item">
+            <span class="consumacao-detail-label">Tipo</span>
+            <span class="consumacao-detail-value" id="detailTipoWrap">
+              <span class="feedback-type-badge" id="detailTipo">--</span>
+            </span>
+          </div>
+          <div class="consumacao-detail-item" id="detailFonteItem">
+            <span class="consumacao-detail-label">Fonte</span>
+            <span class="consumacao-detail-value" id="detailFonte">--</span>
+          </div>
+          <div class="consumacao-detail-item is-hidden" id="detailProdutoCatItem">
+            <span class="consumacao-detail-label">Categoria do produto</span>
+            <span class="consumacao-detail-value" id="detailProdutoCat">--</span>
+          </div>
+          <div class="consumacao-detail-item is-hidden" id="detailProdutoItem">
+            <span class="consumacao-detail-label">Produto vinculado</span>
+            <span class="consumacao-detail-value" id="detailProdutoNome">--</span>
+          </div>
+          <div class="consumacao-detail-item">
+            <span class="consumacao-detail-label">Avaliação</span>
+            <span class="consumacao-detail-value tabular" id="detailAvaliacao">--</span>
+          </div>
+          <div class="consumacao-detail-item">
+            <span class="consumacao-detail-label">Contato</span>
+            <span class="consumacao-detail-value tabular" id="detailContato">--</span>
+          </div>
+          <div class="consumacao-detail-item">
+            <span class="consumacao-detail-label">Status</span>
+            <span class="consumacao-detail-value" id="detailStatus">--</span>
+          </div>
+        </div>
+
+        <div class="consumacao-detail-desc-block" id="detailDescBlock">
+          <span class="consumacao-detail-label">Descrição completa</span>
+          <div class="obs-preview-box" id="detailDescricao">--</div>
+        </div>
+
+        <div class="fb-product-body is-hidden" id="detailProductBlock">
+          <div class="fb-product-left">
+            <div class="fb-product-media">
+              <img id="fbProductImg" class="fb-product-img" alt="" hidden>
+              <span class="fb-product-no-img" id="fbProductNoImg">Sem imagem</span>
+            </div>
+          </div>
+
+          <div class="fb-product-right">
+            <div class="fb-product-info-head">
+              <div class="fb-product-title-row">
+                <h3 class="fb-product-name" id="fbProductName">Produto</h3>
+                <span class="fb-product-price tabular" id="fbProductPrice">--</span>
+              </div>
+              <p class="fb-product-cat" id="fbProductCategory"></p>
+              <div class="fb-product-desc" id="fbProductDesc"></div>
+            </div>
+
+            <div class="fb-product-feedback-box">
+              <span class="consumacao-detail-label">Feedback do cliente</span>
+              <div class="obs-preview-box fb-product-client-feedback" id="fbProductClientFeedback">--</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp is-hidden" id="btnDetailWhatsapp">Chamar no WhatsApp</a>
+          <button type="button" class="btn-flat" id="btnDetailClose">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Enviar Mimo (Abas: Cupons | Consumação) -->
+  <div class="modal-backdrop" id="bonusModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="bonusModalTitle">
+    <div class="modal-box modal-box-reserva fb-bonus-modal">
+      <div class="modal-header modal-header-tabs">
+        <div class="modal-header-top">
+          <h2 class="modal-title" id="bonusModalTitle">Enviar mimo</h2>
+          <button type="button" class="modal-close" id="btnCloseBonusModal" aria-label="Fechar modal">&times;</button>
+        </div>
+        <div class="modal-tabs" id="bonusModalTabs" role="tablist" aria-label="Tipo de mimo">
+          <button type="button" class="modal-tab is-active" data-bonus-tab="cupons" role="tab" aria-selected="true">Cupons</button>
+          <button type="button" class="modal-tab" data-bonus-tab="consumacao" role="tab" aria-selected="false">Consumação</button>
+        </div>
+      </div>
+
+      <!-- Aba 1: Cupons -->
+      <form class="modal-body" id="bonusForm" novalidate>
+        <div class="forward-cupom-preview">
+          <strong class="forward-cupom-title" id="bonusClientPreview">Cliente</strong>
+          <span class="forward-cupom-code tabular" id="bonusFeedbackMeta">Feedback #0000</span>
+        </div>
+
+        <div class="form-field">
+          <label for="bonusCupomSelect">Cupom para enviar</label>
+          <select id="bonusCupomSelect" required></select>
+        </div>
+
+        <div class="form-field">
+          <label for="bonusPhoneInput">WhatsApp do cliente</label>
+          <div class="input-with-icon">
+            <span class="input-icon" aria-hidden="true">
+              <svg class="is-wa-icon" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-1.984 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3-1.297-4.953-4.328-5.109-4.531-.156-.203-1.219-1.625-1.219-3.094s.766-2.188 1.047-2.484c.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.281.5-.141.172-.297.375-.422.5-.141.141-.297.297-.125.594.172.297.766 1.266 1.641 2.047 1.125 1 2.078 1.313 2.375 1.453.297.141.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.703.813 2 .953.297.141.484.219.563.344.078.125.078.719-.172 1.422z"/></svg>
+            </span>
+            <input type="tel" id="bonusPhoneInput" maxlength="16" placeholder="(11) 99999-9999" required>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="bonusMessageText">Mensagem</label>
+          <textarea id="bonusMessageText" class="forward-message-textarea" maxlength="1000" required></textarea>
+        </div>
+
+        <p class="form-feedback is-hidden" id="bonusFormMsg"></p>
+
+        <div class="form-footer">
+          <button type="button" class="btn-flat" id="btnCancelBonusModal">Cancelar</button>
+          <button type="button" class="btn-primary is-hidden" id="btnCopyBonusGoogle">Copiar para o Google</button>
+          <button type="submit" class="btn-whatsapp" id="btnSendBonusWa">Enviar no WhatsApp</button>
+        </div>
+      </form>
+
+      <!-- Aba 2: Consumação (Cadastro rápido + Renderização imediata com link público) -->
+      <div class="modal-body is-hidden" id="bonusTabConsumacao">
+        <div class="fb-cons-linked-wrap is-hidden" id="bonusConsLinkedWrap">
+          <span class="consumacao-detail-label">Consumações criadas para este feedback</span>
+          <div class="fb-cons-linked-list" id="bonusConsLinkedList"></div>
+        </div>
+        <form class="reserva-modal-form" id="bonusConsumacaoForm" novalidate>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="bonusConsNome">Beneficiário</label>
+              <input type="text" id="bonusConsNome" maxlength="100" placeholder="Nome do cliente" required>
+            </div>
+            <div class="form-field">
+              <label for="bonusConsContato">@/Contato</label>
+              <input type="text" id="bonusConsContato" maxlength="60" placeholder="(11) 99999-9999 ou @">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="bonusConsEvento">Campanha / Motivo</label>
+              <input type="text" id="bonusConsEvento" maxlength="80" placeholder="Ex: Mimo Feedback">
+            </div>
+            <div class="form-field">
+              <label for="bonusConsValidade">Validade</label>
+              <input type="date" id="bonusConsValidade" required>
+            </div>
+          </div>
+
+          <div class="cons-modalidade-row" id="bonusConsModalidadeRow">
+            <div class="form-field">
+              <label for="bonusConsModalidade">Modalidade do Benefício</label>
+              <select id="bonusConsModalidade">
+                <option value="livre">Uso Livre</option>
+                <option value="valor">Valor de Consumo (R$)</option>
+                <option value="produtos">Produtos do Cardápio</option>
+              </select>
+            </div>
+
+            <div class="form-field is-hidden" id="bonusConsValorField">
+              <label for="bonusConsValorTotal">Valor do Crédito (R$)</label>
+              <input type="text" id="bonusConsValorTotal" inputmode="decimal" maxlength="20" placeholder="Ex: 150,00">
+            </div>
+          </div>
+
+          <div class="form-field is-hidden" id="bonusConsProdutosField">
+            <label for="bonusConsProdutosSearch">Produtos Liberados</label>
+            <input type="search" id="bonusConsProdutosSearch" placeholder="Buscar item do cardápio...">
+            <div class="cons-produtos-list" id="bonusConsProdutosList"></div>
+          </div>
+
+          <div class="form-field">
+            <label for="bonusConsDescricao">Descrição da cortesia</label>
+            <textarea id="bonusConsDescricao" maxlength="400" placeholder="Ex: 1 Smash Boss + Batata rústica por conta da casa" required></textarea>
+          </div>
+
+          <p class="form-feedback is-hidden" id="bonusConsFormMsg"></p>
+
+          <div class="confirm-actions">
+            <button type="button" class="btn-flat" id="btnCancelBonusConsModal">Cancelar</button>
+            <button type="submit" class="btn-primary" id="btnSubmitBonusConsModal">Criar consumação</button>
+          </div>
+        </form>
+
+        <!-- Resultado renderizado imediatamente após criação -->
+        <div class="is-hidden" id="bonusConsumacaoResult">
+          <div class="forward-cupom-preview">
+            <strong class="forward-cupom-title" id="bonusConsResTitle">Voucher criado!</strong>
+            <span class="forward-cupom-code tabular" id="bonusConsResCode">#0000</span>
+          </div>
+
+          <div class="form-field">
+            <label for="bonusConsResMessage">Mensagem</label>
+            <textarea id="bonusConsResMessage" class="forward-message-textarea" maxlength="1200"></textarea>
+          </div>
+
+          <div class="form-footer">
+            <button type="button" class="btn-flat" id="btnCopyBonusConsLink">Copiar texto</button>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-flat" id="btnOpenBonusConsPage">Abrir página</a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" id="btnSendBonusConsWa">Enviar no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Histórico e Rastreio de Mimo -->
+  <div class="modal-backdrop" id="mimoTrackingModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="mimoTrackingModalTitle">
+    <div class="modal-box fb-mimo-tracking-modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="mimoTrackingModalTitle">Histórico de Mimo</h2>
+        <button type="button" class="modal-close" id="btnCloseMimoTrackingModal" aria-label="Fechar modal">&times;</button>
+      </div>
+      <div class="modal-body" id="mimoTrackingBody"></div>
+    </div>
+  </div>
+
+  <!-- Drawer Lateral Direito: Histórico de Ações em Feedbacks -->
+  <div class="drawer-backdrop" id="historyDrawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="historyDrawerTitle">
+    <aside class="drawer-panel" aria-label="Histórico de ações em feedbacks">
+      <div class="modal-header">
+        <h2 class="modal-title" id="historyDrawerTitle">Histórico de ações</h2>
+        <button type="button" class="modal-close" id="btnCloseHistoryDrawer" aria-label="Fechar histórico">&times;</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="form-field">
+          <div class="input-with-icon">
+            <span class="input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input type="search" id="historySearchInput" maxlength="80" placeholder="Pesquisar por cliente, cupom ou ação..." aria-label="Pesquisar no histórico">
+          </div>
+        </div>
+
+        <div class="history-list" id="historyList" aria-label="Últimas ações em feedbacks"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Popover de Filtro (Fonte) -->
+  <div class="col-filter-popover is-hidden" id="sourceFilterPopover" role="menu" aria-label="Filtrar por fonte"></div>
+
+  <script src="/dashboard/js/confirm-modal.js" defer></script>
+  <script src="/dashboard/js/boss-toast.js" defer></script>
+  <script src="/dashboard/js/boss-store.js" defer></script>
+  <script src="/dashboard/modulos/feedback/feedback.js" defer></script>
+  <script src="/dashboard/js/auth-guard.js"></script>
+</body>
+</html>

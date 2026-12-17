@@ -1,0 +1,245 @@
+{
+  "version": 2,
+  "buildCommand": null,
+  "outputDirectory": ".",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/site"
+    },
+    {
+      "source": "/main",
+      "destination": "/site/main"
+    },
+    {
+      "source": "/home",
+      "destination": "/site/home"
+    },
+    {
+      "source": "/contato",
+      "destination": "/site/contato"
+    },
+    {
+      "source": "/privacidade",
+      "destination": "/site/privacidade"
+    },
+    {
+      "source": "/exclusao-de-dados",
+      "destination": "/site/exclusao-de-dados"
+    },
+    {
+      "source": "/cardapio",
+      "destination": "/site/cardapio"
+    },
+    {
+      "source": "/menu",
+      "destination": "/site/menu/menu"
+    },
+    {
+      "source": "/trabalhe-conosco",
+      "destination": "/site/trabalhe-conosco"
+    },
+    {
+      "source": "/curriculo",
+      "destination": "/site/trabalhe-conosco"
+    },
+    {
+      "source": "/curriculos",
+      "destination": "/site/trabalhe-conosco"
+    },
+    {
+      "source": "/feedback",
+      "destination": "/site/feedback"
+    },
+    {
+      "source": "/parcerias",
+      "destination": "/site/parcerias"
+    },
+    {
+      "source": "/parceria",
+      "destination": "/site/parcerias"
+    },
+    {
+      "source": "/galeria",
+      "destination": "/site/galeria"
+    },
+    {
+      "source": "/reservas",
+      "destination": "/site/reservas"
+    },
+    {
+      "source": "/reserva/:codigo",
+      "destination": "/site/reserva-confirmacao"
+    },
+    {
+      "source": "/consumacao/:codigo",
+      "destination": "/site/consumacao"
+    },
+    {
+      "source": "/css/(.*)",
+      "destination": "/site/css/$1"
+    },
+    {
+      "source": "/js/(.*)",
+      "destination": "/site/js/$1"
+    },
+    {
+      "source": "/assets/(.*)",
+      "destination": "/site/assets/$1"
+    },
+    {
+      "source": "/components/(.*)",
+      "destination": "/site/components/$1"
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/site/favicon.ico"
+    },
+    {
+      "source": "/favicon.png",
+      "destination": "/site/favicon.png"
+    },
+    {
+      "source": "/api/auth/login",
+      "destination": "/api/auth?action=login"
+    },
+    {
+      "source": "/api/auth/logout",
+      "destination": "/api/auth?action=logout"
+    },
+    {
+      "source": "/api/auth/session",
+      "destination": "/api/auth?action=session"
+    },
+    {
+      "source": "/api/painel/arquivos",
+      "destination": "/api/painel?resource=arquivos"
+    },
+    {
+      "source": "/api/painel/cardapio",
+      "destination": "/api/painel?resource=cardapio"
+    },
+    {
+      "source": "/api/painel/consumacoes",
+      "destination": "/api/painel?resource=consumacoes"
+    },
+    {
+      "source": "/api/painel/cupons",
+      "destination": "/api/painel?resource=cupons"
+    },
+    {
+      "source": "/api/painel/curriculos",
+      "destination": "/api/painel?resource=curriculos"
+    },
+    {
+      "source": "/api/painel/feedbacks",
+      "destination": "/api/painel?resource=feedbacks"
+    },
+    {
+      "source": "/api/painel/parcerias",
+      "destination": "/api/painel?resource=parcerias"
+    },
+    {
+      "source": "/api/painel/reservas",
+      "destination": "/api/painel?resource=reservas"
+    },
+    {
+      "source": "/api/consumacao-publica",
+      "destination": "/api/public-consultas?resource=consumacao"
+    },
+    {
+      "source": "/api/reserva-confirmacao",
+      "destination": "/api/public-consultas?resource=reserva-confirmacao"
+    },
+    {
+      "source": "/api/instagram",
+      "destination": "/api/public-consultas?resource=instagram"
+    },
+    {
+      "source": "/api/menu",
+      "destination": "/api/public-consultas?resource=menu"
+    },
+    {
+      "source": "/admin",
+      "destination": "/dashboard/modulos/auth/auth"
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/dashboard/modulos/inicio/inicio"
+    },
+    {
+      "source": "/dashboard/reservas",
+      "destination": "/dashboard/modulos/reservas/reservas"
+    },
+    {
+      "source": "/dashboard/curriculo",
+      "destination": "/dashboard/modulos/curriculos/curriculos"
+    },
+    {
+      "source": "/dashboard/marketing",
+      "destination": "/dashboard/modulos/marketing/marketing"
+    },
+    {
+      "source": "/dashboard/cupons",
+      "destination": "/dashboard/modulos/cupons/cupons"
+    },
+    {
+      "source": "/dashboard/consumacoes",
+      "destination": "/dashboard/modulos/consumacoes/consumacoes"
+    },
+    {
+      "source": "/dashboard/feedback",
+      "destination": "/dashboard/modulos/feedback/feedback"
+    },
+    {
+      "source": "/dashboard/parcerias",
+      "destination": "/dashboard/modulos/parcerias/parcerias"
+    },
+    {
+      "source": "/dashboard/arquivos",
+      "destination": "/dashboard/modulos/arquivos/arquivos"
+    },
+    {
+      "source": "/dashboard/cardapio",
+      "destination": "/dashboard/modulos/cardapio/cardapio"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://unpkg.com https://vercel.live; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; frame-src https://maps.google.com https://www.google.com https://vercel.live; connect-src 'self' https://www.thebossburger.com.br https://thebossburger.com.br https://www.thebossburguerjundiai.com.br https://thebossburguerjundiai.vercel.app https://unpkg.com https://vercel.live; object-src 'none'; base-uri 'self'; form-action 'self';"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}

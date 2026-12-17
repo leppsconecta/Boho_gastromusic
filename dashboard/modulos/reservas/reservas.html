@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Reservas — Painel THE BOSS Burger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/dashboard/css/painel.css">
+  <script src="/dashboard/js/sidebar-preload.js"></script>
+</head>
+<body>
+  <div class="painel-shell">
+    <aside class="painel-sidebar" aria-label="Navegação do painel">
+      <div>
+        <div class="sidebar-brand">
+          <span class="sidebar-brand-mark" aria-hidden="true">TB</span>
+          <span class="sidebar-brand-text">THE BOSS Burger</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="/dashboard" class="sidebar-link" title="Início">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            <span class="sidebar-label">Início</span>
+          </a>
+
+          <a href="/dashboard/reservas" class="sidebar-link is-active" title="Reservas">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span class="sidebar-label">Reservas</span>
+          </a>
+
+          <a href="/dashboard/feedback" class="sidebar-link" title="Feedback">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span class="sidebar-label">Feedback</span>
+          </a>
+
+          <a href="/dashboard/cardapio" class="sidebar-link" title="Cardápio">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span class="sidebar-label">Cardápio</span>
+          </a>
+
+          <a href="/dashboard/consumacoes" class="sidebar-link" title="Consumações">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+            <span class="sidebar-label">Consumações</span>
+          </a>
+
+          <a href="/dashboard/cupons" class="sidebar-link" title="Cupons">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+            <span class="sidebar-label">Cupons</span>
+          </a>
+
+          <a href="/dashboard/marketing" class="sidebar-link" title="Marketing">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+            <span class="sidebar-label">Marketing</span>
+          </a>
+
+          <a href="/dashboard/curriculo" class="sidebar-link" title="Currículos">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span class="sidebar-label">Currículos</span>
+          </a>
+
+          <a href="/dashboard/parcerias" class="sidebar-link" title="Parcerias">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="sidebar-label">Parcerias</span>
+          </a>
+
+          <a href="/dashboard/arquivos" class="sidebar-link" title="Arquivos">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span class="sidebar-label">Arquivos</span>
+          </a>
+
+          <a href="/dashboard/promocional" class="sidebar-link is-pending" title="Promocional (em breve)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+            <span class="sidebar-label">Promocional</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="painel-main">
+      <div class="module-stack">
+        <!-- Barra Superior: Filtros por Status + Busca + Ações -->
+        <section class="surface-card toolbar-card" aria-label="Filtros e ações de reservas">
+          <div class="filter-tabs" role="tablist" aria-label="Filtrar reservas por status">
+            <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-status="all">
+              <span>Todos</span>
+              <span class="filter-tab-count" id="countAll">0</span>
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-status="pendente">
+              <span>Pendente</span>
+              <span class="filter-tab-count" id="countPendente">0</span>
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-status="confirmado">
+              <span>Confirmado</span>
+              <span class="filter-tab-count" id="countConfirmado">0</span>
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-status="cancelado">
+              <span>Cancelado</span>
+              <span class="filter-tab-count" id="countCancelado">0</span>
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-status="finalizado">
+              <span>Finalizado</span>
+              <span class="filter-tab-count" id="countFinalizado">0</span>
+            </button>
+          </div>
+
+          <div class="toolbar-actions">
+            <div class="toolbar-search-box input-with-icon">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </span>
+              <input type="search" id="reservaSearchInput" class="toolbar-search-input" maxlength="80" placeholder="Pesquisar código, nome ou contato..." aria-label="Pesquisar reservas">
+            </div>
+
+            <button type="button" class="btn-flat" id="btnOpenHistoryDrawer" title="Histórico de ações em reservas">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Histórico</span>
+            </button>
+
+            <button type="button" class="btn-flat" id="btnOpenPrintListModal">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span>Imprimir</span>
+            </button>
+
+            <button type="button" class="btn-flat" id="btnOpenBlockDateModal" title="Bloquear datas para reservas">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9.5" y1="14" x2="14.5" y2="19"/><line x1="14.5" y1="14" x2="9.5" y2="19"/></svg>
+              <span>Bloquear Data</span>
+            </button>
+
+            <button type="button" class="btn-primary" id="btnOpenNewReserva">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Cadastrar Reserva</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Tabela Reutilizável com Paginação Fixa de 20 Linhas -->
+        <section class="surface-card data-table-card" aria-label="Tabela de reservas">
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="col-index">#</th>
+                  <th>Código</th>
+                  <th>Data/Hora</th>
+                  <th>Tipo</th>
+                  <th>Cliente</th>
+                  <th>Qtd</th>
+                  <th>Contato</th>
+                  <th>Status</th>
+                  <th>Obs</th>
+                  <th>Notif.</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="reservasTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="table-pagination">
+            <span class="pagination-info tabular" id="paginationInfo">Mostrando 0 de 0</span>
+            <div class="pagination-controls" id="paginationControls"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal Nova / Editar Reserva -->
+  <div class="modal-backdrop" id="reservaModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="reservaModalTitle">
+    <div class="modal-box modal-box-reserva">
+      <div class="modal-header">
+        <div class="modal-title-with-icon">
+          <span class="modal-title-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <h2 class="modal-title" id="reservaModalTitle">Nova reserva</h2>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseReservaModal" aria-label="Fechar modal">&times;</button>
+      </div>
+
+      <form class="modal-body reserva-modal-form" id="reservaForm" novalidate>
+        <div class="form-grid-3">
+          <div class="form-field">
+            <label for="resNome">Nome do cliente</label>
+            <div class="input-with-icon">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <input type="text" id="resNome" maxlength="80" placeholder="Nome completo" required>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="resContato">Contato</label>
+            <div class="input-with-icon">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <input type="tel" id="resContato" maxlength="15" placeholder="(00) 00000-0000" required>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="resTipo">Tipo de reserva</label>
+            <div class="input-with-icon">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+              </span>
+              <select id="resTipo" required>
+                <option value="">Selecione...</option>
+                <option value="Aniversário">Aniversário</option>
+                <option value="Evento Privado">Evento Privado</option>
+                <option value="Confraternização">Confraternização</option>
+                <option value="Cortesia">Cortesia</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid-2" id="resAniversarioFields">
+          <div class="form-field">
+            <label for="resSexo">Sexo (Aniversário)</label>
+            <select id="resSexo">
+              <option value="">Selecione...</option>
+              <option value="Feminino">Feminino</option>
+              <option value="Masculino">Masculino</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="resPerfil">Perfil (Aniversário)</label>
+            <select id="resPerfil">
+              <option value="">Selecione...</option>
+              <option value="Adulto">Adulto</option>
+              <option value="Infantil">Infantil</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-4" id="resDateTimeGrid">
+          <div class="form-field">
+            <label for="resData">Data</label>
+            <div class="input-with-icon">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </span>
+              <input type="date" id="resData" required>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="resHora">Hora</label>
+            <div class="input-with-icon">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <input type="time" id="resHora" required>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="resPessoas">Pessoas</label>
+            <div class="input-with-icon">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <input type="number" id="resPessoas" min="1" max="200" placeholder="Qtd" required>
+            </div>
+          </div>
+
+          <div class="form-field" id="resStatusField">
+            <label for="resStatus">Status</label>
+            <div class="input-with-icon">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </span>
+              <select id="resStatus" required>
+                <option value="">Selecione...</option>
+                <option value="pendente">Pendente</option>
+                <option value="confirmado">Confirmado</option>
+                <option value="finalizado">Finalizado</option>
+                <option value="cancelado">Cancelado</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="resObs">Observação</label>
+          <div class="textarea-with-icon">
+            <span class="input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </span>
+            <textarea id="resObs" maxlength="400" placeholder="Alguma restrição ou pedido especial?"></textarea>
+          </div>
+        </div>
+
+        <p class="form-feedback is-hidden" id="reservaFormMsg"></p>
+
+        <div class="confirm-actions">
+          <button type="button" class="btn-flat" id="btnCancelReservaModal">Cancelar</button>
+          <button type="submit" class="btn-primary" id="btnSubmitReservaModal">Confirmar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Visualização de Observação -->
+  <div class="modal-backdrop" id="obsModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="obsModalTitle">
+    <div class="modal-box modal-box-sm">
+      <div class="modal-header">
+        <h2 class="modal-title tabular" id="obsModalTitle">Observação</h2>
+        <button type="button" class="modal-close" id="btnCloseObsModal" aria-label="Fechar modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="obs-preview-box" id="obsModalContent"></p>
+        <div class="confirm-actions">
+          <button type="button" class="btn-flat" id="btnObsEditReserva">Editar reserva</button>
+          <button type="button" class="btn-primary" id="btnObsOk">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Notificar / Link e Texto de Confirmação -->
+  <div class="modal-backdrop" id="notifModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="notifModalTitle">
+    <div class="modal-box modal-box-sm">
+      <div class="modal-header">
+        <div class="modal-title-with-icon">
+          <span class="modal-title-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </span>
+          <h2 class="modal-title" id="notifModalTitle">Pedir confirmação</h2>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseNotifModal" aria-label="Fechar modal">&times;</button>
+      </div>
+
+      <div class="modal-body reserva-modal-form">
+        <div class="form-field">
+          <label for="notifConfirmMessage">Pedir confirmação (Texto + Link)</label>
+          <div class="notif-textarea-wrap">
+            <textarea id="notifConfirmMessage" class="notif-message-textarea" readonly></textarea>
+            <button type="button" class="btn-flat btn-copy-inside" id="btnCopyNotifMessage">Copiar</button>
+          </div>
+        </div>
+
+        <div class="confirm-actions">
+          <button type="button" class="btn-flat" id="btnNotifClose">Fechar</button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" id="btnNotifOpenWa">Abrir WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comprovante de Impressão A4 (visível apenas em @media print) -->
+  <section class="print-receipt" id="printReceiptArea" aria-hidden="true">
+    <div class="print-receipt-top">
+      <header class="print-header">
+        <div class="print-brand">
+          <img src="/assets/images/the-boss-burger-logo.svg" alt="Logo THE BOSS Burger" class="print-logo">
+          <div>
+            <div class="print-company-name">THE BOSS Burger</div>
+            <div class="print-company-sub">Comprovante de Reserva</div>
+          </div>
+        </div>
+      </header>
+
+      <div class="print-greeting-box">
+        <div class="print-greeting-title" id="printGreetingTitle">Comprovante de Reserva</div>
+        <div class="print-greeting-sub" id="printGreetingSub">Confirmação de atendimento</div>
+      </div>
+
+      <div class="print-code-box">
+        <span class="print-code-label">Código da Reserva</span>
+        <span class="print-code-value tabular" id="printCodeValue">#0000</span>
+      </div>
+
+      <div class="print-details-grid">
+        <div class="print-detail-item">
+          <span class="print-detail-label">Cliente</span>
+          <span class="print-detail-value" id="printNome">—</span>
+        </div>
+        <div class="print-detail-item">
+          <span class="print-detail-label">Tipo</span>
+          <span class="print-detail-value" id="printTipo">—</span>
+        </div>
+        <div class="print-detail-item">
+          <span class="print-detail-label">Data / Horário</span>
+          <span class="print-detail-value tabular" id="printDataHora">—</span>
+        </div>
+        <div class="print-detail-item">
+          <span class="print-detail-label">Pessoas</span>
+          <span class="print-detail-value tabular" id="printPessoas">—</span>
+        </div>
+        <div class="print-detail-item">
+          <span class="print-detail-label">Status</span>
+          <span class="print-detail-value" id="printStatus">—</span>
+        </div>
+        <div class="print-detail-item">
+          <span class="print-detail-label">Contato</span>
+          <span class="print-detail-value tabular" id="printContato">—</span>
+        </div>
+        <div class="print-detail-item is-full">
+          <span class="print-detail-label">Observações</span>
+          <p class="print-desc-text" id="printObs">—</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="print-bottom">
+      <div class="print-cta-box" id="printCtaBox">Apresente este comprovante na chegada. Tolerância de 10 minutos.</div>
+      <footer class="print-footer">
+        <div>Rua Nancy Carlota Netto, 20 — Eloy Chaves, Jundiaí / SP</div>
+        <div>Horário: Terça a Domingo, das 18:00 às 22:30 • WhatsApp / Telefone: (11) 91138-7865</div>
+        <div class="print-dev-credit tabular" id="printReceiptDevFooter">Desenvolvido por leppsconecta.com</div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Modal Imprimir Lista Operacional (Reservas) -->
+  <div class="modal-backdrop" id="printListModalBackdrop" data-print-module="reservas" role="dialog" aria-modal="true" aria-labelledby="printListModalTitle">
+    <div class="modal-box modal-box-print">
+      <div class="modal-header">
+        <h2 class="modal-title" id="printListModalTitle">Imprimir reservas</h2>
+        <button type="button" class="modal-close" id="btnClosePrintListModal" aria-label="Fechar modal">&times;</button>
+      </div>
+
+      <form class="modal-body reserva-modal-form" id="printListForm" novalidate>
+        <div class="print-modal-columns">
+          <div class="print-modal-left">
+            <div class="rec-mini-cal" id="printMiniCal">
+              <div class="rec-mini-cal-head">
+                <span class="rec-mini-cal-title" id="printCalTitle">—</span>
+                <div class="month-year-nav">
+                  <button type="button" class="btn-flat btn-icon" id="btnPrintCalPrev" aria-label="Mês anterior">&lt;</button>
+                  <button type="button" class="btn-flat btn-icon" id="btnPrintCalNext" aria-label="Próximo mês">&gt;</button>
+                </div>
+              </div>
+              <div class="rec-mini-cal-weekdays" aria-hidden="true">
+                <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+              </div>
+              <div class="rec-mini-cal-grid" id="printCalGrid"></div>
+            </div>
+          </div>
+
+          <div class="print-modal-right">
+            <div class="form-field">
+              <label>Período rápido ou data específica</label>
+              <div class="print-period-presets">
+                <button type="button" class="btn-flat print-period-btn is-active" id="btnPrintPresetToday">Lista do dia</button>
+                <button type="button" class="btn-flat print-period-btn" id="btnPrintPresetWeek">Lista da semana</button>
+              </div>
+              <div class="print-period-summary tabular" id="printPeriodSummary">--/--/----</div>
+              <p class="print-period-hint">Clique em uma data no calendário para selecionar um dia específico ou em duas datas para um período.</p>
+            </div>
+
+            <div class="form-field">
+              <label>Filtrar por status</label>
+              <div class="print-status-filter-grid" id="printStatusFilterGrid">
+                <label class="month-check-item is-checked">
+                  <input type="checkbox" name="printStatusFilter" value="pendente" checked>
+                  <span>Pendente</span>
+                </label>
+                <label class="month-check-item is-checked">
+                  <input type="checkbox" name="printStatusFilter" value="confirmado" checked>
+                  <span>Confirmado</span>
+                </label>
+                <label class="month-check-item">
+                  <input type="checkbox" name="printStatusFilter" value="cancelado">
+                  <span>Cancelado</span>
+                </label>
+                <label class="month-check-item">
+                  <input type="checkbox" name="printStatusFilter" value="finalizado">
+                  <span>Finalizado</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="form-feedback is-hidden" id="printListFormMsg"></p>
+
+        <div class="confirm-actions">
+          <button type="button" class="btn-flat" id="btnCancelPrintListModal">Cancelar</button>
+          <button type="submit" class="btn-primary" id="btnSubmitPrintList">Imprimir lista</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Drawer Lateral Direito: Histórico de Ações em Reservas -->
+  <div class="drawer-backdrop" id="historyDrawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="historyDrawerTitle">
+    <aside class="drawer-panel" aria-label="Histórico de ações em reservas">
+      <div class="modal-header">
+        <h2 class="modal-title" id="historyDrawerTitle">Histórico de ações</h2>
+        <button type="button" class="modal-close" id="btnCloseHistoryDrawer" aria-label="Fechar histórico">&times;</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="form-field">
+          <div class="input-with-icon">
+            <span class="input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input type="search" id="historySearchInput" maxlength="80" placeholder="Pesquisar código, cliente, ação ou usuário..." aria-label="Pesquisar no histórico">
+          </div>
+        </div>
+
+        <div class="history-list" id="historyList" aria-label="Últimas ações registradas"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal Rápido: Bloquear Data -->
+  <div class="modal-backdrop" id="blockDateModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="blockDateModalTitle">
+    <div class="modal-card modal-card-compact">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-title-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9.5" y1="14" x2="14.5" y2="19"/><line x1="14.5" y1="14" x2="9.5" y2="19"/></svg>
+          </span>
+          <h2 class="modal-title" id="blockDateModalTitle">Bloquear Data</h2>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseBlockDateModal" aria-label="Fechar modal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form class="modal-form" id="blockSingleForm" novalidate>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="field-group span-12">
+              <label class="field-label" for="blockSingleDate">Data do bloqueio</label>
+              <input type="date" id="blockSingleDate" class="field-input" required>
+            </div>
+
+            <div class="field-group span-12">
+              <label class="field-label" for="blockSingleMotivo">Descrição / Motivo</label>
+              <input type="text" id="blockSingleMotivo" class="field-input" maxlength="140" placeholder="Ex: Casa lotada, limite excedido..." required>
+            </div>
+
+            <div class="field-group span-12">
+              <span class="field-label">Sugestões rápidas</span>
+              <div class="block-suggestions" id="blockSingleSuggestions">
+                <button type="button" class="block-chip" data-motivo="Limite excedido">Limite excedido</button>
+                <button type="button" class="block-chip" data-motivo="Casa lotada">Casa lotada</button>
+                <button type="button" class="block-chip" data-motivo="Evento fechado">Evento fechado</button>
+                <button type="button" class="block-chip" data-motivo="Manutenção">Manutenção</button>
+                <button type="button" class="block-chip" data-motivo="Feriado">Feriado</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="block-more-row">
+            <button type="button" class="btn-flat block-more-btn" id="btnOpenBlockCalendarModal">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Configurar mais datas</span>
+            </button>
+          </div>
+          <p class="form-error" id="blockSingleError" role="alert"></p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-flat" id="btnCancelBlockSingle">Cancelar</button>
+          <button type="submit" class="btn-primary" id="btnConfirmSingleBlock">Bloquear data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Avançado: Configurar Mais Datas (Calendário & Regras) -->
+  <div class="modal-backdrop" id="blockCalendarModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="blockCalendarModalTitle">
+    <div class="modal-card block-calendar-modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-title-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
+          <h2 class="modal-title" id="blockCalendarModalTitle">Configurar mais datas</h2>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseBlockCalendarModal" aria-label="Fechar modal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="block-calendar-layout">
+          <div class="block-calendar-main">
+            <div class="block-presets-bar">
+          <button type="button" class="btn-flat block-preset-btn" id="btnSelectAllTuesdays">Todas as terças-feiras</button>
+          <button type="button" class="btn-flat block-preset-btn" id="btnSelectWholeMonth">Marcar mês inteiro</button>
+          <button type="button" class="btn-flat block-preset-btn" id="btnClearCalendarSelection">Limpar seleção</button>
+        </div>
+
+        <div class="block-period-bar">
+          <div class="field-group">
+            <label class="field-label" for="blockPeriodStart">Período de</label>
+            <input type="date" id="blockPeriodStart" class="field-input">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="blockPeriodEnd">Até</label>
+            <input type="date" id="blockPeriodEnd" class="field-input">
+          </div>
+          <button type="button" class="btn-flat block-period-apply-btn" id="btnApplyBlockPeriod">Selecionar período</button>
+        </div>
+
+        <div class="block-calendar-box">
+          <div class="block-calendar-nav">
+            <button type="button" class="btn-flat block-cal-nav-btn" id="btnCalPrevMonth" aria-label="Mês anterior">&lsaquo;</button>
+            <strong class="block-cal-month-label" id="blockCalMonthLabel">--</strong>
+            <button type="button" class="btn-flat block-cal-nav-btn" id="btnCalNextMonth" aria-label="Próximo mês">&rsaquo;</button>
+          </div>
+          <div class="block-calendar-weekdays" aria-hidden="true">
+            <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+          </div>
+          <div class="block-calendar-grid" id="blockCalendarGrid" role="grid" aria-label="Calendário de bloqueio de datas"></div>
+          <div class="block-calendar-legend">
+            <span class="legend-item"><i class="legend-dot is-selected"></i> Selecionado</span>
+            <span class="legend-item"><i class="legend-dot is-blocked"></i> Já bloqueado (clique para desbloquear)</span>
+          </div>
+        </div>
+
+        <div class="form-grid block-multi-motivo-wrap">
+          <div class="field-group span-12">
+            <label class="field-label" for="blockMultiMotivo">Descrição / Motivo</label>
+            <input type="text" id="blockMultiMotivo" class="field-input" maxlength="140" placeholder="Ex: Casa lotada, limite excedido...">
+          </div>
+          <div class="field-group span-12">
+            <div class="block-suggestions" id="blockMultiSuggestions">
+              <button type="button" class="block-chip" data-motivo="Limite excedido">Limite excedido</button>
+              <button type="button" class="block-chip" data-motivo="Casa lotada">Casa lotada</button>
+              <button type="button" class="block-chip" data-motivo="Evento fechado">Evento fechado</button>
+              <button type="button" class="block-chip" data-motivo="Manutenção">Manutenção</button>
+              <button type="button" class="block-chip" data-motivo="Feriado">Feriado</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="block-selection-summary" id="blockSelectionSummary">0 dia(s) selecionado(s)</p>
+        <p class="form-error" id="blockMultiError" role="alert"></p>
+          </div>
+
+          <aside class="block-blocked-list-pane" aria-label="Lista de datas bloqueadas">
+            <div class="block-blocked-list-header">
+              <span class="field-label">Datas bloqueadas</span>
+              <span class="block-blocked-count tabular" id="blockBlockedCount">0</span>
+            </div>
+            <div class="block-blocked-list" id="blockBlockedList"></div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-flat" id="btnCancelBlockCalendar">Fechar</button>
+        <button type="button" class="btn-primary" id="btnConfirmMultiBlock">Bloquear datas selecionadas</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Área de Impressão da Lista do Dia (visível apenas em @media print) -->
+  <section class="print-list-sheet" id="printListArea" aria-hidden="true">
+    <header class="print-list-header">
+      <div class="print-brand">
+        <img src="/assets/images/the-boss-burger-logo.svg" alt="Logo THE BOSS Burger" class="print-logo">
+        <div>
+          <div class="print-list-title">THE BOSS Burger — Lista de Reservas</div>
+          <div class="print-list-subtitle tabular" id="printListSubtitle">Data: --/--/----</div>
+        </div>
+      </div>
+    </header>
+
+    <div id="printListContent"></div>
+
+    <footer class="print-list-footer tabular" id="printListDevFooter">Desenvolvido por leppsconecta.com</footer>
+  </section>
+
+  <script src="/dashboard/js/confirm-modal.js" defer></script>
+  <script src="/dashboard/js/boss-toast.js" defer></script>
+  <script src="/dashboard/js/boss-store.js" defer></script>
+  <script src="/dashboard/js/print-list-modal.js" defer></script>
+  <script src="/dashboard/modulos/reservas/reservas.js" defer></script>
+  <script src="/dashboard/js/auth-guard.js"></script>
+</body>
+</html>

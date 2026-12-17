@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Confirmação de Reserva | THE BOSS Burger</title>
+  <meta name="theme-color" content="#15370D" />
+  <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/reserva-confirmacao.css" />
+</head>
+<body>
+  <main class="confirm-shell" id="confirmShell">
+    <section class="confirm-card" aria-labelledby="confirmHeading">
+      <header class="confirm-brand confirm-brand-logo-wrap">
+        <img src="/assets/images/theboss-logo-dourado.png" alt="THE BOSS Burger" class="confirm-brand-logo" />
+        <p class="confirm-brand-sub">Eloy Chaves • Jundiaí/SP</p>
+      </header>
+
+      <div id="stateLoading" class="confirm-state">
+        <h1 class="confirm-title" id="confirmHeading">Carregando reserva...</h1>
+        <p class="confirm-subtitle">Aguarde um instante enquanto buscamos os dados do seu atendimento.</p>
+      </div>
+
+      <div id="stateError" class="confirm-state is-hidden">
+        <h1 class="confirm-title">Reserva não encontrada</h1>
+        <p class="confirm-subtitle" id="errorMessageText">Não foi possível localizar uma reserva com este código.</p>
+        <a href="/reservas" class="btn-secondary-link">Ir para Reservas</a>
+      </div>
+
+      <div id="stateLoaded" class="confirm-state is-hidden">
+        <div class="confirm-header-block">
+          <span class="confirm-code-pill" id="reservaCodigoBadge">#0000</span>
+          <h1 class="confirm-title" id="reservaGreeting">Oi! Tudo bem?</h1>
+          <p class="confirm-subtitle">Confira os dados da sua reserva abaixo:</p>
+        </div>
+
+        <dl class="reserva-summary-grid">
+          <div class="summary-item">
+            <dt>Data</dt>
+            <dd id="reservaDataVal">--/--/----</dd>
+          </div>
+          <div class="summary-item">
+            <dt>Horário</dt>
+            <dd id="reservaHoraVal">--:--</dd>
+          </div>
+          <div class="summary-item">
+            <dt>Pessoas</dt>
+            <dd id="reservaPessoasVal">-</dd>
+          </div>
+          <div class="summary-item">
+            <dt>Tipo</dt>
+            <dd id="reservaTipoVal">-</dd>
+          </div>
+        </dl>
+
+        <p class="tolerance-note">Nossa tolerância para chegada é de <strong>10 minutinhos</strong>.</p>
+
+        <div id="actionButtonsBox" class="action-buttons-box is-hidden">
+          <button type="button" class="btn-confirm-main" id="btnConfirmarReserva">
+            Confirmar reserva
+          </button>
+          <button type="button" class="btn-cancel-main" id="btnCancelarReserva">
+            Cancelar reserva
+          </button>
+        </div>
+
+        <div id="answeredBanner" class="answered-banner is-hidden" role="status" aria-live="polite">
+          <strong class="answered-title" id="answeredTitle">Status registrado</strong>
+          <p class="answered-desc" id="answeredDesc"></p>
+          <p class="answered-alter-note" id="answeredAlterNote"></p>
+          <div class="answered-actions">
+            <a href="https://wa.me/5511911387865?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20sobre%20minha%20reserva." target="_blank" rel="noopener noreferrer" class="btn-answered-wa" id="btnAnsweredWa">
+              Falar no WhatsApp • (11) 91138-7865
+            </a>
+            <a href="/reservas" class="btn-new-reserva-link is-hidden" id="btnNewReservaLink">
+              Criar nova reserva
+            </a>
+          </div>
+          <p class="answered-meta is-hidden" id="answeredMeta"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prévia do Comprovante PDF + Impressão (Modelo A4 THE BOSS) -->
+    <aside class="pdf-preview-panel is-hidden" id="pdfPreviewPanel" aria-label="Prévia do comprovante de reserva">
+      <div class="pdf-preview-toolbar">
+        <span class="pdf-preview-label">Prévia do comprovante</span>
+        <button type="button" class="btn-print-reserva" id="btnPrintReserva">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span>Imprimir</span>
+        </button>
+      </div>
+
+      <section class="print-receipt" id="printReceiptArea" aria-label="Comprovante de Reserva">
+        <div class="print-receipt-top">
+          <header class="print-header">
+            <div class="print-brand">
+              <img src="/assets/images/the-boss-burger-logo.svg" alt="Logo THE BOSS Burger" class="print-logo" />
+              <div>
+                <div class="print-company-name">THE BOSS Burger</div>
+                <div class="print-company-sub">Comprovante de Reserva</div>
+              </div>
+            </div>
+          </header>
+
+          <div class="print-greeting-box">
+            <div class="print-greeting-title" id="printGreetingTitle">Reserva</div>
+            <div class="print-greeting-sub" id="printGreetingSub">Aguardando confirmação</div>
+          </div>
+
+          <div class="print-code-box">
+            <span class="print-code-label">Código da Reserva</span>
+            <span class="print-code-value tabular" id="printCodeValue">#0000</span>
+          </div>
+
+          <div class="print-details-grid">
+            <div class="print-detail-item">
+              <span class="print-detail-label">Cliente</span>
+              <span class="print-detail-value" id="printNome">—</span>
+            </div>
+            <div class="print-detail-item">
+              <span class="print-detail-label">Tipo</span>
+              <span class="print-detail-value" id="printTipo">—</span>
+            </div>
+            <div class="print-detail-item">
+              <span class="print-detail-label">Data / Horário</span>
+              <span class="print-detail-value tabular" id="printDataHora">—</span>
+            </div>
+            <div class="print-detail-item">
+              <span class="print-detail-label">Pessoas</span>
+              <span class="print-detail-value tabular" id="printPessoas">—</span>
+            </div>
+            <div class="print-detail-item">
+              <span class="print-detail-label">Status</span>
+              <span class="print-detail-value" id="printStatus">—</span>
+            </div>
+            <div class="print-detail-item">
+              <span class="print-detail-label">Contato</span>
+              <span class="print-detail-value tabular" id="printContato">—</span>
+            </div>
+            <div class="print-detail-item is-full">
+              <span class="print-detail-label">Observações</span>
+              <p class="print-desc-text" id="printObs">—</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="print-bottom">
+          <div class="print-cta-box" id="printCtaBox">Apresente este comprovante na chegada. Tolerância de 10 minutos.</div>
+          <footer class="print-footer">
+            <div>Rua Nancy Carlota Netto, 20 — Eloy Chaves, Jundiaí / SP</div>
+            <div>Horário: Terça a Domingo, das 18:00 às 22:30 • WhatsApp / Telefone: (11) 91138-7865</div>
+            <div class="print-dev-credit tabular" id="printReceiptDevFooter">Desenvolvido por leppsconecta.com</div>
+          </footer>
+        </div>
+      </section>
+
+      <p class="pdf-preview-tip">Imprima este comprovante ou tire um print para apresentar na chegada.</p>
+    </aside>
+
+    <footer class="confirm-info-cta" aria-label="Informações da THE BOSS Burger">
+      <p class="info-cta-line">
+        <strong>Endereço:</strong>
+        <button type="button" class="info-cta-address-btn" id="btnOpenRouteModal" title="Abrir rota no Google Maps, Waze ou Uber">
+          Rua Nancy Carlota Netto, 20 — Eloy Chaves, Jundiaí/SP
+        </button>
+      </p>
+      <p class="info-cta-line"><strong>Funcionamento:</strong> Terça a Domingo • 18h às 22h30</p>
+      <p class="info-cta-line">
+        <strong>WhatsApp:</strong>
+        <a href="https://wa.me/5511911387865?text=Ol%C3%A1%2C%20THE%20BOSS%20Burger!" target="_blank" rel="noopener noreferrer" class="info-cta-link">(11) 91138-7865</a>
+      </p>
+    </footer>
+  </main>
+
+  <!-- Modal de Dupla Confirmação -->
+  <div class="modal-backdrop" id="doubleCheckBackdrop" role="dialog" aria-modal="true" aria-labelledby="doubleCheckTitle">
+    <div class="modal-box">
+      <h2 class="modal-title" id="doubleCheckTitle">Confirmar escolha</h2>
+      <p class="modal-text" id="doubleCheckMessage"></p>
+      <p class="modal-error is-hidden" id="doubleCheckError"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-back" id="btnModalBack">Voltar</button>
+        <button type="button" class="btn-modal-proceed" id="btnModalProceed">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Sucesso -->
+  <div class="modal-backdrop" id="resultModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="resultModalTitle">
+    <div class="modal-box modal-box-result" id="resultModalBox">
+      <div class="result-modal-badge is-hidden" id="resultModalBadge" aria-hidden="true">✓</div>
+      <h2 class="modal-title" id="resultModalTitle">Sua reserva foi confirmada com sucesso</h2>
+      <p class="modal-text" id="resultModalMessage">Imprima ou tire print do comprovante</p>
+
+      <div class="result-receipt-preview is-hidden" id="resultModalReceiptPreview" aria-label="Prévia do comprovante de reserva"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-print is-hidden" id="btnPrintResultModal">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span>Imprimir</span>
+        </button>
+        <button type="button" class="btn-modal-proceed" id="btnCloseResultModal">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Escolha de Rota (Google Maps, Waze, Uber) -->
+  <div class="modal-backdrop" id="routeModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="routeModalTitle">
+    <div class="modal-box">
+      <h2 class="modal-title" id="routeModalTitle">Como deseja chegar?</h2>
+      <p class="modal-text">Rua Nancy Carlota Netto, 20 — Eloy Chaves, Jundiaí/SP</p>
+      <div class="route-options-list">
+        <a href="https://www.google.com/maps/search/?api=1&query=Rua+Nancy+Carlota+Netto,+20,+Eloy+Chaves,+Jundia%C3%AD+-+SP" target="_blank" rel="noopener noreferrer" class="btn-route-option">
+          Abrir no Google Maps
+        </a>
+        <a href="https://waze.com/ul?q=Rua%20Nancy%20Carlota%20Netto%2C%2020%2C%20Eloy%20Chaves%2C%20Jundia%C3%AD%20-%20SP&navigate=yes" target="_blank" rel="noopener noreferrer" class="btn-route-option">
+          Abrir no Waze
+        </a>
+        <a href="https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]=Rua%20Nancy%20Carlota%20Netto%2C%2020%2C%20Eloy%20Chaves%2C%20Jundia%C3%AD%20-%20SP" target="_blank" rel="noopener noreferrer" class="btn-route-option">
+          Chamar Uber
+        </a>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-back" id="btnCloseRouteModal">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/reserva-confirmacao.js" defer></script>
+</body>
+</html>
