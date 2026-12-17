@@ -66,6 +66,10 @@
       "destination": "/site/galeria"
     },
     {
+      "source": "/agenda",
+      "destination": "/site/agenda"
+    },
+    {
       "source": "/reservas",
       "destination": "/site/reservas"
     },
