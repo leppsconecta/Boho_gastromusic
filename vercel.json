@@ -30,8 +30,8 @@
       "destination": "/site/exclusao-de-dados"
     },
     {
-      "source": "/cardapio",
-      "destination": "/site/cardapio"
+      "source": "/agenda",
+      "destination": "/site/agenda"
     },
     {
       "source": "/menu",
@@ -64,10 +64,6 @@
     {
       "source": "/galeria",
       "destination": "/site/galeria"
-    },
-    {
-      "source": "/agenda",
-      "destination": "/site/agenda"
     },
     {
       "source": "/reservas",

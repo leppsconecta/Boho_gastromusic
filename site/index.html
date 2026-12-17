@@ -1,38 +1,339 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BOHO Gastro Music | Sorocaba</title><meta name="description" content="BOHO Gastro Music em Sorocaba: gastronomia autoral, música ao vivo, Dinner in Concert e eventos.">
-<link rel="stylesheet" href="/css/style.css"><style>
-:root{--boho-bg:#17100b;--boho-gold:#c9a24b;--boho-cream:#f3e9d2;--boho-moss:#5b6b4f;--boho-wine:#6e2434}
-body{background:var(--boho-bg);color:var(--boho-cream)}
-.hero{position:relative;min-height:92vh;overflow:hidden;display:flex;align-items:center}
-.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:heroFade 36s infinite}
-.hero-slide:nth-child(2){animation-delay:6s}.hero-slide:nth-child(3){animation-delay:12s}.hero-slide:nth-child(4){animation-delay:18s}.hero-slide:nth-child(5){animation-delay:24s}.hero-slide:nth-child(6){animation-delay:30s}
-@keyframes heroFade{0%{opacity:0;transform:scale(1.06)}4%{opacity:1}16%{opacity:1}20%{opacity:0}100%{opacity:0}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,3,.35),rgba(10,6,3,.88))}
-.hero-inner{position:relative;z-index:2;max-width:1100px;margin:auto;padding:120px 24px}
-.hero h1{font-size:clamp(42px,8vw,88px);line-height:1;color:#fff}.hero h1 span{color:var(--boho-gold)}
-.btn{display:inline-block;padding:14px 26px;border-radius:999px;background:var(--boho-gold);color:#17100b;font-weight:700;text-decoration:none;margin:8px 8px 0 0}
-.btn.ghost{background:transparent;color:var(--boho-cream);border:1px solid var(--boho-gold)}
-section{padding:84px 24px}.wrap{max-width:1100px;margin:auto}h2{font-size:clamp(30px,5vw,48px);color:var(--boho-gold)}
-.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory}.strip img{width:min(420px,82vw);height:320px;object-fit:cover;border-radius:18px;scroll-snap-align:start}
-.tabs button{padding:10px 22px;border-radius:999px;border:1px solid var(--boho-gold);background:transparent;color:var(--boho-cream);cursor:pointer;margin-right:8px}
-.tabs button.active{background:var(--boho-gold);color:#17100b;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
-@media(max-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:6px}}
-.eventos{background:linear-gradient(rgba(20,10,5,.72),rgba(20,10,5,.9)),url(https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-5.jpg) center/cover;border-radius:24px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{background:#241811;border:1px solid #4a3823;border-radius:18px;padding:24px}
-.wa{position:fixed;right:18px;bottom:92px;z-index:50;background:#25d366;color:#fff;padding:14px 18px;border-radius:999px;font-weight:700;text-decoration:none}
-</style></head><body><div id="header-placeholder"></div>
-<header class="hero"><div class="hero-slide" style="background-image:url(https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-3.jpg)"></div><div class="hero-slide" style="background-image:url(https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-3.jpg)"></div><div class="hero-slide" style="background-image:url(https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-5.jpg)"></div><div class="hero-slide" style="background-image:url(https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-4.jpg)"></div><div class="hero-slide" style="background-image:url(https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-2.jpg)"></div><div class="hero-slide" style="background-image:url(https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-6.jpg)"></div><div class="hero-inner"><p>GASTRONOMIA • MÚSICA • EXPERIÊNCIA</p><h1>BOHO <span>Gastro Music</span></h1><p>Pratos autorais, drinks, vinho e música ao vivo no Jardim Vergueiro, em Sorocaba.</p><a class="btn" href="/agenda">Reservar mesa</a><a class="btn ghost" href="#galeria">Ver a casa</a></div></header>
-<section id="quem-somos"><div class="wrap"><h2>Quem Somos</h2><p>A BOHO une gastronomia contemporânea e música em um ambiente acolhedor, com deck, adega e noites que viram memória. Sexta happy hour, sábado feijoada e Dinner in Concert, domingo para aproveitar sem pressa.</p></div></section>
-<section><div class="wrap"><h2>Pratos e a casa</h2><div class="strip"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-1.jpg" alt="BOHO gastronomia" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-2.jpg" alt="BOHO gastronomia" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-3.jpg" alt="BOHO gastronomia" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-4.jpg" alt="BOHO gastronomia" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-5.jpg" alt="BOHO gastronomia" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-6.jpg" alt="BOHO gastronomia" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-1.jpg" alt="BOHO eventos" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-2.jpg" alt="BOHO eventos" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-3.jpg" alt="BOHO eventos" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-4.jpg" alt="BOHO eventos" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-5.jpg" alt="BOHO eventos" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-6.jpg" alt="BOHO eventos" loading="lazy"></div></div></section>
-<section id="galeria"><div class="wrap"><h2>Galeria</h2><div class="tabs"><button class="active" onclick="tab(this,'eventos')">Eventos</button><button onclick="tab(this,'gastronomia')">Gastronomia</button></div>
-<div class="grid" id="grid-eventos"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-1.jpg" alt="BOHO eventos" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-2.jpg" alt="BOHO eventos" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-3.jpg" alt="BOHO eventos" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-4.jpg" alt="BOHO eventos" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-5.jpg" alt="BOHO eventos" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-6.jpg" alt="BOHO eventos" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-1.jpg" alt="BOHO marcados" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-2.jpg" alt="BOHO marcados" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-3.jpg" alt="BOHO marcados" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-4.jpg" alt="BOHO marcados" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-5.jpg" alt="BOHO marcados" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-6.jpg" alt="BOHO marcados" loading="lazy"></div><div class="grid" id="grid-gastronomia" style="display:none"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-1.jpg" alt="BOHO gastronomia" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-2.jpg" alt="BOHO gastronomia" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-3.jpg" alt="BOHO gastronomia" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-4.jpg" alt="BOHO gastronomia" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-5.jpg" alt="BOHO gastronomia" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-6.jpg" alt="BOHO gastronomia" loading="lazy"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/gastronomia-2.jpg"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/gastronomia-4.jpg"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/gastronomia-5.jpg"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/gastronomia-7.jpg"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/gastronomia-8.jpg"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/gastronomia-1.jpg"></div></div></section>
-<section id="eventos"><div class="wrap eventos"><h2>Comemore seu evento conosco</h2><p>Aniversários, confraternizações e eventos privados com gastronomia e música.</p><a class="btn" href="https://wa.me/5515996935702?text=Quero%20comemorar%20meu%20evento%20na%20BOHO">Falar no WhatsApp</a></div></section>
-<section id="feedbacks"><div class="wrap"><h2>Feedbacks</h2><div class="cards"><div class="card">★★★★★<p>Ambiente lindo, música boa e comida excelente.</p></div><div class="card">★★★★★<p>O Dinner in Concert é uma experiência completa.</p></div><div class="card">★★★★★<p>Atendimento atencioso e drinks autorais incríveis.</p></div></div></div></section>
-<section id="contato"><div class="wrap"><h2>Onde estamos</h2><p>R. Cap. Nascimento Filho, 149 — Jardim Vergueiro, Sorocaba/SP</p><p>Sexta 17h–00h • Sábado 12h–00h • Domingo 12h–20h</p><p>WhatsApp (15) 99693-5702</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Rua+Capitao+Nascimento+Filho,+149,+Jardim+Vergueiro,+Sorocaba+-+SP">Traçar rota</a></div></section>
-<div id="footer-placeholder"></div><a class="wa" href="https://wa.me/5515996935702">WhatsApp</a>
-<script>
-function tab(b,n){document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('grid-eventos').style.display=n=='eventos'?'grid':'none';document.getElementById('grid-gastronomia').style.display=n=='gastronomia'?'grid':'none'}
-fetch('/components/header.html').then(r=>r.text()).then(h=>document.getElementById('header-placeholder').innerHTML=h);
-fetch('/components/footer.html').then(r=>r.text()).then(h=>document.getElementById('footer-placeholder').innerHTML=h);
-</script></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOHO | Gastronomia e música ao vivo</title>
+  <meta name="description" content="BOHO Gastro Music — Gastronomia autoral e música ao vivo no Jardim Vergueiro, Sorocaba. Ingredientes selecionados, hambúrgueres artesanais e ambiente sofisticado na Rua Cap. Nascimento Filho, 149." />
+  <link rel="canonical" href="https://www.thebossburguersorocaba.com.br/" />
+
+  <!-- Open Graph / Facebook / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.thebossburguersorocaba.com.br/" />
+  <meta property="og:site_name" content="BOHO | Gastronomia e música ao vivo" />
+  <meta property="og:title" content="BOHO | Gastronomia e música ao vivo" />
+  <meta property="og:description" content="Gastronomia e música ao vivo premium no Jardim Vergueiro, Sorocaba. Ingredientes selecionados, sabor autêntico e experiência única na Rua Cap. Nascimento Filho, 149." />
+  <meta property="og:image" content="https://www.thebossburguersorocaba.com.brhttps://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-1.jpg" />
+  <meta property="og:image:secure_url" content="https://www.thebossburguersorocaba.com.brhttps://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-1.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="576" />
+  <meta property="og:image:alt" content="BOHO | Gastronomia e música ao vivo no Jardim Vergueiro, Sorocaba" />
+  <meta property="og:locale" content="pt_BR" />
+
+  <!-- Twitter / X Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BOHO | Gastronomia e música ao vivo" />
+  <meta name="twitter:description" content="Gastronomia e música ao vivo premium no Jardim Vergueiro, Sorocaba. Ingredientes selecionados, sabor autêntico e experiência única na Rua Cap. Nascimento Filho, 149." />
+  <meta name="twitter:image" content="https://www.thebossburguersorocaba.com.brhttps://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-1.jpg" />
+  <meta name="twitter:image:alt" content="BOHO | Gastronomia e música ao vivo no Jardim Vergueiro, Sorocaba" />
+
+  <meta name="theme-color" content="#2b1a10" />
+  <meta name="msapplication-TileColor" content="#2b1a10" />
+
+  <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="home">
+
+  <!-- ABERTURA DO SITE (Efeito Obturador de Câmera) -->
+  <div id="siteIntro" class="site-intro" role="dialog" aria-modal="true" aria-label="BOHO Gastro Music">
+    <canvas id="introShutterCanvas" class="intro-shutter-canvas"></canvas>
+  </div>
+
+  <!-- Header Reutilizável (/components/header.html) -->
+  <div id="app-header"></div>
+
+  <main>
+    <!-- HERO: Carrossel Horizontal Fullscreen Contínuo de Produtos (Sem indicadores, sem nomes nos hambúrgueres) -->
+    <section class="hero-fullsize hero-products-carousel" aria-label="BOHO Gastro Music — Hamburgueria Premium">
+      <div class="hero-carousel-viewport">
+        <div class="hero-carousel-track">
+          <!-- Sequência Principal (10 Produtos) -->
+          <div class="hero-product-frame">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-2.jpg" alt="Hambúrguer artesanal BOHO Gastro Music" loading="eager" decoding="async" />
+          </div>
+          <div class="hero-product-frame">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-3.jpg" alt="Hambúrguer artesanal BOHO Gastro Music" loading="eager" decoding="async" />
+          </div>
+          <div class="hero-product-frame">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-5.jpg" alt="Porção artesanal BOHO Gastro Music" loading="eager" decoding="async" />
+          </div>
+          <div class="hero-product-frame">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-4.jpg" alt="Hambúrguer artesanal BOHO Gastro Music" loading="eager" decoding="async" />
+          </div>
+          <div class="hero-product-frame">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-2.jpg" alt="Porção artesanal BOHO Gastro Music" loading="eager" decoding="async" />
+          </div>
+          <div class="hero-product-frame">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-2.jpg" alt="Hambúrguer artesanal BOHO Gastro Music" loading="eager" decoding="async" />
+          </div>
+          <div class="hero-product-frame">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-6.jpg" alt="Batatas rústicas BOHO Gastro Music" loading="eager" decoding="async" />
+          </div>
+          <div class="hero-product-frame">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-5.jpg" alt="Entrada artesanal BOHO Gastro Music" loading="eager" decoding="async" />
+          </div>
+          <div class="hero-product-frame">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-6.jpg" alt="Entrada especial BOHO Gastro Music" loading="eager" decoding="async" />
+          </div>
+          <div class="hero-product-frame">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-1.jpg" alt="Batatas crocantes BOHO Gastro Music" loading="eager" decoding="async" />
+          </div>
+
+          <!-- Sequência Espelhada para Deslizamento Infinito Contínuo -->
+          <div class="hero-product-frame" aria-hidden="true">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-2.jpg" alt="" loading="eager" decoding="async" />
+          </div>
+          <div class="hero-product-frame" aria-hidden="true">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-3.jpg" alt="" loading="eager" decoding="async" />
+          </div>
+          <div class="hero-product-frame" aria-hidden="true">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-5.jpg" alt="" loading="eager" decoding="async" />
+          </div>
+          <div class="hero-product-frame" aria-hidden="true">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-4.jpg" alt="" loading="eager" decoding="async" />
+          </div>
+          <div class="hero-product-frame" aria-hidden="true">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-2.jpg" alt="" loading="eager" decoding="async" />
+          </div>
+          <div class="hero-product-frame" aria-hidden="true">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-2.jpg" alt="" loading="eager" decoding="async" />
+          </div>
+          <div class="hero-product-frame" aria-hidden="true">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-6.jpg" alt="" loading="eager" decoding="async" />
+          </div>
+          <div class="hero-product-frame" aria-hidden="true">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-5.jpg" alt="" loading="eager" decoding="async" />
+          </div>
+          <div class="hero-product-frame" aria-hidden="true">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-6.jpg" alt="" loading="eager" decoding="async" />
+          </div>
+          <div class="hero-product-frame" aria-hidden="true">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-1.jpg" alt="" loading="eager" decoding="async" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Botões Sobrepostos no Hero (Apenas imagem no fundo + CTAs Pedir Agora e Visitar) -->
+      <div class="hero-content-overlay">
+        <div class="container hero-content-inner reveal-up">
+          <h1 class="sr-only">BOHO Gastro Music — Gastronomia autoral no Jardim Vergueiro, Sorocaba</h1>
+
+          <div class="hero-cta-group">
+            <a href="/agenda" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-hero-order">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+              <span>Agenda</span>
+            </a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=R.+Cap.+Nascimento+Filho,+149,+Jardim+Vergueiro,+Sorocaba+-+SP" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-hero-visit">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Visitar</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2 (Cor Clara Creme #FFF2B4): Experiência & Cardápio -->
+    <section class="section-block theme-cream">
+      <div class="container">
+        <div class="section-header section-header-clean reveal-up">
+          <span class="badge-pill">Quem Somos</span>
+          <h2 class="section-title">Gastronomia, música e experiência</h2>
+          <p class="section-subtitle">
+            Gastronomia autoral, drinks, música ao vivo e o Dinner in Concert em um espaço pensado nos mínimos detalhes para receber você em Sorocaba.
+          </p>
+          <div class="center-actions center-actions-row">
+            <a href="/agenda" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <span>Agenda</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="/galeria" class="btn btn-outline">
+              <span>Ver Galeria</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO EXCLUSIVA MOBILE (Abaixo da 2ª seção — Cor 1 Verde Escuro): Comemore seu evento conosco em Carrossel Full-Width -->
+    <section class="section-block theme-forest section-nossa-casa-mobile" aria-label="Comemore seu evento conosco">
+      <div class="container">
+        <div class="section-header section-header-clean reveal-up">
+          <span class="badge-pill">Eventos</span>
+          <h2 class="section-title">Comemore seu evento conosco</h2>
+          <p class="section-subtitle">
+            Aniversários, confraternizações e eventos privados com gastronomia autoral e música ao vivo. Comemore seu evento conosco.
+          </p>
+        </div>
+      </div>
+
+      <!-- Carrossel Horizontal Full-Width (100vw, sem container) Passando Suavemente -->
+      <div class="house-carousel-viewport">
+        <div class="house-carousel-track">
+          <div class="house-carousel-frame">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-1.jpg" alt="Ambiente BOHO Gastro Music Sorocaba" loading="lazy" />
+          </div>
+          <div class="house-carousel-frame">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-5.jpg" alt="Salão BOHO Gastro Music" loading="lazy" />
+          </div>
+          <div class="house-carousel-frame">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-5.jpg" alt="Interior BOHO Gastro Music" loading="lazy" />
+          </div>
+          <div class="house-carousel-frame">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-3.jpg" alt="Arquitetura BOHO Gastro Music" loading="lazy" />
+          </div>
+
+          <!-- Sequência Espelhada para Deslizamento Infinito Suave -->
+          <div class="house-carousel-frame" aria-hidden="true">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-1.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="house-carousel-frame" aria-hidden="true">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-5.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="house-carousel-frame" aria-hidden="true">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-5.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="house-carousel-frame" aria-hidden="true">
+            <img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-3.jpg" alt="" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block theme-cream"><div class="container"><div class="section-header section-header-clean reveal-up"><span class="badge-pill">Galeria</span><h2 class="section-title">Eventos &amp; Gastronomia</h2><div class="center-actions center-actions-row"><button class="btn btn-primary" onclick="bohoTab('eventos',this)"><span>Eventos</span></button><button class="btn btn-outline" onclick="bohoTab('gastronomia',this)"><span>Gastronomia</span></button></div></div><div id="boho-eventos" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-1.jpg" alt="Evento BOHO" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-2.jpg" alt="Evento BOHO" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-3.jpg" alt="Evento BOHO" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-4.jpg" alt="Evento BOHO" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-5.jpg" alt="Evento BOHO" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/eventos-6.jpg" alt="Evento BOHO" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-1.jpg" alt="Público BOHO" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-2.jpg" alt="Público BOHO" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-3.jpg" alt="Público BOHO" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-4.jpg" alt="Público BOHO" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-5.jpg" alt="Público BOHO" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/marcados-6.jpg" alt="Público BOHO" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"></div><div id="boho-gastronomia" style="display:none;grid-template-columns:repeat(3,1fr);gap:10px"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-1.jpg" alt="Gastronomia BOHO" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-2.jpg" alt="Gastronomia BOHO" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-3.jpg" alt="Gastronomia BOHO" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-4.jpg" alt="Gastronomia BOHO" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-5.jpg" alt="Gastronomia BOHO" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/instagram/gastronomia-6.jpg" alt="Gastronomia BOHO" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/gastronomia-1.jpg" alt="Prato BOHO" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/gastronomia-2.jpg" alt="Prato BOHO" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/gastronomia-3.jpg" alt="Prato BOHO" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/gastronomia-4.jpg" alt="Prato BOHO" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/gastronomia-5.jpg" alt="Prato BOHO" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"><img src="https://txlvjukmjjfjufwkkrzm.supabase.co/storage/v1/object/public/pizzaria-prospeccao/boho/gastronomia-6.jpg" alt="Prato BOHO" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"></div></div></section><section class="section-block theme-forest"><div class="container"><div class="section-header section-header-clean reveal-up"><span class="badge-pill">Feedbacks</span><h2 class="section-title">Quem viveu, recomenda</h2><p class="section-subtitle">“Música ao vivo, gastronomia autoral e um ambiente que abraça.”</p><p class="section-subtitle">“O Dinner in Concert é uma experiência completa em Sorocaba.”</p><div class="center-actions"><a href="/feedback" class="btn btn-outline"><span>Deixar feedback</span></a></div></div></div></section><script>function bohoTab(t,b){document.getElementById('boho-eventos').style.display=t=='eventos'?'grid':'none';document.getElementById('boho-gastronomia').style.display=t=='gastronomia'?'grid':'none'}</script><!-- SEÇÃO 3 (Cor Verde Escuro #2b1a10): Onde estamos em Sorocaba -->
+    <section id="onde-estamos" class="section-block theme-forest">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <h2 class="section-title">Onde estamos em Sorocaba</h2>
+          <p class="section-subtitle">
+            No Jardim Vergueiro, em Sorocaba. Venha nos visitar, reserve sua mesa ou fale conosco.
+          </p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-info-panel reveal-up" style="--delay: 0.1s">
+            <div class="info-card">
+              <div class="info-item">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div class="info-text">
+                  <span class="info-label">Endereço • Sorocaba</span>
+                  <strong class="info-value">Rua Cap. Nascimento Filho, 149</strong>
+                  <span class="info-sub">Jardim Vergueiro - Sorocaba / SP</span>
+                </div>
+              </div>
+
+              <div class="info-divider"></div>
+
+              <div class="info-item">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.031 2C6.508 2 2.023 6.485 2.023 12.008c0 1.766.461 3.49 1.337 5.01L2 22l5.122-1.343a9.97 9.97 0 0 0 4.909 1.292h.004c5.522 0 10.007-4.485 10.007-10.008C22.042 6.485 17.554 2 12.031 2zm5.829 14.129c-.247.696-1.44 1.334-2.012 1.419-.528.079-1.209.112-1.954-.125-.453-.144-1.033-.338-1.773-.657-3.118-1.346-5.154-4.487-5.31-4.695-.155-.208-1.268-1.688-1.268-3.22 0-1.532.802-2.285 1.087-2.597.285-.312.622-.39.83-.39.207 0 .415.002.596.011.191.01.447-.073.699.535.259.624.881 2.157.958 2.313.078.156.13.338.026.546-.104.208-.155.338-.311.52-.155.182-.327.406-.466.546-.156.155-.318.324-.137.636.181.312.806 1.33 1.731 2.155 1.189 1.06 2.191 1.389 2.502 1.545.311.156.492.13.674-.078.181-.208.777-.909.985-1.221.207-.312.414-.26.699-.156.285.104 1.814.856 2.125 1.012.311.156.518.234.596.364.078.13.078.753-.169 1.449z"/>
+                  </svg>
+                </div>
+                <div class="info-text">
+                  <span class="info-label">Telefone &amp; WhatsApp</span>
+                  <a href="https://wa.me/5515996935702" target="_blank" rel="noopener noreferrer" class="info-value info-link">(15) 99693-5702</a>
+                  <span class="info-sub">Reservas e nome na lista</span>
+                </div>
+              </div>
+
+              <div class="info-divider"></div>
+
+              <div class="info-item">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </div>
+                <div class="info-text">
+                  <span class="info-label">Instagram Oficial</span>
+                  <a href="https://www.instagram.com/bohogastromusic/" target="_blank" rel="noopener noreferrer" class="info-value info-link">@bohogastromusic</a>
+                  <span class="info-sub">Acompanhe nossas novidades e bastidores</span>
+                </div>
+              </div>
+
+              <div class="info-divider"></div>
+
+              <div class="info-item">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </div>
+                <div class="info-text">
+                  <span class="info-label">Horário de Funcionamento</span>
+                  <strong class="info-value">Sexta a Domingo</strong>
+                  <span class="info-sub">Sex 17h às 00h • Sáb 12h às 00h • Dom 12h às 20h</span>
+                </div>
+              </div>
+
+              <div class="contact-cta-group">
+                <a href="https://www.google.com/maps/search/?api=1&query=R.+Cap.+Nascimento+Filho,+149,+Jardim+Vergueiro,+Sorocaba+-+SP" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <span>Ir Agora</span>
+                </a>
+                <a href="/agenda" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
+                  <span>Reservar / Nome na lista</span>
+                </a>
+                <a href="https://wa.me/5515996935702?text=Ol%C3%A1%2C%20THE%20BOSS%20Burger!" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
+                  <span>Chamar no WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-map-panel reveal-up" style="--delay: 0.2s">
+            <div class="map-wrapper">
+              <iframe
+                title="Mapa de Localização BOHO Gastro Music - Rua Cap. Nascimento Filho, 149, Jardim Vergueiro, Sorocaba"
+                src="https://maps.google.com/maps?q=R.%20Cap.%20Nascimento%20Filho,%20149,%20Jardim%20Vergueiro,%20Sorocaba%20-%20SP&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Exclusivo da Página Home (/components/footer.html) -->
+  <div id="app-footer"></div>
+
+  <!-- Lenis para rolagem suave contínua ao escrolar a página -->
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="/components/reusable.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
