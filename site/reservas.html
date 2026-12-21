@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reservas | THE BOSS — Hamburgueria artesanal no Eloy Chaves</title>
-  <meta name="description" content="Solicite sua reserva para Aniversário, Evento Privado ou Confraternização na THE BOSS Burger no Eloy Chaves, Jundiaí." />
+  <title>Reservas | BOHO — Hamburgueria artesanal no Eloy Chaves</title>
+  <meta name="description" content="Solicite sua reserva para Aniversário, Evento Privado ou Confraternização na BOHO Gastro Music no Eloy Chaves, Jundiaí." />
   <link rel="canonical" href="https://www.thebossburger.com.br/reservas" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.thebossburger.com.br/reservas" />
-  <meta property="og:site_name" content="THE BOSS | Hamburgueria artesanal" />
-  <meta property="og:title" content="Reservas | THE BOSS — Hamburgueria artesanal" />
-  <meta property="og:description" content="Solicite sua reserva para Aniversário, Evento Privado ou Confraternização na THE BOSS Burger." />
+  <meta property="og:site_name" content="BOHO | Hamburgueria artesanal" />
+  <meta property="og:title" content="Reservas | BOHO — Hamburgueria artesanal" />
+  <meta property="og:description" content="Solicite sua reserva para Aniversário, Evento Privado ou Confraternização na BOHO Gastro Music." />
   <meta property="og:image" content="https://www.thebossburger.com.br/assets/images/ambiente-1.jpg" />
   <meta property="og:locale" content="pt_BR" />
 
@@ -35,14 +35,19 @@
     <section class="section-block theme-light career-page-section page-hero-spacing">
       <div class="container">
         <div class="section-header section-header-career reveal-up">
-          <h1 class="sr-only">Reservas — THE BOSS Burger</h1>
+          <h1 class="sr-only">Reservas — BOHO Gastro Music</h1>
           <span class="badge-pill">Área do Cliente</span>
           <p class="section-subtitle">
-            Garanta sua mesa na <strong>THE BOSS Burger</strong> para celebrar momentos especiais. Atendimento de <strong>Terça a Domingo, das 18h às 22h30</strong>.
+            Garanta sua mesa na <strong>BOHO Gastro Music</strong> para celebrar momentos especiais. Atendimento de <strong>Terça a Domingo, das 18h às 22h30</strong>.
           </p>
         </div>
 
         <div class="career-page-wrapper reveal-up" style="--delay: 0.1s">
+          <div class="reservas-tabs" role="tablist" aria-label="Opções de reserva">
+            <button type="button" id="tabReservasBtn" class="btn btn-primary reservas-tab-btn is-active" role="tab" aria-selected="true" aria-controls="reservaPublicForm">Reservas</button>
+            <button type="button" id="tabNomeListaBtn" class="btn btn-outline reservas-tab-btn" role="tab" aria-selected="false" aria-controls="nomeListaPanel">Nome / Lista</button>
+          </div>
+
           <div class="jobs-form-card">
             <form id="reservaPublicForm" class="career-form" novalidate>
 
@@ -229,6 +234,37 @@
                 </div>
               </div>
             </form>
+
+            <div id="nomeListaPanel" hidden>
+              <form id="nomeListaForm" class="career-form" novalidate>
+                <div class="form-group">
+                  <label for="nlEvento" class="form-label">Evento <span class="req">*</span></label>
+                  <div class="select-wrapper">
+                    <select id="nlEvento" name="evento" class="form-control form-select" required>
+                      <option value="">Selecione um evento...</option>
+                      <option value="Sexta — Samba &amp; Brasa (17h–00h)">Sexta — Samba &amp; Brasa (17h–00h)</option>
+                      <option value="Sábado — Pagode &amp; Sunset (12h–00h)">Sábado — Pagode &amp; Sunset (12h–00h)</option>
+                      <option value="Domingo — Acústico BOHO (12h–20h)">Domingo — Acústico BOHO (12h–20h)</option>
+                      <option value="Outro evento / Data especial">Outro evento / Data especial</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="nlNome" class="form-label">Nome <span class="req">*</span></label>
+                  <input type="text" id="nlNome" name="nome" class="form-control" placeholder="Seu nome completo" required />
+                </div>
+                <div class="form-group">
+                  <label for="nlTelefone" class="form-label">Telefone <span class="req">*</span></label>
+                  <input type="tel" id="nlTelefone" name="telefone" class="form-control" placeholder="(15) 99999-9999" required />
+                </div>
+                <div class="form-group">
+                  <label for="nlObs" class="form-label">Observação</label>
+                  <textarea id="nlObs" name="obs" class="form-control" rows="3" placeholder="Observações (opcional)"></textarea>
+                </div>
+                <div id="nlAlert" class="form-feedback" aria-live="polite"></div>
+                <button type="submit" class="btn btn-primary btn-full">Enviar nome na lista</button>
+              </form>
+            </div>
           </div>
         </div>
       </div>
@@ -267,7 +303,7 @@
 
       <div class="reserva-receipt-card" aria-label="Comprovante da reserva">
         <div class="reserva-receipt-head">
-          <span class="reserva-receipt-brand">THE BOSS Burger</span>
+          <span class="reserva-receipt-brand">BOHO Gastro Music</span>
           <span class="reserva-receipt-code" id="resModalCode">#0000</span>
         </div>
         <div class="reserva-receipt-grid">

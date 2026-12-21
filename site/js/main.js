@@ -14,177 +14,16 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   /* -----------------------------------------------------------
-   * 0. ABERTURA DO SITE (Efeito Obturador de Câmera)
-   * Abertura mecânica suave do fundo verde em obturador de câmera
+   * 0. ABERTURA DO SITE (Fade suave)
    * ----------------------------------------------------------- */
   const siteIntro = document.getElementById('siteIntro');
-  const shutterCanvas = document.getElementById('introShutterCanvas') || document.getElementById('introSpiralCanvas');
 
-  if (siteIntro && shutterCanvas) {
-    const ctx = shutterCanvas.getContext('2d');
-    let W = 0, H = 0, cx = 0, cy = 0, Rmax = 0;
-
-    function resizeShutterCanvas() {
-      W = shutterCanvas.width = window.innerWidth;
-      H = shutterCanvas.height = window.innerHeight;
-      cx = W / 2;
-      cy = H / 2;
-      Rmax = Math.hypot(cx, cy) * 1.25;
-    }
-
-    resizeShutterCanvas();
-    window.addEventListener('resize', resizeShutterCanvas);
-
-    document.body.style.overflow = 'hidden';
-
-    // Renderiza o obturador mecânico com as 8 lâminas e o fundo verde escuro
-    function renderShutterFrame(progress) {
-      ctx.clearRect(0, 0, W, H);
-      if (progress >= 1) return;
-
-      const N = 8; // 8 lâminas mecânicas do diafragma da câmera
-      const halfAngle = Math.PI / N;
-      const angleStep = (2 * Math.PI) / N;
-
-      // Rotação suave do diafragma durante a abertura (~40 graus)
-      const rotation = progress * (Math.PI / 4.5);
-      const currentRadius = progress * Rmax;
-      const R_vert = currentRadius / Math.cos(halfAngle);
-
-      // 1. Fundo verde escuro nobre da marca (fechado)
-      const bgGrad = ctx.createRadialGradient(cx, cy, currentRadius * 0.4, cx, cy, Rmax);
-      bgGrad.addColorStop(0, '#103605');
-      bgGrad.addColorStop(0.35, '#0a2304');
-      bgGrad.addColorStop(0.7, '#071804');
-      bgGrad.addColorStop(1, '#040d02');
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, W, H);
-
-      if (progress <= 0.001) return;
-
-      // 2. Vértices do orifício central do obturador (polígono do diafragma)
-      const vertices = [];
-      for (let i = 0; i < N; i++) {
-        const angle = i * angleStep + rotation + halfAngle;
-        vertices.push({
-          x: cx + R_vert * Math.cos(angle),
-          y: cy + R_vert * Math.sin(angle)
-        });
-      }
-
-      // 3. Abertura do diafragma (destination-out revela o site por trás)
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.beginPath();
-      for (let i = 0; i < N; i++) {
-        const v = vertices[i];
-        if (i === 0) ctx.moveTo(v.x, v.y);
-        else ctx.lineTo(v.x, v.y);
-      }
-      ctx.closePath();
-      ctx.fill();
-
-      // Suavização óptica circular da abertura
-      ctx.beginPath();
-      ctx.arc(cx, cy, currentRadius, 0, Math.PI * 2);
-      ctx.fill();
-
-      // 4. Linhas de encaixe das lâminas mecânicas do obturador
-      ctx.globalCompositeOperation = 'source-over';
-
-      for (let i = 0; i < N; i++) {
-        const v = vertices[i];
-        const tangentAngle = i * angleStep + rotation + Math.PI / 2;
-        const tx = Math.cos(tangentAngle);
-        const ty = Math.sin(tangentAngle);
-        const farDist = Rmax * 2;
-
-        // Sombra de sobreposição da lâmina
-        ctx.beginPath();
-        ctx.moveTo(v.x, v.y);
-        ctx.lineTo(v.x + tx * farDist, v.y + ty * farDist);
-        ctx.strokeStyle = 'rgba(0, 0, 0, 0.72)';
-        ctx.lineWidth = 2.5;
-        ctx.stroke();
-
-        // Linha de reflexo / chanfro da lâmina
-        ctx.beginPath();
-        ctx.moveTo(v.x - ty * 1, v.y + tx * 1);
-        ctx.lineTo(v.x + tx * farDist - ty * 1, v.y + ty * farDist + tx * 1);
-        ctx.strokeStyle = 'rgba(229, 205, 130, 0.3)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-
-      // Chanfro dourado na borda interna da abertura do diafragma
-      ctx.beginPath();
-      for (let i = 0; i < N; i++) {
-        const v = vertices[i];
-        if (i === 0) ctx.moveTo(v.x, v.y);
-        else ctx.lineTo(v.x, v.y);
-      }
-      ctx.closePath();
-      ctx.strokeStyle = 'rgba(229, 205, 130, 0.45)';
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
-    }
-
-    renderShutterFrame(0);
-
-    let shutterStarted = false;
-    let shutterDone = false;
-    let shutterReqId = null;
-
-    function startShutterOpening() {
-      if (shutterStarted || shutterDone) return;
-      shutterStarted = true;
-
-      const SHUTTER_DURATION = 1200;
-      let startTime = null;
-
-      function renderLoop(timestamp) {
-        if (!startTime) startTime = timestamp;
-        const elapsed = timestamp - startTime;
-        const progress = Math.min(1, elapsed / SHUTTER_DURATION);
-
-        // Curva orgânica de abertura mecânica com desaceleração suave
-        const ease = progress < 0.5
-          ? 4 * progress * progress * progress
-          : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-
-        renderShutterFrame(ease);
-
-        if (progress < 1) {
-          shutterReqId = requestAnimationFrame(renderLoop);
-        } else {
-          finishIntro();
-        }
-      }
-
-      shutterReqId = requestAnimationFrame(renderLoop);
-    }
-
-    function finishIntro() {
-      if (shutterDone) return;
-      shutterDone = true;
-      if (shutterReqId) cancelAnimationFrame(shutterReqId);
-
+  if (siteIntro) {
+    requestAnimationFrame(() => {
       siteIntro.classList.add('is-leaving');
-      document.body.style.overflow = '';
-
       setTimeout(() => {
         siteIntro.classList.add('is-hidden');
-      }, 450);
-    }
-
-    // Inicia a abertura suave do obturador após breve instante inicial (~180ms)
-    const introTimer = setTimeout(() => {
-      startShutterOpening();
-    }, 180);
-
-    // Toque/clique na tela abre imediatamente
-    siteIntro.addEventListener('click', () => {
-      clearTimeout(introTimer);
-      startShutterOpening();
+      }, 650);
     });
   }
   /* -----------------------------------------------------------
@@ -1257,6 +1096,280 @@ document.addEventListener('DOMContentLoaded', () => {
         submitFeedbackBtn.classList.remove('is-busy');
         submitFeedbackBtn.textContent = 'Enviar Feedback';
       }
+    });
+  }
+
+  /* -----------------------------------------------------------
+   * 9. MODAL GLOBAL: NOME NA LISTA (Agenda / Header / Mobile)
+   * ----------------------------------------------------------- */
+  const GUESTLIST_EVENTS = [
+    'Sexta — Samba & Brasa (17h–00h)',
+    'Sábado — Pagode & Sunset (12h–00h)',
+    'Domingo — Acústico BOHO (12h–20h)',
+    'Outro evento / Data especial'
+  ];
+
+  function ensureGuestlistModal() {
+    let modal = document.getElementById('guestlistModal');
+    if (modal) return modal;
+
+    modal = document.createElement('div');
+    modal.id = 'guestlistModal';
+    modal.className = 'site-modal-overlay is-hidden';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'guestlistModalTitle');
+
+    const card = document.createElement('div');
+    card.className = 'site-modal-card guestlist-modal-card';
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'site-modal-close';
+    closeBtn.setAttribute('aria-label', 'Fechar modal');
+    closeBtn.textContent = '×';
+
+    const badge = document.createElement('span');
+    badge.className = 'badge-pill';
+    badge.textContent = 'Lista VIP';
+
+    const title = document.createElement('h3');
+    title.id = 'guestlistModalTitle';
+    title.className = 'guestlist-modal-title';
+    title.textContent = 'Nome na lista';
+
+    const subtitle = document.createElement('p');
+    subtitle.className = 'guestlist-modal-subtitle';
+    subtitle.textContent = 'Preencha seus dados e escolha o evento para enviar seu nome para a lista da BOHO.';
+
+    const form = document.createElement('form');
+    form.id = 'guestlistForm';
+    form.className = 'guestlist-form';
+    form.noValidate = true;
+
+    const createField = (id, labelText, inputEl) => {
+      const group = document.createElement('div');
+      group.className = 'form-group';
+      const label = document.createElement('label');
+      label.setAttribute('for', id);
+      label.textContent = labelText;
+      group.appendChild(label);
+      group.appendChild(inputEl);
+      return group;
+    };
+
+    const nameInput = document.createElement('input');
+    nameInput.type = 'text';
+    nameInput.id = 'guestlistName';
+    nameInput.name = 'nome';
+    nameInput.placeholder = 'Seu nome completo';
+    nameInput.required = true;
+
+    const phoneInput = document.createElement('input');
+    phoneInput.type = 'tel';
+    phoneInput.id = 'guestlistPhone';
+    phoneInput.name = 'telefone';
+    phoneInput.placeholder = '(15) 99999-9999';
+    phoneInput.required = true;
+
+    const eventSelect = document.createElement('select');
+    eventSelect.id = 'guestlistEvent';
+    eventSelect.name = 'evento';
+    eventSelect.required = true;
+
+    const defaultOpt = document.createElement('option');
+    defaultOpt.value = '';
+    defaultOpt.textContent = 'Selecione um evento...';
+    eventSelect.appendChild(defaultOpt);
+
+    GUESTLIST_EVENTS.forEach((evName) => {
+      const opt = document.createElement('option');
+      opt.value = evName;
+      opt.textContent = evName;
+      eventSelect.appendChild(opt);
+    });
+
+    const alertBox = document.createElement('div');
+    alertBox.id = 'guestlistAlert';
+    alertBox.className = 'form-feedback';
+    alertBox.setAttribute('aria-live', 'polite');
+
+    const submitBtn = document.createElement('button');
+    submitBtn.type = 'submit';
+    submitBtn.className = 'btn btn-primary btn-full';
+    submitBtn.textContent = 'Enviar nome na lista';
+
+    form.appendChild(createField('guestlistName', 'Nome', nameInput));
+    form.appendChild(createField('guestlistPhone', 'Telefone / WhatsApp', phoneInput));
+    form.appendChild(createField('guestlistEvent', 'Evento', eventSelect));
+    form.appendChild(alertBox);
+    form.appendChild(submitBtn);
+
+    card.appendChild(closeBtn);
+    card.appendChild(badge);
+    card.appendChild(title);
+    card.appendChild(subtitle);
+    card.appendChild(form);
+    modal.appendChild(card);
+    document.body.appendChild(modal);
+
+    const closeModal = () => {
+      modal.classList.add('is-hidden');
+      document.documentElement.classList.remove('has-site-modal');
+      document.body.classList.remove('has-site-modal');
+      if (window.__lenis) window.__lenis.start();
+      document.querySelectorAll('#app-header, header.site-header, main, footer, #app-footer, .mobile-liquid-nav').forEach((el) => {
+        el.removeAttribute('inert');
+      });
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (ev) => {
+      if (ev.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && !modal.classList.contains('is-hidden')) {
+        closeModal();
+      }
+    });
+
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const nome = nameInput.value.trim();
+      const telefone = phoneInput.value.trim();
+      const evento = eventSelect.value.trim();
+
+      if (!nome || !telefone || !evento) {
+        alertBox.className = 'form-feedback is-error';
+        alertBox.textContent = 'Preencha nome, telefone e selecione um evento.';
+        return;
+      }
+
+      alertBox.className = 'form-feedback is-success';
+      alertBox.textContent = `Nome confirmado na lista para "${evento}"!`;
+      form.reset();
+      setTimeout(closeModal, 1400);
+    });
+
+    return modal;
+  }
+
+  document.addEventListener('click', (ev) => {
+    const trigger = ev.target.closest('[data-open-guestlist-modal]');
+    if (!trigger) return;
+    ev.preventDefault();
+
+    const modal = ensureGuestlistModal();
+    const eventSelect = document.getElementById('guestlistEvent');
+    const alertBox = document.getElementById('guestlistAlert');
+    const preselectedEvent = trigger.getAttribute('data-event');
+    if (eventSelect && preselectedEvent) {
+      const hasOption = Array.from(eventSelect.options).some((o) => o.value === preselectedEvent);
+      if (!hasOption) {
+        const opt = document.createElement('option');
+        opt.value = preselectedEvent;
+        opt.textContent = preselectedEvent;
+        eventSelect.appendChild(opt);
+      }
+      eventSelect.value = preselectedEvent;
+    }
+    if (alertBox) {
+      alertBox.className = 'form-feedback';
+      alertBox.textContent = '';
+    }
+
+    modal.classList.remove('is-hidden');
+    document.documentElement.classList.add('has-site-modal');
+    document.body.classList.add('has-site-modal');
+    if (window.__lenis) window.__lenis.stop();
+    document.querySelectorAll('#app-header, header.site-header, main, footer, #app-footer, .mobile-liquid-nav').forEach((el) => {
+      el.setAttribute('inert', '');
+    });
+  });
+
+  /* -----------------------------------------------------------
+   * 10. HEADER DESKTOP: SOME AO DESCER, APARECE AO SUBIR
+   * ----------------------------------------------------------- */
+  let lastHeaderScrollY = window.scrollY || 0;
+  window.addEventListener('scroll', () => {
+    const header = document.getElementById('header') || document.querySelector('.site-header');
+    if (!header) return;
+    const currentY = window.scrollY || 0;
+    if (currentY <= 40) {
+      header.classList.remove('header-hidden');
+    } else if (currentY > lastHeaderScrollY + 4) {
+      header.classList.add('header-hidden');
+    } else if (currentY < lastHeaderScrollY - 4) {
+      header.classList.remove('header-hidden');
+    }
+    lastHeaderScrollY = currentY;
+  }, { passive: true });
+
+  /* -----------------------------------------------------------
+   * 11. ABAS DA PÁGINA RESERVAS (Reservas / Nome / Lista)
+   * ----------------------------------------------------------- */
+  const tabReservasBtn = document.getElementById('tabReservasBtn');
+  const tabNomeListaBtn = document.getElementById('tabNomeListaBtn');
+  const reservaPublicForm = document.getElementById('reservaPublicForm');
+  const nomeListaPanel = document.getElementById('nomeListaPanel');
+  const nomeListaForm = document.getElementById('nomeListaForm');
+
+  if (tabReservasBtn && tabNomeListaBtn && reservaPublicForm && nomeListaPanel) {
+    const activateTab = (isGuestlist) => {
+      tabReservasBtn.classList.toggle('btn-primary', !isGuestlist);
+      tabReservasBtn.classList.toggle('btn-outline', isGuestlist);
+      tabReservasBtn.setAttribute('aria-selected', String(!isGuestlist));
+
+      tabNomeListaBtn.classList.toggle('btn-primary', isGuestlist);
+      tabNomeListaBtn.classList.toggle('btn-outline', !isGuestlist);
+      tabNomeListaBtn.setAttribute('aria-selected', String(isGuestlist));
+
+      reservaPublicForm.hidden = isGuestlist;
+      nomeListaPanel.hidden = !isGuestlist;
+    };
+
+    tabReservasBtn.addEventListener('click', () => activateTab(false));
+    tabNomeListaBtn.addEventListener('click', () => activateTab(true));
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('aba') === 'lista') {
+      activateTab(true);
+      const evParam = params.get('evento');
+      const nlEvento = document.getElementById('nlEvento');
+      if (nlEvento && evParam) {
+        const hasOpt = Array.from(nlEvento.options).some((o) => o.value === evParam);
+        if (!hasOpt) {
+          const opt = document.createElement('option');
+          opt.value = evParam;
+          opt.textContent = evParam;
+          nlEvento.appendChild(opt);
+        }
+        nlEvento.value = evParam;
+      }
+    }
+  }
+
+  if (nomeListaForm) {
+    nomeListaForm.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const nome = (document.getElementById('nlNome')?.value || '').trim();
+      const telefone = (document.getElementById('nlTelefone')?.value || '').trim();
+      const evento = (document.getElementById('nlEvento')?.value || '').trim();
+      const alertBox = document.getElementById('nlAlert');
+
+      if (!nome || !telefone || !evento) {
+        if (alertBox) {
+          alertBox.className = 'form-feedback is-error';
+          alertBox.textContent = 'Preencha nome, telefone e selecione um evento.';
+        }
+        return;
+      }
+
+      if (alertBox) {
+        alertBox.className = 'form-feedback is-success';
+        alertBox.textContent = `Nome confirmado na lista para "${evento}"!`;
+      }
+      nomeListaForm.reset();
     });
   }
 });

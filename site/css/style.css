@@ -9,9 +9,18 @@
 
 :root {
   --boss-forest: #662C16;
+  --boss-forest-hover: #7A3F26;
   --boss-sage: #C98A6B;
   --boss-gold: #D9A679;
   --boss-cream: #F7E8DC;
+
+  --btn-primary-bg: var(--boss-forest);
+  --btn-primary-text: var(--boss-cream);
+  --btn-primary-border: var(--boss-forest);
+  --btn-primary-hover-bg: var(--boss-forest-hover);
+  --btn-outline-color: var(--boss-forest);
+  --btn-outline-border: rgba(102, 44, 22, 0.35);
+  --btn-outline-hover-bg: rgba(102, 44, 22, 0.08);
 
   --bg-card: #FBF3EA;
   --text-dark: #662C16;
@@ -168,7 +177,7 @@ ul {
   height: 80px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
 }
 
 .brand {
@@ -1639,26 +1648,26 @@ ul {
 }
 
 .btn-primary {
-  background-color: var(--boss-forest);
-  color: var(--boss-cream);
-  border: 1px solid var(--boss-forest);
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: 1px solid var(--btn-primary-border);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: #7A3F26;
+  background-color: var(--btn-primary-hover-bg);
   transform: translateY(-2px);
   box-shadow: 0 12px 24px -8px rgba(102, 44, 22, 0.35);
 }
 
 .btn-outline {
   background-color: transparent;
-  color: var(--boss-forest);
-  border: 1px solid rgba(102, 44, 22, 0.35);
+  color: var(--btn-outline-color);
+  border: 1px solid var(--btn-outline-border);
 }
 
 .btn-outline:hover:not(:disabled) {
-  background-color: rgba(102, 44, 22, 0.08);
-  border-color: var(--boss-forest);
+  background-color: var(--btn-outline-hover-bg);
+  border-color: var(--btn-outline-color);
 }
 
 .btn-full {
@@ -1894,6 +1903,10 @@ ul {
 }
 
 @media (max-width: 768px) {
+  .site-header {
+    display: none !important;
+  }
+
   .container {
     padding: 0 18px;
   }
@@ -2141,23 +2154,18 @@ ul {
 }
 
 /* ==========================================================================
-   ABERTURA DO SITE (Efeito Obturador de Câmera)
+   ABERTURA DO SITE (Fade suave)
    ========================================================================== */
 .site-intro {
   position: fixed;
   inset: 0;
   z-index: 9999999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: transparent;
-  overflow: hidden;
-  user-select: none;
-  touch-action: none;
+  background-color: var(--boss-forest);
+  pointer-events: none;
   opacity: 1;
   visibility: visible;
-  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    visibility 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.65s var(--ease-out-soft),
+    visibility 0.65s var(--ease-out-soft);
 }
 
 .site-intro.is-leaving {
@@ -2168,17 +2176,6 @@ ul {
 
 .site-intro.is-hidden {
   display: none !important;
-}
-
-/* Canvas da Abertura em Obturador de Câmera */
-.intro-shutter-canvas,
-.intro-spiral-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2237,7 +2234,7 @@ ul {
   min-width: 215px;
   padding: 8px;
   border-radius: 16px;
-  background: rgba(16, 44, 10, 0.94);
+  background: var(--boss-forest);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(229, 205, 130, 0.28);
@@ -2273,11 +2270,17 @@ ul {
   display: flex;
   align-items: center;
   gap: 10px;
+  width: 100%;
   padding: 11px 14px;
+  border: none;
   border-radius: 11px;
+  background: transparent;
+  font: inherit;
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--boss-cream);
+  text-align: left;
+  cursor: pointer;
   transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
   white-space: nowrap;
 }
@@ -2423,8 +2426,8 @@ ul {
     padding: 10px;
     border-radius: 22px;
     background: linear-gradient(145deg,
-        rgba(28, 68, 18, 0.82) 0%,
-        rgba(12, 34, 6, 0.9) 100%);
+        rgba(102, 44, 22, 0.92) 0%,
+        rgba(74, 31, 16, 0.96) 100%);
     backdrop-filter: blur(30px) saturate(200%);
     -webkit-backdrop-filter: blur(30px) saturate(200%);
     border: 1px solid rgba(255, 255, 255, 0.3);
@@ -2469,10 +2472,16 @@ ul {
     display: flex;
     align-items: center;
     gap: 12px;
+    width: 100%;
     padding: 10px 12px;
+    border: none;
     border-radius: 14px;
+    background: transparent;
     color: var(--boss-cream);
+    font: inherit;
+    text-align: left;
     text-decoration: none;
+    cursor: pointer;
     transition: background-color 0.2s ease;
   }
 
@@ -2675,11 +2684,11 @@ ul {
   padding: 15px 30px;
   font-size: 0.98rem;
   font-weight: 600;
-  background: rgba(15, 42, 8, 0.58);
+  background: rgba(102, 44, 22, 0.72);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-color: rgba(255, 242, 180, 0.55);
-  color: #ffffff;
+  border-color: var(--boss-gold);
+  color: var(--boss-cream);
 }
 
 .btn-hero-visit:hover {
@@ -4071,4 +4080,196 @@ body.has-site-modal #app-footer {
     border-bottom: none;
     padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   }
+}
+
+
+/* ==========================================================================
+   AGENDA & MODAL NOME NA LISTA
+   ========================================================================== */
+.agenda-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 40px;
+}
+
+.agenda-event-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.35s var(--ease-out-soft), box-shadow 0.35s var(--ease-out-soft);
+}
+
+.agenda-event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.agenda-event-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.agenda-event-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.agenda-date-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--boss-forest);
+  color: var(--boss-cream);
+  padding: 8px 12px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.agenda-date-badge strong {
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+}
+
+.agenda-date-badge small {
+  font-size: 0.7rem;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+.agenda-event-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.agenda-event-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--boss-sage);
+}
+
+.agenda-event-title {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  color: var(--text-dark);
+  line-height: 1.2;
+}
+
+.agenda-event-desc {
+  font-size: 0.95rem;
+  color: var(--text-body);
+  line-height: 1.55;
+}
+
+.agenda-event-info {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.86rem;
+  color: var(--text-body);
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.agenda-event-actions {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.agenda-event-actions .btn {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.guestlist-modal-card {
+  max-width: 460px;
+  width: 100%;
+  text-align: left;
+  position: relative;
+}
+
+.site-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--text-dark);
+  cursor: pointer;
+}
+
+.guestlist-modal-title {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  color: var(--text-dark);
+  margin: 10px 0 6px;
+}
+
+.guestlist-modal-subtitle {
+  font-size: 0.92rem;
+  color: var(--text-body);
+  margin-bottom: 18px;
+}
+
+.guestlist-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (max-width: 992px) {
+  .agenda-calendar-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .agenda-calendar-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.reservas-tabs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.reservas-tab-btn {
+  flex: 1;
+  max-width: 220px;
+  padding: 11px 16px;
+  font-size: 0.92rem;
+}
+
+[hidden] {
+  display: none !important;
 }

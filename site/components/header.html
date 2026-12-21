@@ -14,7 +14,7 @@
           <ul class="dropdown-menu" id="menuDeliveryDropdown" role="menu" aria-label="Opções da Agenda">
             <li class="dropdown-group-label" role="none">Agenda</li>
             <li role="none">
-              <a href="/reservas" target="_blank" rel="noopener noreferrer" class="dropdown-link" role="menuitem">
+              <a href="/reservas" class="dropdown-link" role="menuitem">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
                   <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -24,7 +24,7 @@
               </a>
             </li>
             <li role="none">
-              <a href="https://wa.me/5515996935702?text=Ol%C3%A1%2C%20BOHO!%20Quero%20colocar%20meu%20nome%20na%20lista." target="_blank" rel="noopener noreferrer" class="dropdown-link" role="menuitem">
+              <button type="button" class="dropdown-link" role="menuitem" data-open-guestlist-modal>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="1" y="3" width="15" height="13" rx="2"></rect>
                   <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
@@ -32,7 +32,7 @@
                   <circle cx="18.5" cy="18.5" r="2.5"></circle>
                 </svg>
                 <span>Nome na lista</span>
-              </a>
+              </button>
             </li>
             <li class="dropdown-separator" role="none"></li>
             <li role="none">
@@ -107,7 +107,7 @@
   <!-- Popover Liquid Glass para Agenda -->
   <div class="liquid-client-popover liquid-menu-popover" id="liquidMenuPopover" aria-hidden="true">
     <div class="liquid-popover-title">Agenda</div>
-    <a href="/reservas" target="_blank" rel="noopener noreferrer" class="liquid-popover-item">
+    <a href="/reservas" class="liquid-popover-item">
       <span class="liquid-popover-icon">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
@@ -120,7 +120,7 @@
         <small>Reserva de mesa</small>
       </span>
     </a>
-    <a href="https://wa.me/5515996935702?text=Ol%C3%A1%2C%20BOHO!%20Quero%20colocar%20meu%20nome%20na%20lista." target="_blank" rel="noopener noreferrer" class="liquid-popover-item">
+    <button type="button" class="liquid-popover-item" data-open-guestlist-modal>
       <span class="liquid-popover-icon">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="1" y="3" width="15" height="13" rx="2"></rect>
@@ -131,9 +131,9 @@
       </span>
       <span class="liquid-popover-text">
         <strong>Nome na lista</strong>
-        <small>Pelo WhatsApp da BOHO</small>
+        <small>Enviar nome para o evento</small>
       </span>
-    </a>
+    </button>
     
     <a href="/agenda" class="liquid-popover-item" data-page="menu">
       <span class="liquid-popover-icon">
