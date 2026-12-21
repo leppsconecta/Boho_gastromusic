@@ -1,11 +1,11 @@
-/**
- * THE BOSS Burger — Jundiaí (thebossburguerjundiai.com.br)
+﻿/**
+ * THE BOSS Burger — Jundiaí (bohoburguerjundiai.com.br)
  * Script principal:
  * 1. Rolagem suave ao escrolar a página (Lenis no desktop / nativo fluido no mobile)
  * 2. Transição suave e contínua das imagens full-size do Hero
  * 3. Efeito Reveal suave ao escrolar
  * 4. Seção "Estamos contratando":
- *    - Envio direto para o banco de dados Supabase (schema thebossburguerjundiai)
+ *    - Envio direto para o banco de dados Supabase (schema bohoburguerjundiai)
  *    - Upload de currículo para o Storage
  *    - Tela de sucesso completa com protocolo
  *    - Proteção estrita contra Double-Click
@@ -541,14 +541,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
     if ((!res || res.status === 404) && isLocal) {
       try {
-        res = await fetch('https://www.thebossburger.com.br/api/curriculos', {
+        res = await fetch('https://www.bohogastromusic.com.br/api/curriculos', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
       } catch (failoverErr) {
         try {
-          res = await fetch('https://thebossburguerjundiai.vercel.app/api/curriculos', {
+          res = await fetch('https://bohoburguerjundiai.vercel.app/api/curriculos', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
@@ -762,7 +762,7 @@ document.addEventListener('DOMContentLoaded', () => {
       currentLightboxIndex = (idx + tiles.length) % tiles.length;
       const tile = tiles[currentLightboxIndex];
       const src = tile.getAttribute('data-src') || tile.querySelector('img')?.src || '';
-      const permalink = tile.getAttribute('data-permalink') || 'https://www.instagram.com/thebossburgerjundiai/';
+      const permalink = tile.getAttribute('data-permalink') || 'https://www.instagram.com/bohogastromusic/';
       igLightboxImg.src = src;
       if (igLightboxLink) igLightboxLink.href = permalink;
       igLightbox.classList.remove('is-hidden');
@@ -833,7 +833,7 @@ document.addEventListener('DOMContentLoaded', () => {
         data.items.forEach((item, i) => {
           try {
             const srcUrl = new URL(item.src);
-            const linkUrl = new URL(item.permalink || 'https://www.instagram.com/thebossburgerjundiai/');
+            const linkUrl = new URL(item.permalink || 'https://www.instagram.com/bohogastromusic/');
             if (srcUrl.protocol !== 'https:' || linkUrl.protocol !== 'https:') return;
 
             const btn = document.createElement('button');
@@ -846,7 +846,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const img = document.createElement('img');
             img.src = srcUrl.href;
-            img.alt = 'Publicação @thebossburgerjundiai';
+            img.alt = 'Publicação @bohoburgerjundiai';
             img.loading = 'lazy';
 
             btn.appendChild(img);
@@ -930,14 +930,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
     if ((!res || res.status === 404) && isLocal) {
       try {
-        res = await fetch('https://www.thebossburger.com.br/api/feedback', {
+        res = await fetch('https://www.bohogastromusic.com.br/api/feedback', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
       } catch (_) {
         try {
-          res = await fetch('https://thebossburguerjundiai.vercel.app/api/feedback', {
+          res = await fetch('https://bohoburguerjundiai.vercel.app/api/feedback', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
