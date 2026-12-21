@@ -1372,4 +1372,181 @@ document.addEventListener('DOMContentLoaded', () => {
       nomeListaForm.reset();
     });
   }
+
+  /* -----------------------------------------------------------
+   * 12. PÁGINA CARDÁPIO: PROMOCIONAIS (Sex/Sáb/Dom) E CATEGORIAS
+   * ----------------------------------------------------------- */
+  const promoTabs = document.querySelectorAll('.cardapio-promo-tab');
+  const promoPanels = document.querySelectorAll('[data-promo-panel]');
+  if (promoTabs.length && promoPanels.length) {
+    const setPromoDay = (day) => {
+      promoTabs.forEach((btn) => {
+        const active = btn.getAttribute('data-promo-day') === day;
+        btn.classList.toggle('btn-primary', active);
+        btn.classList.toggle('btn-outline', !active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+      promoPanels.forEach((panel) => {
+        panel.hidden = panel.getAttribute('data-promo-panel') !== day;
+      });
+    };
+
+    promoTabs.forEach((btn) => {
+      btn.addEventListener('click', () => setPromoDay(btn.getAttribute('data-promo-day')));
+    });
+
+    const jsDay = new Date().getDay(); // 5=Sex, 6=Sáb, 0=Dom
+    const initialDay = jsDay === 6 ? 'sabado' : jsDay === 0 ? 'domingo' : 'sexta';
+    setPromoDay(initialDay);
+  }
+
+  const catBtns = document.querySelectorAll('.cardapio-cat-btn');
+  const catItems = document.querySelectorAll('[data-cat-item]');
+  const promoSubcats = document.getElementById('cardapioPromoSubcats');
+  const promoSubBtns = document.querySelectorAll('.cardapio-promo-sub-btn');
+
+  if (catBtns.length && catItems.length) {
+    let activeCat = 'todos';
+    let activePromoDay = 'sexta';
+
+    const applyCardapioFilter = () => {
+      if (promoSubcats) {
+        promoSubcats.hidden = activeCat !== 'promocional';
+      }
+      catItems.forEach((item) => {
+        const itemCat = item.getAttribute('data-cat-item');
+        const matchesCat = activeCat === 'todos' || itemCat === activeCat;
+        const matchesDay = activeCat !== 'promocional' || item.getAttribute('data-promo-day') === activePromoDay;
+        item.hidden = !(matchesCat && matchesDay);
+      });
+    };
+
+    catBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.getAttribute('data-cat');
+        catBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('btn-primary', active);
+          b.classList.toggle('btn-outline', !active);
+        });
+        applyCardapioFilter();
+      });
+    });
+
+    promoSubBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activePromoDay = btn.getAttribute('data-promo-day');
+        promoSubBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('btn-primary', active);
+          b.classList.toggle('btn-outline', !active);
+        });
+        applyCardapioFilter();
+      });
+    });
+  }
+
+  const cardapioGrid = document.getElementById('cardapioMenuGrid');
+  if (cardapioGrid) {
+    const ensureCardapioModal = () => {
+      let modal = document.getElementById('cardapioItemModal');
+      if (modal) return modal;
+
+      modal = document.createElement('div');
+      modal.id = 'cardapioItemModal';
+      modal.className = 'site-modal-overlay is-hidden';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+
+      const card = document.createElement('div');
+      card.className = 'site-modal-card cardapio-modal-card';
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'site-modal-close';
+      closeBtn.setAttribute('aria-label', 'Fechar modal');
+      closeBtn.textContent = '×';
+
+      const img = document.createElement('img');
+      img.className = 'cardapio-modal-img';
+
+      const body = document.createElement('div');
+      body.className = 'cardapio-modal-body';
+
+      const tag = document.createElement('span');
+      tag.className = 'cardapio-item-tag';
+
+      const title = document.createElement('h3');
+      const desc = document.createElement('p');
+      const price = document.createElement('strong');
+      price.className = 'cardapio-item-price';
+
+      const reserveBtn = document.createElement('a');
+      reserveBtn.href = '/reservas';
+      reserveBtn.className = 'btn btn-primary btn-full';
+      reserveBtn.textContent = 'Fazer reserva';
+
+      body.appendChild(tag);
+      body.appendChild(title);
+      body.appendChild(desc);
+      body.appendChild(price);
+      body.appendChild(reserveBtn);
+
+      card.appendChild(closeBtn);
+      card.appendChild(img);
+      card.appendChild(body);
+      modal.appendChild(card);
+      document.body.appendChild(modal);
+
+      const closeModal = () => {
+        modal.classList.add('is-hidden');
+        document.documentElement.classList.remove('has-site-modal');
+        document.body.classList.remove('has-site-modal');
+        if (window.__lenis) window.__lenis.start();
+        document.querySelectorAll('#app-header, header.site-header, main, footer, #app-footer, .mobile-liquid-nav').forEach((el) => {
+          el.removeAttribute('inert');
+        });
+      };
+
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (ev) => {
+        if (ev.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape' && !modal.classList.contains('is-hidden')) closeModal();
+      });
+
+      return modal;
+    };
+
+    cardapioGrid.addEventListener('click', (ev) => {
+      const card = ev.target.closest('.cardapio-item-card');
+      if (!card) return;
+
+      const modal = ensureCardapioModal();
+      const img = modal.querySelector('.cardapio-modal-img');
+      const tag = modal.querySelector('.cardapio-item-tag');
+      const title = modal.querySelector('.cardapio-modal-body h3');
+      const desc = modal.querySelector('.cardapio-modal-body p');
+      const price = modal.querySelector('.cardapio-item-price');
+
+      const srcImg = card.querySelector('img');
+      if (srcImg && img) {
+        img.src = srcImg.src;
+        img.alt = srcImg.alt || '';
+      }
+      if (tag) tag.textContent = card.querySelector('.cardapio-item-tag')?.textContent || '';
+      if (title) title.textContent = card.querySelector('h3')?.textContent || '';
+      if (desc) desc.textContent = card.querySelector('p')?.textContent || '';
+      if (price) price.textContent = card.querySelector('.cardapio-item-price')?.textContent || '';
+
+      modal.classList.remove('is-hidden');
+      document.documentElement.classList.add('has-site-modal');
+      document.body.classList.add('has-site-modal');
+      if (window.__lenis) window.__lenis.stop();
+      document.querySelectorAll('#app-header, header.site-header, main, footer, #app-footer, .mobile-liquid-nav').forEach((el) => {
+        el.setAttribute('inert', '');
+      });
+    });
+  }
 });

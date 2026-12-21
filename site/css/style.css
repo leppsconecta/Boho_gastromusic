@@ -2351,7 +2351,8 @@ ul {
   .liquid-glass-bar {
     pointer-events: auto;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
     align-items: center;
     gap: 3px;
     padding: 6px 8px;
@@ -4272,4 +4273,249 @@ body.has-site-modal #app-footer {
 
 [hidden] {
   display: none !important;
+}
+
+/* ==========================================================================
+   PÁGINA CARDÁPIO (Hero 4x5 lento, Promocionais, Categorias e Grid 2x2)
+   ========================================================================== */
+.cardapio-hero-4x5 {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--boss-forest);
+  padding-top: 80px;
+}
+
+.cardapio-hero-track {
+  display: flex;
+  width: max-content;
+  animation: cardapioHeroScroll 55s linear infinite;
+}
+
+.cardapio-hero-slide {
+  width: 340px;
+  aspect-ratio: 4 / 5;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.cardapio-hero-cta {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+.cardapio-hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@keyframes cardapioHeroScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.cardapio-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(102, 44, 22, 0.25) 0%, rgba(74, 31, 16, 0.72) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  pointer-events: none;
+  padding: 24px;
+}
+
+.cardapio-hero-overlay .section-title {
+  color: var(--boss-cream);
+}
+
+.cardapio-promo-tabs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.cardapio-menu-section {
+  padding-top: 18px;
+}
+
+.cardapio-categories-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--boss-cream);
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 12px 0;
+  margin-bottom: 18px;
+  scrollbar-width: none;
+}
+
+.cardapio-subcats-bar {
+  position: static;
+  padding: 4px 0 14px;
+  margin-bottom: 10px;
+}
+
+.cardapio-promo-sub-btn {
+  padding: 7px 14px;
+  font-size: 0.82rem;
+}
+
+.cardapio-categories-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.cardapio-cat-btn,
+.cardapio-promo-tab {
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 10px 18px;
+  font-size: 0.88rem;
+}
+
+.cardapio-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (min-width: 1024px) {
+  .cardapio-grid-2 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.cardapio-item-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 360px;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s var(--ease-out-soft), box-shadow 0.25s var(--ease-out-soft);
+}
+
+.cardapio-item-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.cardapio-item-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.cardapio-item-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.cardapio-item-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--boss-sage);
+}
+
+.cardapio-item-body h3 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--text-dark);
+  line-height: 1.2;
+}
+
+.cardapio-item-body p {
+  font-size: 0.86rem;
+  color: var(--text-body);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cardapio-item-price {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 0.88rem;
+  color: var(--boss-forest);
+}
+
+@media (max-width: 768px) {
+  .cardapio-hero-4x5 {
+    padding-top: 0;
+  }
+
+  .cardapio-hero-slide {
+    width: 260px;
+  }
+
+  .cardapio-item-card {
+    height: 330px;
+  }
+
+  .cardapio-grid-2 {
+    gap: 12px;
+  }
+}
+
+.cardapio-modal-card {
+  width: min(460px, calc(100vw - 32px));
+  height: 500px;
+  max-height: 90vh;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  position: relative;
+}
+
+.cardapio-modal-img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+}
+
+.cardapio-modal-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.cardapio-modal-body h3 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--text-dark);
+}
+
+.cardapio-modal-body p {
+  font-size: 0.94rem;
+  color: var(--text-body);
+  line-height: 1.55;
 }
