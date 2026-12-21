@@ -223,16 +223,16 @@
     const items = [
       {
         type: 'inline-pills',
-        label: 'Delivery',
+        label: 'Atendimento',
         icon: ['M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z', 'M3 6h18', 'M16 10a4 4 0 0 1-8 0'],
         actions: [
           {
-            label: 'Anota AI',
-            href: 'https://pedido.anota.ai/loja/the-boss-burger-2?referer=gbp_anota'
+            label: 'Cardápio',
+            href: '/cardapio'
           },
           {
-            label: 'iFood',
-            href: 'https://www.ifood.com.br/delivery/jundiai-sp/the-boss-burguer-parque-residencial-eloy-chaves/d23cf84d-2c81-42e1-b8ae-38a6f0cfc92c?utm_medium=share'
+            label: 'WhatsApp',
+            href: 'https://wa.me/5515996935702'
           }
         ]
       },
@@ -255,7 +255,7 @@
         actions: [
           {
             ariaLabel: 'Instagram',
-            href: 'https://www.instagram.com/thebossburgerjundiai/',
+            href: 'https://www.instagram.com/bohogastromusic/',
             svgBuilder: buildInstagramSvg
           },
           {
@@ -265,7 +265,7 @@
           },
           {
             ariaLabel: 'WhatsApp',
-            href: 'https://wa.me/5511911387865',
+            href: 'https://wa.me/5515996935702',
             svgBuilder: buildWhatsAppSvg
           }
         ]
