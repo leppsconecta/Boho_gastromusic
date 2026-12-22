@@ -1569,4 +1569,15 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+  /* -----------------------------------------------------------
+   * 14. CLIQUE NAS IMAGENS DA GALERIA (Home e /galeria) -> INSTAGRAM
+   * ----------------------------------------------------------- */
+  document.addEventListener('click', (ev) => {
+    const galleryTarget = ev.target.closest('#boho-eventos img, #boho-gastronomia img, .ig-post-tile');
+    if (!galleryTarget) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    window.open('https://www.instagram.com/bohogastromusic/', '_blank', 'noopener,noreferrer');
+  }, true);
 });
