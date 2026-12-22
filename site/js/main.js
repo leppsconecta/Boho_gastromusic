@@ -1,20 +1,11 @@
-<<<<<<< HEAD
-﻿/**
+﻿﻿/**
  * THE BOSS Burger — Jundiaí (bohoburguerjundiai.com.br)
-=======
-/**
- * BOHO Gastro Music — Sorocaba (bohogastromusic.com)
->>>>>>> aca4628ce7fb476689ae80803cfffe70a6d7422d
  * Script principal:
  * 1. Rolagem suave ao escrolar a página (Lenis no desktop / nativo fluido no mobile)
  * 2. Transição suave e contínua das imagens full-size do Hero
  * 3. Efeito Reveal suave ao escrolar
  * 4. Seção "Estamos contratando":
-<<<<<<< HEAD
  *    - Envio direto para o banco de dados Supabase (schema bohoburguerjundiai)
-=======
- *    - Envio direto para o banco de dados Supabase (schema do projeto)
->>>>>>> aca4628ce7fb476689ae80803cfffe70a6d7422d
  *    - Upload de currículo para o Storage
  *    - Tela de sucesso completa com protocolo
  *    - Proteção estrita contra Double-Click
@@ -550,22 +541,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
     if ((!res || res.status === 404) && isLocal) {
       try {
-<<<<<<< HEAD
         res = await fetch('https://www.bohogastromusic.com.br/api/curriculos', {
-=======
-        res = await fetch('/api/curriculos', {
->>>>>>> aca4628ce7fb476689ae80803cfffe70a6d7422d
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
       } catch (failoverErr) {
         try {
-<<<<<<< HEAD
           res = await fetch('https://bohoburguerjundiai.vercel.app/api/curriculos', {
-=======
-          res = await fetch('/api/curriculos', {
->>>>>>> aca4628ce7fb476689ae80803cfffe70a6d7422d
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
@@ -863,11 +846,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const img = document.createElement('img');
             img.src = srcUrl.href;
-<<<<<<< HEAD
             img.alt = 'Publicação @bohoburgerjundiai';
-=======
-            img.alt = 'Publicação @bohogastromusic';
->>>>>>> aca4628ce7fb476689ae80803cfffe70a6d7422d
             img.loading = 'lazy';
 
             btn.appendChild(img);
@@ -951,22 +930,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
     if ((!res || res.status === 404) && isLocal) {
       try {
-<<<<<<< HEAD
         res = await fetch('https://www.bohogastromusic.com.br/api/feedback', {
-=======
-        res = await fetch('/api/feedback', {
->>>>>>> aca4628ce7fb476689ae80803cfffe70a6d7422d
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
       } catch (_) {
         try {
-<<<<<<< HEAD
           res = await fetch('https://bohoburguerjundiai.vercel.app/api/feedback', {
-=======
-          res = await fetch('/api/feedback', {
->>>>>>> aca4628ce7fb476689ae80803cfffe70a6d7422d
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
