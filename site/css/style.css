@@ -4639,3 +4639,20 @@ body.has-site-modal #app-footer {
   -webkit-overflow-scrolling: touch;
   touch-action: pan-x;
 }
+
+@media (min-width: 769px) {
+  .contact-layout {
+    align-items: stretch;
+  }
+
+  .contact-map-panel {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact-map-panel .map-wrapper {
+    flex: 1;
+    height: auto;
+    min-height: 380px;
+  }
+}
