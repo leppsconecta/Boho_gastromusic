@@ -4656,3 +4656,17 @@ body.has-site-modal #app-footer {
     min-height: 380px;
   }
 }
+
+@media (min-width: 1024px) {
+  #boho-eventos,
+  #boho-gastronomia {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-block:has(#boho-eventos) .container {
+    max-width: 100%;
+    padding-inline: 24px;
+  }
+}
