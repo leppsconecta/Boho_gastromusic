@@ -475,7 +475,7 @@ ul {
    - e assim sucessivamente
    ========================================================================== */
 .section-block {
-  padding: 112px 0;
+  padding: 72px 0;
   position: relative;
 }
 
@@ -583,13 +583,13 @@ ul {
    TÍTULOS DE SEÇÃO
    ========================================================================== */
 .section-header {
-  max-width: 680px;
-  margin: 0 auto 64px;
+  max-width: 720px;
+  margin: 0 auto 40px;
   text-align: center;
 }
 
 .section-header-clean {
-  margin-bottom: 0;
+  margin-bottom: 28px;
 }
 
 .section-title {
@@ -2357,17 +2357,9 @@ ul {
     gap: 3px;
     padding: 6px 8px;
     border-radius: 999px;
-    background: linear-gradient(135deg,
-        rgba(255, 255, 255, 0.18) 0%,
-        rgba(102, 44, 22, 0.62) 48%,
-        rgba(11, 31, 6, 0.76) 100%);
-    backdrop-filter: blur(28px) saturate(200%) brightness(1.06);
-    -webkit-backdrop-filter: blur(28px) saturate(200%) brightness(1.06);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    box-shadow:
-      0 14px 36px rgba(0, 0, 0, 0.45),
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.44),
-      inset 0 -1px 1px rgba(229, 205, 130, 0.18);
+    background: var(--boss-forest);
+    border: 1px solid rgba(229, 205, 130, 0.25);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
   }
 
   .liquid-nav-item {
