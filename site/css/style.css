@@ -4632,3 +4632,10 @@ body.has-site-modal #app-footer {
     padding-top: 96px;
   }
 }
+
+.cardapio-categories-bar {
+  max-width: 100%;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+}
