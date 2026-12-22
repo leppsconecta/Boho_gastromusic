@@ -4593,3 +4593,36 @@ body.has-site-modal #app-footer {
     font-size: 0.88rem;
   }
 }
+
+.boho-gallery-tabs {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  justify-content: center;
+  gap: 10px;
+}
+
+.boho-gallery-tabs .btn {
+  width: auto !important;
+  flex: 0 1 auto !important;
+  padding: 10px 22px;
+}
+
+.theme-forest .boho-gallery-tabs .btn-outline {
+  color: var(--boss-cream);
+  border-color: var(--boss-gold);
+}
+
+.map-wrapper {
+  width: 100%;
+  height: 380px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.map-wrapper iframe {
+  width: 100% !important;
+  height: 100% !important;
+  border: 0;
+  display: block;
+}
