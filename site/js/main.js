@@ -33,8 +33,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (typeof window.Lenis !== 'undefined') {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouchOrMobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
 
-    if (!prefersReducedMotion) {
+    if (!prefersReducedMotion && !isTouchOrMobile) {
       lenisInstance = new window.Lenis({
         lerp: 0.1,
         duration: 1.0,
