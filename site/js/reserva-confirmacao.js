@@ -145,12 +145,12 @@
 
     if (reserva.status === 'confirmado') {
       if (printGreetingTitle) printGreetingTitle.textContent = 'Reserva Confirmada!';
-      if (printGreetingSub) printGreetingSub.textContent = 'Esperamos você na THE BOSS Burger';
+      if (printGreetingSub) printGreetingSub.textContent = 'Esperamos você na BOHO Gastro Music';
       if (printCtaBox) printCtaBox.textContent = 'Apresente este comprovante na chegada. Tolerância de 10 minutos.';
     } else if (reserva.status === 'cancelado') {
       if (printGreetingTitle) printGreetingTitle.textContent = 'Reserva Cancelada';
       if (printGreetingSub) printGreetingSub.textContent = 'Cancelamento registrado no sistema';
-      if (printCtaBox) printCtaBox.textContent = 'Caso deseje reagendar, entre em contato pelo WhatsApp (11) 91138-7865.';
+      if (printCtaBox) printCtaBox.textContent = 'Caso deseje reagendar, entre em contato pelo WhatsApp (15) 99693-5702.';
     } else {
       if (printGreetingTitle) printGreetingTitle.textContent = 'Comprovante de Reserva';
       if (printGreetingSub) printGreetingSub.textContent = 'Resumo do atendimento agendado';
@@ -211,7 +211,7 @@
       const waText = encodeURIComponent(
         `Olá! Gostaria de falar sobre a reserva #${reserva.codigo}.`
       );
-      btnAnsweredWa.href = `https://wa.me/5511911387865?text=${waText}`;
+      btnAnsweredWa.href = `https://wa.me/5515996935702?text=${waText}`;
     }
 
     const formattedAt = formatTimestamp(reserva.confirmacao_respondida_em);

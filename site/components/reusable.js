@@ -5,8 +5,7 @@
 const HEADER_FALLBACK = `
 <header class="site-header" id="header">
   <div class="container header-inner">
-    <a href="/" class="brand" aria-label="THE BOSS Burger - Home">
-      <img src="/assets/images/thebossburger-logo.png" alt="THE BOSS Burger Jundiaí" class="brand-logo-img" />
+    <a href="/" class="brand" aria-label="BOHO Gastro Music - Home">
     </a>
 
     <nav class="main-nav" aria-label="Navegação Principal">
@@ -19,26 +18,26 @@ const HEADER_FALLBACK = `
               <polyline points="6 9 12 15 18 9"></polyline>
             </svg>
           </button>
-          <ul class="dropdown-menu" id="menuDeliveryDropdown" role="menu" aria-label="Opções de Delivery e Cardápio">
+          <ul class="dropdown-menu" id="menuDeliveryDropdown" role="menu" aria-label="Opções de Cardápio e Contato">
             <li role="none">
-              <a href="https://pedido.anota.ai/loja/the-boss-burger-2?referer=gbp_anota" target="_blank" rel="noopener noreferrer" class="dropdown-link" role="menuitem">
+              <a href="/cardapio" class="dropdown-link" role="menuitem">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
                   <line x1="3" y1="6" x2="21" y2="6"></line>
                   <path d="M16 10a4 4 0 0 1-8 0"></path>
                 </svg>
-                <span>Anota AI (Direto)</span>
+                <span>Cardápio</span>
               </a>
             </li>
             <li role="none">
-              <a href="https://www.ifood.com.br/delivery/jundiai-sp/the-boss-burguer-parque-residencial-eloy-chaves/d23cf84d-2c81-42e1-b8ae-38a6f0cfc92c?utm_medium=share" target="_blank" rel="noopener noreferrer" class="dropdown-link" role="menuitem">
+              <a href="https://wa.me/5515996935702" target="_blank" rel="noopener noreferrer" class="dropdown-link" role="menuitem">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="1" y="3" width="15" height="13" rx="2"></rect>
                   <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
                   <circle cx="5.5" cy="18.5" r="2.5"></circle>
                   <circle cx="18.5" cy="18.5" r="2.5"></circle>
                 </svg>
-                <span>iFood</span>
+                <span>WhatsApp</span>
               </a>
             </li>
           </ul>
@@ -92,8 +91,8 @@ const HEADER_FALLBACK = `
 
 <nav class="mobile-liquid-nav" id="mobileLiquidNav" aria-label="Navegação Mobile">
   <div class="liquid-client-popover liquid-menu-popover" id="liquidMenuPopover" aria-hidden="true">
-    <div class="liquid-popover-title">Peça Online</div>
-    <a href="https://pedido.anota.ai/loja/the-boss-burger-2?referer=gbp_anota" target="_blank" rel="noopener noreferrer" class="liquid-popover-item">
+    <div class="liquid-popover-title">Cardápio e Contato</div>
+    <a href="/cardapio" class="liquid-popover-item">
       <span class="liquid-popover-icon">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
@@ -102,11 +101,11 @@ const HEADER_FALLBACK = `
         </svg>
       </span>
       <span class="liquid-popover-text">
-        <strong>Anota AI</strong>
-        <small>Cardápio e pedido direto</small>
+        <strong>Cardápio</strong>
+        <small>Veja o cardápio da casa</small>
       </span>
     </a>
-    <a href="https://www.ifood.com.br/delivery/jundiai-sp/the-boss-burguer-parque-residencial-eloy-chaves/d23cf84d-2c81-42e1-b8ae-38a6f0cfc92c?utm_medium=share" target="_blank" rel="noopener noreferrer" class="liquid-popover-item">
+    <a href="https://wa.me/5515996935702" target="_blank" rel="noopener noreferrer" class="liquid-popover-item">
       <span class="liquid-popover-icon">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="1" y="3" width="15" height="13" rx="2"></rect>
@@ -116,8 +115,8 @@ const HEADER_FALLBACK = `
         </svg>
       </span>
       <span class="liquid-popover-text">
-        <strong>iFood</strong>
-        <small>Peça pelo aplicativo iFood</small>
+        <strong>WhatsApp</strong>
+        <small>Reservas e informações</small>
       </span>
     </a>
   </div>
@@ -172,7 +171,7 @@ const HEADER_FALLBACK = `
       </svg>
       <span>Home</span>
     </a>
-    <button type="button" class="liquid-nav-item liquid-nav-btn" id="liquidMenuBtn" aria-expanded="false" aria-controls="liquidMenuPopover" aria-label="Cardápio e Delivery">
+    <button type="button" class="liquid-nav-item liquid-nav-btn" id="liquidMenuBtn" aria-expanded="false" aria-controls="liquidMenuPopover" aria-label="Cardápio e Contato">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
         <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -210,30 +209,29 @@ const FOOTER_FALLBACK = `
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-brand">
-      <a href="/" aria-label="THE BOSS Burger - Home">
-        <img src="/assets/images/thebossburger-logo.png" alt="THE BOSS Burger Jundiaí" class="footer-logo-img" />
+      <a href="/" aria-label="BOHO Gastro Music - Home">
       </a>
-      <span class="footer-location">Rua Nancy Carlota Netto, 20 • Eloy Chaves — Jundiaí/SP</span>
-      <span class="footer-hours">Terça a Domingo • 18h às 22h30</span>
-      <a href="https://wa.me/5511911387865" target="_blank" rel="noopener noreferrer" class="footer-contact-link">
-        Telefone / WhatsApp: (11) 91138-7865
+      <span class="footer-location">Rua Cap. Nascimento Filho, 149 • Jardim Vergueiro — Sorocaba/SP</span>
+      <span class="footer-hours">Sexta 17h–00h • Sábado 12h–00h • Domingo 12h–20h</span>
+      <a href="https://wa.me/5515996935702" target="_blank" rel="noopener noreferrer" class="footer-contact-link">
+        Telefone / WhatsApp: (15) 99693-5702
       </a>
     </div>
 
     <div class="footer-links">
       <a href="/home" data-page="home">Home</a>
-      <a href="https://pedido.anota.ai/loja/the-boss-burger-2?referer=gbp_anota" target="_blank" rel="noopener noreferrer">Cardápio (Anota AI)</a>
-      <a href="https://www.ifood.com.br/delivery/jundiai-sp/the-boss-burguer-parque-residencial-eloy-chaves/d23cf84d-2c81-42e1-b8ae-38a6f0cfc92c?utm_medium=share" target="_blank" rel="noopener noreferrer">iFood</a>
+      <a href="/cardapio">Cardápio</a>
+      <a href="https://wa.me/5515996935702" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       <a href="/galeria" data-page="galeria">Galeria</a>
       <a href="/reservas" data-page="reservas">Reservas</a>
       <a href="/trabalhe-conosco" data-page="trabalhe-conosco">Enviar Currículo</a>
       <a href="/feedback" data-page="feedback">Enviar Feedback</a>
       <a href="/contato" data-page="contato">Contato</a>
-      <a href="https://www.instagram.com/thebossburgerjundiai/" target="_blank" rel="noopener noreferrer">@thebossburgerjundiai</a>
+      <a href="https://www.instagram.com/bohogastromusic/" target="_blank" rel="noopener noreferrer">@bohogastromusic</a>
     </div>
 
     <div class="footer-copy">
-      <p>&copy; <span id="currentYear">2026</span> THE BOSS Burger Jundiaí. Todos os direitos reservados.</p>
+      <p>&copy; <span id="currentYear">2026</span> BOHO Gastro Music. Todos os direitos reservados.</p>
       <p class="footer-dev">Desenvolvido por <a href="https://leppsconecta.com.br" target="_blank" rel="noopener noreferrer" class="footer-dev-link">leppsconecta.com.br</a></p>
     </div>
   </div>

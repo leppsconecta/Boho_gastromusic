@@ -125,7 +125,7 @@
     }
     if (printGreetingSub) {
       printGreetingSub.textContent = effectiveStatus === 'pendente'
-        ? 'Apresente este vale na recepção da THE BOSS Burger'
+        ? 'Apresente este vale na recepção da BOHO Gastro Music'
         : `Status: ${statusLabels[effectiveStatus] || effectiveStatus}`;
     }
     if (printCodeValue) printCodeValue.textContent = `#${cons.codigo}`;
@@ -134,11 +134,11 @@
     if (printValidade) printValidade.textContent = `Até ${formatDisplayDate(cons.validade)}`;
     if (printStatus) printStatus.textContent = statusLabels[effectiveStatus] || 'Disponível';
     if (printBeneficio) printBeneficio.textContent = formatRegraBeneficio(cons.regraBeneficio);
-    if (printDescricao) printDescricao.textContent = cons.descricao || 'Cortesia especial THE BOSS Burger.';
+    if (printDescricao) printDescricao.textContent = cons.descricao || 'Cortesia especial BOHO Gastro Music.';
     if (printCtaBox) {
       printCtaBox.textContent = effectiveStatus === 'pendente'
         ? `Vale válido até ${formatDisplayDate(cons.validade)}. Basta apresentar este comprovante na recepção!`
-        : 'Para mais informações ou dúvidas, fale com a equipe THE BOSS Burger pelo WhatsApp.';
+        : 'Para mais informações ou dúvidas, fale com a equipe BOHO Gastro Music pelo WhatsApp.';
     }
     if (printReceiptDevFooter) {
       printReceiptDevFooter.textContent = buildPrintDevFooterText();

@@ -536,7 +536,7 @@
       }),
       onOpenSugestoes: () => openFeedbackModal(els, null, {
         title: 'Sugestões',
-        subtitle: 'Sua opinião ajuda a melhorar a THE BOSS',
+        subtitle: 'Sua opinião ajuda a melhorar a BOHO',
         defaultTipo: 'Sugestão'
       }),
       onOpenReservas: () => openReservaModal(els),
