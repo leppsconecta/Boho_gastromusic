@@ -1,4 +1,4 @@
-﻿﻿/**
+﻿/**
  * THE BOSS Burger — Jundiaí (bohoburguerjundiai.com.br)
  * Script principal:
  * 1. Rolagem suave ao escrolar a página (Lenis no desktop / nativo fluido no mobile)
@@ -1546,6 +1546,27 @@ document.addEventListener('DOMContentLoaded', () => {
       if (window.__lenis) window.__lenis.stop();
       document.querySelectorAll('#app-header, header.site-header, main, footer, #app-footer, .mobile-liquid-nav').forEach((el) => {
         el.setAttribute('inert', '');
+      });
+    });
+  }
+
+  /* -----------------------------------------------------------
+   * 13. HOME: FILTRO EVENTOS / GASTRONOMIA (Sem inline onclick por CSP)
+   * ----------------------------------------------------------- */
+  const bohoTabBtns = document.querySelectorAll('[data-boho-tab]');
+  const bohoEventosGrid = document.getElementById('boho-eventos');
+  const bohoGastronomiaGrid = document.getElementById('boho-gastronomia');
+  if (bohoTabBtns.length && bohoEventosGrid && bohoGastronomiaGrid) {
+    bohoTabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tab = btn.getAttribute('data-boho-tab');
+        bohoEventosGrid.style.display = tab === 'eventos' ? 'grid' : 'none';
+        bohoGastronomiaGrid.style.display = tab === 'gastronomia' ? 'grid' : 'none';
+        bohoTabBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('btn-primary', active);
+          b.classList.toggle('btn-outline', !active);
+        });
       });
     });
   }
