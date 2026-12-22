@@ -1872,13 +1872,9 @@ ul {
    EFEITO SUAVE AO ESCROLAR
    ========================================================================== */
 .reveal-up {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 0.9s var(--ease-out-soft),
-    transform 0.9s var(--ease-out-soft);
-  transition-delay: var(--delay, 0s);
-  will-change: opacity, transform;
+  opacity: 1;
+  transform: none;
+  transition: none;
 }
 
 .reveal-up.is-visible {
