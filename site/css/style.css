@@ -4626,3 +4626,9 @@ body.has-site-modal #app-footer {
   border: 0;
   display: block;
 }
+
+@media (min-width: 769px) {
+  .cardapio-menu-section {
+    padding-top: 96px;
+  }
+}
