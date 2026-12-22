@@ -1,4 +1,4 @@
-﻿/**
+/**
  * THE BOSS Burger — Jundiaí (bohoburguerjundiai.com.br)
  * Script principal:
  * 1. Rolagem suave ao escrolar a página (Lenis no desktop / nativo fluido no mobile)
@@ -36,16 +36,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!prefersReducedMotion) {
       lenisInstance = new window.Lenis({
-        lerp: 0.068,
-        duration: 1.55,
+        lerp: 0.1,
+        duration: 1.0,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         orientation: 'vertical',
         gestureOrientation: 'vertical',
         smoothWheel: true,
-        wheelMultiplier: 0.8,
-        syncTouch: true,
-        syncTouchLerp: 0.075,
-        touchMultiplier: 0.9,
+        wheelMultiplier: 0.9,
+        syncTouch: false,
         infinite: false
       });
 
